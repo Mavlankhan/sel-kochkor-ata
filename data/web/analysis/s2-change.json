@@ -1,0 +1,411 @@
+{
+  "thresholds": {
+    "brightening_threshold": 0.03,
+    "ndvi_drop_threshold": 0.1
+  },
+  "land_cover": "ESA WorldCover 2021 v200 (built-up = 50, cropland = 40)",
+  "scenes": {
+    "2026-07-06": {
+      "id": "S2B_43TBF_20260706_0_L2A",
+      "datetime": "2026-07-06T06:07:44.964000Z",
+      "crs": "EPSG:32643",
+      "transform": [
+        10.0,
+        0.0,
+        280484.29347035324,
+        0.0,
+        -10.0,
+        4554251.376187621
+      ],
+      "boa_offset_applied": true,
+      "tile_cloud_pct": 0.031598,
+      "area_cloud_pct": 0.0
+    },
+    "2026-07-11": {
+      "id": "S2C_43TBF_20260711_0_L2A",
+      "datetime": "2026-07-11T06:07:47.354000Z",
+      "crs": "EPSG:32643",
+      "transform": [
+        10.0,
+        0.0,
+        280484.29347035324,
+        0.0,
+        -10.0,
+        4554251.376187621
+      ],
+      "boa_offset_applied": true,
+      "tile_cloud_pct": 3.494372,
+      "area_cloud_pct": 0.0
+    },
+    "2026-07-13": {
+      "id": "S2A_43TBF_20260713_0_L2A",
+      "datetime": "2026-07-13T06:08:03.053000Z",
+      "crs": "EPSG:32643",
+      "transform": [
+        10.0,
+        0.0,
+        280484.29347035324,
+        0.0,
+        -10.0,
+        4554251.376187621
+      ],
+      "boa_offset_applied": true,
+      "tile_cloud_pct": 27.712294,
+      "area_cloud_pct": 9.4
+    },
+    "2026-07-16": {
+      "id": "S2B_43TBF_20260716_0_L2A",
+      "datetime": "2026-07-16T06:07:46.864000Z",
+      "crs": "EPSG:32643",
+      "transform": [
+        10.0,
+        0.0,
+        280484.29347035324,
+        0.0,
+        -10.0,
+        4554251.376187621
+      ],
+      "boa_offset_applied": true,
+      "tile_cloud_pct": 0.014937,
+      "area_cloud_pct": 0.0
+    }
+  },
+  "pairs": {
+    "event": {
+      "from": "2026-07-11",
+      "to": "2026-07-16",
+      "clear_pct": 100.0,
+      "cells": {
+        "elsewhere|all": {
+          "pixels": 1108794,
+          "brightened_pct": 3.14,
+          "ndvi_drop_pct": 2.11
+        },
+        "elsewhere|built_up": {
+          "pixels": 74125,
+          "brightened_pct": 1.49,
+          "ndvi_drop_pct": 1.39
+        },
+        "elsewhere|cropland": {
+          "pixels": 442903,
+          "brightened_pct": 6.62,
+          "ndvi_drop_pct": 4.64
+        },
+        "corridor_A|all": {
+          "pixels": 45949,
+          "brightened_pct": 12.07,
+          "ndvi_drop_pct": 7.4
+        },
+        "corridor_A|built_up": {
+          "pixels": 9117,
+          "brightened_pct": 12.24,
+          "ndvi_drop_pct": 8.49
+        },
+        "corridor_A|cropland": {
+          "pixels": 10575,
+          "brightened_pct": 12.78,
+          "ndvi_drop_pct": 6.39
+        },
+        "band_A|all": {
+          "pixels": 82121,
+          "brightened_pct": 1.83,
+          "ndvi_drop_pct": 1.38
+        },
+        "band_A|built_up": {
+          "pixels": 9916,
+          "brightened_pct": 3.3,
+          "ndvi_drop_pct": 2.97
+        },
+        "band_A|cropland": {
+          "pixels": 21954,
+          "brightened_pct": 3.42,
+          "ndvi_drop_pct": 3.28
+        },
+        "corridor_C|all": {
+          "pixels": 66360,
+          "brightened_pct": 9.9,
+          "ndvi_drop_pct": 7.37
+        },
+        "corridor_C|built_up": {
+          "pixels": 1817,
+          "brightened_pct": 1.82,
+          "ndvi_drop_pct": 1.38
+        },
+        "corridor_C|cropland": {
+          "pixels": 23714,
+          "brightened_pct": 14.13,
+          "ndvi_drop_pct": 13.23
+        },
+        "band_C|all": {
+          "pixels": 115520,
+          "brightened_pct": 4.41,
+          "ndvi_drop_pct": 0.75
+        },
+        "band_C|built_up": {
+          "pixels": 3709,
+          "brightened_pct": 3.83,
+          "ndvi_drop_pct": 2.59
+        },
+        "band_C|cropland": {
+          "pixels": 25381,
+          "brightened_pct": 15.52,
+          "ndvi_drop_pct": 2.61
+        },
+        "corridor_D|all": {
+          "pixels": 36501,
+          "brightened_pct": 8.04,
+          "ndvi_drop_pct": 9.45
+        },
+        "corridor_D|built_up": {
+          "pixels": 1404,
+          "brightened_pct": 1.21,
+          "ndvi_drop_pct": 2.14
+        },
+        "corridor_D|cropland": {
+          "pixels": 21707,
+          "brightened_pct": 9.6,
+          "ndvi_drop_pct": 11.43
+        },
+        "band_D|all": {
+          "pixels": 67027,
+          "brightened_pct": 2.45,
+          "ndvi_drop_pct": 2.47
+        },
+        "band_D|built_up": {
+          "pixels": 2934,
+          "brightened_pct": 1.02,
+          "ndvi_drop_pct": 1.12
+        },
+        "band_D|cropland": {
+          "pixels": 34208,
+          "brightened_pct": 2.69,
+          "ndvi_drop_pct": 4.03
+        }
+      }
+    },
+    "control": {
+      "from": "2026-07-06",
+      "to": "2026-07-11",
+      "clear_pct": 100.0,
+      "cells": {
+        "elsewhere|all": {
+          "pixels": 1108794,
+          "brightened_pct": 3.31,
+          "ndvi_drop_pct": 2.02
+        },
+        "elsewhere|built_up": {
+          "pixels": 74125,
+          "brightened_pct": 2.37,
+          "ndvi_drop_pct": 1.28
+        },
+        "elsewhere|cropland": {
+          "pixels": 442903,
+          "brightened_pct": 7.6,
+          "ndvi_drop_pct": 4.65
+        },
+        "corridor_A|all": {
+          "pixels": 45949,
+          "brightened_pct": 4.45,
+          "ndvi_drop_pct": 2.18
+        },
+        "corridor_A|built_up": {
+          "pixels": 9117,
+          "brightened_pct": 3.93,
+          "ndvi_drop_pct": 2.65
+        },
+        "corridor_A|cropland": {
+          "pixels": 10575,
+          "brightened_pct": 13.78,
+          "ndvi_drop_pct": 6.25
+        },
+        "band_A|all": {
+          "pixels": 82121,
+          "brightened_pct": 1.42,
+          "ndvi_drop_pct": 0.53
+        },
+        "band_A|built_up": {
+          "pixels": 9916,
+          "brightened_pct": 1.74,
+          "ndvi_drop_pct": 1.26
+        },
+        "band_A|cropland": {
+          "pixels": 21954,
+          "brightened_pct": 4.32,
+          "ndvi_drop_pct": 1.23
+        },
+        "corridor_C|all": {
+          "pixels": 66360,
+          "brightened_pct": 3.75,
+          "ndvi_drop_pct": 2.95
+        },
+        "corridor_C|built_up": {
+          "pixels": 1817,
+          "brightened_pct": 0.88,
+          "ndvi_drop_pct": 1.38
+        },
+        "corridor_C|cropland": {
+          "pixels": 23714,
+          "brightened_pct": 10.18,
+          "ndvi_drop_pct": 7.89
+        },
+        "band_C|all": {
+          "pixels": 115520,
+          "brightened_pct": 3.6,
+          "ndvi_drop_pct": 0.97
+        },
+        "band_C|built_up": {
+          "pixels": 3709,
+          "brightened_pct": 1.62,
+          "ndvi_drop_pct": 1.4
+        },
+        "band_C|cropland": {
+          "pixels": 25381,
+          "brightened_pct": 15.6,
+          "ndvi_drop_pct": 3.78
+        },
+        "corridor_D|all": {
+          "pixels": 36501,
+          "brightened_pct": 2.72,
+          "ndvi_drop_pct": 3.41
+        },
+        "corridor_D|built_up": {
+          "pixels": 1404,
+          "brightened_pct": 1.57,
+          "ndvi_drop_pct": 1.07
+        },
+        "corridor_D|cropland": {
+          "pixels": 21707,
+          "brightened_pct": 4.02,
+          "ndvi_drop_pct": 5.42
+        },
+        "band_D|all": {
+          "pixels": 67027,
+          "brightened_pct": 3.78,
+          "ndvi_drop_pct": 3.9
+        },
+        "band_D|built_up": {
+          "pixels": 2934,
+          "brightened_pct": 1.64,
+          "ndvi_drop_pct": 0.85
+        },
+        "band_D|cropland": {
+          "pixels": 34208,
+          "brightened_pct": 7.06,
+          "ndvi_drop_pct": 7.49
+        }
+      }
+    },
+    "event_timing_check": {
+      "from": "2026-07-11",
+      "to": "2026-07-13",
+      "clear_pct": 90.6,
+      "cells": {
+        "elsewhere|all": {
+          "pixels": 978944,
+          "brightened_pct": 1.35,
+          "ndvi_drop_pct": 0.58
+        },
+        "elsewhere|built_up": {
+          "pixels": 60573,
+          "brightened_pct": 0.17,
+          "ndvi_drop_pct": 0.47
+        },
+        "elsewhere|cropland": {
+          "pixels": 377863,
+          "brightened_pct": 3.33,
+          "ndvi_drop_pct": 1.27
+        },
+        "corridor_A|all": {
+          "pixels": 45949,
+          "brightened_pct": 0.11,
+          "ndvi_drop_pct": 0.19
+        },
+        "corridor_A|built_up": {
+          "pixels": 9117,
+          "brightened_pct": 0.14,
+          "ndvi_drop_pct": 0.52
+        },
+        "corridor_A|cropland": {
+          "pixels": 10575,
+          "brightened_pct": 0.2,
+          "ndvi_drop_pct": 0.34
+        },
+        "band_A|all": {
+          "pixels": 81729,
+          "brightened_pct": 0.64,
+          "ndvi_drop_pct": 0.67
+        },
+        "band_A|built_up": {
+          "pixels": 9916,
+          "brightened_pct": 0.26,
+          "ndvi_drop_pct": 0.59
+        },
+        "band_A|cropland": {
+          "pixels": 21611,
+          "brightened_pct": 2.24,
+          "ndvi_drop_pct": 2.25
+        },
+        "corridor_C|all": {
+          "pixels": 63845,
+          "brightened_pct": 1.58,
+          "ndvi_drop_pct": 1.41
+        },
+        "corridor_C|built_up": {
+          "pixels": 1787,
+          "brightened_pct": 0.0,
+          "ndvi_drop_pct": 0.5
+        },
+        "corridor_C|cropland": {
+          "pixels": 21348,
+          "brightened_pct": 4.59,
+          "ndvi_drop_pct": 3.92
+        },
+        "band_C|all": {
+          "pixels": 105139,
+          "brightened_pct": 1.18,
+          "ndvi_drop_pct": 0.21
+        },
+        "band_C|built_up": {
+          "pixels": 2243,
+          "brightened_pct": 0.04,
+          "ndvi_drop_pct": 0.4
+        },
+        "band_C|cropland": {
+          "pixels": 16730,
+          "brightened_pct": 7.32,
+          "ndvi_drop_pct": 1.04
+        },
+        "corridor_D|all": {
+          "pixels": 36501,
+          "brightened_pct": 0.73,
+          "ndvi_drop_pct": 1.09
+        },
+        "corridor_D|built_up": {
+          "pixels": 1404,
+          "brightened_pct": 1.0,
+          "ndvi_drop_pct": 0.85
+        },
+        "corridor_D|cropland": {
+          "pixels": 21707,
+          "brightened_pct": 1.01,
+          "ndvi_drop_pct": 1.61
+        },
+        "band_D|all": {
+          "pixels": 67027,
+          "brightened_pct": 0.22,
+          "ndvi_drop_pct": 0.4
+        },
+        "band_D|built_up": {
+          "pixels": 2934,
+          "brightened_pct": 0.0,
+          "ndvi_drop_pct": 0.2
+        },
+        "band_D|cropland": {
+          "pixels": 34208,
+          "brightened_pct": 0.43,
+          "ndvi_drop_pct": 0.76
+        }
+      }
+    }
+  }
+}

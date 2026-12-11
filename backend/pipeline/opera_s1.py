@@ -53,6 +53,28 @@ def burst_urls(day: str) -> dict[str, dict[str, str]]:
     return found
 
 
+def signed_url(url: str, token: str) -> str:
+    """ASF answers the token with a redirect to a short-lived signed URL. GDAL would send the
+    token on to that host too, which refuses it, so the redirect is resolved here first."""
+    import urllib.error
+    import urllib.request
+
+    class _Stop(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args: Any, **kwargs: Any) -> None:
+            return None
+
+    opener = urllib.request.build_opener(_Stop)
+    # GET, not HEAD: an S3 signature is bound to the method it was issued for
+    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+    try:
+        opener.open(request, timeout=60)
+    except urllib.error.HTTPError as err:
+        if err.code in (301, 302, 303, 307, 308) and err.headers.get("Location"):
+            return err.headers["Location"]
+        raise
+    return url
+
+
 def target_grid(bbox: tuple[float, float, float, float], crs: str) -> tuple[Any, tuple[int, int]]:
     import rasterio
     from rasterio.warp import transform_bounds
@@ -75,19 +97,17 @@ def read_date(day: str, bbox: tuple[float, float, float, float], cache: Path) ->
         return data | {"meta": json.loads(str(data.pop("meta_json")))}
     bursts = burst_urls(day)
     token = os.environ["EARTHDATA_TOKEN"]
-    env = rasterio.Env(
-        GDAL_HTTP_HEADERS=f"Authorization: Bearer {token}", GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"
-    )
+    env = rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR")
     out: dict[str, Any] = {}
     with env:
-        with rasterio.open(bursts[BURSTS[0]]["VV"]) as src:
+        with rasterio.open(signed_url(bursts[BURSTS[0]]["VV"], token)) as src:
             crs = src.crs.to_string()
         transform, shape = target_grid(bbox, crs)
         for pol in ("VV", "VH"):
             layers = []
             for burst in BURSTS:
                 dst = np.full(shape, np.nan, "f4")
-                with rasterio.open(bursts[burst][pol]) as src:
+                with rasterio.open(signed_url(bursts[burst][pol], token)) as src:
                     reproject(
                         rasterio.band(src, 1),
                         dst,

@@ -1,0 +1,74 @@
+{
+  "config": {
+    "dem": "Copernicus DEM GLO-30",
+    "channel_min_area_km2": 1.0,
+    "corridor_min_area_km2": 5.0,
+    "corridor_buffer_m": 150,
+    "band_near_m": 300,
+    "band_far_m": 600,
+    "outlets": {
+      "A": {
+        "lon": 72.4729,
+        "lat": 41.04,
+        "note": "sai through central Kochkor-Ata towards Kurulush"
+      },
+      "C": {
+        "lon": 72.456,
+        "lat": 41.04,
+        "note": "sai along the east edge of Boston"
+      },
+      "D": {
+        "lon": 72.5229,
+        "lat": 41.04,
+        "note": "eastern sai, east of the town (pysheds route)"
+      }
+    }
+  },
+  "bbox_relief": [
+    72.4,
+    41.0,
+    72.63,
+    41.32
+  ],
+  "sais": {
+    "A": {
+      "label": 1,
+      "outlet": [
+        72.47375,
+        41.03903
+      ],
+      "area_km2": 80.2,
+      "relief_m": 1183.0,
+      "mean_slope_deg": 16.1,
+      "note": "sai through central Kochkor-Ata towards Kurulush",
+      "corridor_km2": 4.59,
+      "bands_km2": 8.2
+    },
+    "C": {
+      "label": 2,
+      "outlet": [
+        72.45625,
+        41.03903
+      ],
+      "area_km2": 96.9,
+      "relief_m": 982.0,
+      "mean_slope_deg": 14.6,
+      "note": "sai along the east edge of Boston",
+      "corridor_km2": 6.66,
+      "bands_km2": 11.58
+    },
+    "D": {
+      "label": 3,
+      "outlet": [
+        72.52264,
+        41.03903
+      ],
+      "area_km2": 119.3,
+      "relief_m": 2203.0,
+      "mean_slope_deg": 15.3,
+      "note": "eastern sai, east of the town (pysheds route)",
+      "corridor_km2": 3.64,
+      "bands_km2": 6.69
+    }
+  }
+}

@@ -1,0 +1,2264 @@
+{
+  "threshold_db": 3.0,
+  "coherence_low": 0.3,
+  "stacks": {
+    "kochkor-ata-nisar-092d": {
+      "track": "092 D, frame 068",
+      "dates": [
+        "2026-06-20",
+        "2026-07-02",
+        "2026-07-14",
+        "2026-07-26"
+      ],
+      "pairs": {
+        "2026-06-20_2026-07-02": {
+          "role": "control",
+          "HH": {
+            "scene_shift_db": -0.04,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 2.75,
+                "brighter_pct": 0.64,
+                "median_change_db": -0.04
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.13,
+                "brighter_pct": 0.13,
+                "median_change_db": 0.05
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 1.05,
+                "brighter_pct": 1.5,
+                "median_change_db": 0.05
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 9.15,
+                "brighter_pct": 0.77,
+                "median_change_db": -0.27
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.4,
+                "brighter_pct": 0.75,
+                "median_change_db": 0.1
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 1.56,
+                "brighter_pct": 2.45,
+                "median_change_db": 0.42
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 11.63,
+                "brighter_pct": 0.35,
+                "median_change_db": -0.35
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.24,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.02
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 2.67,
+                "brighter_pct": 1.21,
+                "median_change_db": 0.24
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 0.79,
+                "brighter_pct": 0.4,
+                "median_change_db": 0.02
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 3.56,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.0
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 0.15,
+                "brighter_pct": 1.06,
+                "median_change_db": 0.16
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 2.52,
+                "brighter_pct": 1.25,
+                "median_change_db": -0.08
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.22,
+                "median_change_db": -0.02
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 1.39,
+                "brighter_pct": 5.69,
+                "median_change_db": 0.48
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 1.79,
+                "brighter_pct": 0.04,
+                "median_change_db": -0.26
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.85,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.13
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 2.33,
+                "brighter_pct": 0.04,
+                "median_change_db": -0.25
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 2.97,
+                "brighter_pct": 0.6,
+                "median_change_db": -0.18
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.05
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 0.46,
+                "brighter_pct": 1.17,
+                "median_change_db": -0.02
+              }
+            }
+          },
+          "HV": {
+            "scene_shift_db": 0.14,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 1.04,
+                "brighter_pct": 0.32,
+                "median_change_db": -0.05
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.13,
+                "median_change_db": -0.11
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 0.61,
+                "brighter_pct": 0.75,
+                "median_change_db": -0.0
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 3.54,
+                "brighter_pct": 0.1,
+                "median_change_db": -0.29
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.27,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.11
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 1.9,
+                "brighter_pct": 0.15,
+                "median_change_db": 0.16
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 4.32,
+                "brighter_pct": 0.25,
+                "median_change_db": -0.19
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.04
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 2.16,
+                "brighter_pct": 0.93,
+                "median_change_db": 0.13
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 0.35,
+                "brighter_pct": 0.16,
+                "median_change_db": 0.01
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 1.05,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.22
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 0.45,
+                "brighter_pct": 0.45,
+                "median_change_db": 0.09
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 0.51,
+                "brighter_pct": 0.17,
+                "median_change_db": -0.03
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.01
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 0.38,
+                "brighter_pct": 0.68,
+                "median_change_db": 0.24
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 0.72,
+                "brighter_pct": 0.02,
+                "median_change_db": -0.23
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.11
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 0.98,
+                "brighter_pct": 0.04,
+                "median_change_db": -0.27
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 0.54,
+                "brighter_pct": 0.04,
+                "median_change_db": -0.08
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.1
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 0.69,
+                "brighter_pct": 0.07,
+                "median_change_db": -0.02
+              }
+            }
+          }
+        },
+        "2026-07-02_2026-07-14": {
+          "role": "event",
+          "HH": {
+            "scene_shift_db": 0.41,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 0.27,
+                "brighter_pct": 3.89,
+                "median_change_db": 0.16
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.12,
+                "brighter_pct": 0.44,
+                "median_change_db": -0.1
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 0.61,
+                "brighter_pct": 1.55,
+                "median_change_db": 0.1
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 0.04,
+                "brighter_pct": 15.07,
+                "median_change_db": 1.45
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.04,
+                "brighter_pct": 4.21,
+                "median_change_db": 0.58
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 0.07,
+                "brighter_pct": 9.22,
+                "median_change_db": 1.25
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 0.05,
+                "brighter_pct": 7.79,
+                "median_change_db": 0.9
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.16,
+                "brighter_pct": 0.64,
+                "median_change_db": 0.32
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 0.09,
+                "brighter_pct": 3.33,
+                "median_change_db": 0.68
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 0.02,
+                "brighter_pct": 10.32,
+                "median_change_db": 1.24
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.42,
+                "median_change_db": 0.68
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 0.02,
+                "brighter_pct": 12.45,
+                "median_change_db": 1.08
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 0.06,
+                "brighter_pct": 14.48,
+                "median_change_db": 1.06
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.54,
+                "brighter_pct": 1.31,
+                "median_change_db": 0.03
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 0.1,
+                "brighter_pct": 7.78,
+                "median_change_db": 0.32
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 0.04,
+                "brighter_pct": 6.03,
+                "median_change_db": 0.72
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.14
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 0.0,
+                "brighter_pct": 6.19,
+                "median_change_db": 0.52
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 0.21,
+                "brighter_pct": 3.88,
+                "median_change_db": 0.32
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.39
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 0.41,
+                "brighter_pct": 0.34,
+                "median_change_db": 0.01
+              }
+            }
+          },
+          "HV": {
+            "scene_shift_db": 0.05,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 0.33,
+                "brighter_pct": 1.06,
+                "median_change_db": -0.01
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.04,
+                "brighter_pct": 0.06,
+                "median_change_db": -0.14
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 0.82,
+                "brighter_pct": 1.53,
+                "median_change_db": 0.01
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 0.03,
+                "brighter_pct": 3.71,
+                "median_change_db": 0.72
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.35,
+                "median_change_db": 0.25
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 0.0,
+                "brighter_pct": 5.39,
+                "median_change_db": 0.99
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 0.01,
+                "brighter_pct": 4.01,
+                "median_change_db": 0.34
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.08,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.02
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 0.0,
+                "brighter_pct": 10.83,
+                "median_change_db": 0.75
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 0.0,
+                "brighter_pct": 4.74,
+                "median_change_db": 0.53
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.32
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 0.0,
+                "brighter_pct": 11.88,
+                "median_change_db": 0.63
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 0.06,
+                "brighter_pct": 4.23,
+                "median_change_db": 0.51
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.11,
+                "median_change_db": -0.04
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 0.22,
+                "brighter_pct": 9.49,
+                "median_change_db": 0.4
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 0.01,
+                "brighter_pct": 1.35,
+                "median_change_db": 0.32
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.04
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 0.02,
+                "brighter_pct": 2.26,
+                "median_change_db": 0.26
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 0.02,
+                "brighter_pct": 0.97,
+                "median_change_db": 0.0
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.08
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 0.05,
+                "brighter_pct": 0.08,
+                "median_change_db": -0.15
+              }
+            }
+          }
+        },
+        "2026-07-14_2026-07-26": {
+          "role": "control",
+          "HH": {
+            "scene_shift_db": -0.35,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 3.81,
+                "brighter_pct": 0.54,
+                "median_change_db": -0.13
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.11,
+                "brighter_pct": 0.13,
+                "median_change_db": 0.13
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 1.11,
+                "brighter_pct": 1.27,
+                "median_change_db": 0.26
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 9.29,
+                "brighter_pct": 0.17,
+                "median_change_db": -1.24
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 2.88,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.52
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 1.9,
+                "brighter_pct": 0.48,
+                "median_change_db": -0.94
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 6.33,
+                "brighter_pct": 0.17,
+                "median_change_db": -0.93
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.56,
+                "median_change_db": -0.14
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 0.79,
+                "brighter_pct": 0.27,
+                "median_change_db": -0.54
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 9.13,
+                "brighter_pct": 0.23,
+                "median_change_db": -1.22
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 0.0,
+                "brighter_pct": 1.67,
+                "median_change_db": -0.48
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 8.59,
+                "brighter_pct": 0.4,
+                "median_change_db": -1.06
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 16.0,
+                "brighter_pct": 0.27,
+                "median_change_db": -1.22
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.22,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.03
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 11.27,
+                "brighter_pct": 1.25,
+                "median_change_db": -0.39
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 6.42,
+                "brighter_pct": 0.18,
+                "median_change_db": -1.15
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.0,
+                "brighter_pct": 1.14,
+                "median_change_db": -0.08
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 6.63,
+                "brighter_pct": 0.22,
+                "median_change_db": -1.11
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 3.72,
+                "brighter_pct": 0.01,
+                "median_change_db": -0.64
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.27,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.34
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 0.2,
+                "brighter_pct": 0.01,
+                "median_change_db": -0.36
+              }
+            }
+          },
+          "HV": {
+            "scene_shift_db": -0.18,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 1.02,
+                "brighter_pct": 0.9,
+                "median_change_db": -0.09
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.01,
+                "brighter_pct": 0.03,
+                "median_change_db": 0.26
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 1.39,
+                "brighter_pct": 2.24,
+                "median_change_db": 0.17
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 1.61,
+                "brighter_pct": 0.13,
+                "median_change_db": -0.66
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.44,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.04
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 0.45,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.75
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 1.45,
+                "brighter_pct": 0.07,
+                "median_change_db": -0.56
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.04,
+                "brighter_pct": 0.12,
+                "median_change_db": 0.16
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 1.63,
+                "brighter_pct": 0.15,
+                "median_change_db": -0.48
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 2.92,
+                "brighter_pct": 0.24,
+                "median_change_db": -0.69
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.04
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 6.43,
+                "brighter_pct": 0.68,
+                "median_change_db": -0.65
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 4.87,
+                "brighter_pct": 0.26,
+                "median_change_db": -0.75
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.05
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 10.86,
+                "brighter_pct": 1.17,
+                "median_change_db": -0.15
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 1.31,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.6
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.19
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 1.76,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.62
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 0.98,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.38
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.07
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 0.12,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.27
+              }
+            }
+          }
+        }
+      },
+      "coherence": {
+        "2026-06-20_2026-07-02": {
+          "elsewhere|all": {
+            "pixels": 284217,
+            "mean": 0.504,
+            "low_pct": 18.09
+          },
+          "elsewhere|built_up": {
+            "pixels": 18456,
+            "mean": 0.727,
+            "low_pct": 0.6
+          },
+          "elsewhere|cropland": {
+            "pixels": 114296,
+            "mean": 0.464,
+            "low_pct": 18.94
+          },
+          "corridor_A|all": {
+            "pixels": 11540,
+            "mean": 0.539,
+            "low_pct": 15.6
+          },
+          "corridor_A|built_up": {
+            "pixels": 2260,
+            "mean": 0.763,
+            "low_pct": 0.75
+          },
+          "corridor_A|cropland": {
+            "pixels": 2693,
+            "mean": 0.484,
+            "low_pct": 17.53
+          },
+          "band_A|all": {
+            "pixels": 20591,
+            "mean": 0.482,
+            "low_pct": 24.89
+          },
+          "band_A|built_up": {
+            "pixels": 2477,
+            "mean": 0.767,
+            "low_pct": 0.73
+          },
+          "band_A|cropland": {
+            "pixels": 5519,
+            "mean": 0.504,
+            "low_pct": 18.77
+          },
+          "corridor_C|all": {
+            "pixels": 16698,
+            "mean": 0.484,
+            "low_pct": 17.84
+          },
+          "corridor_C|built_up": {
+            "pixels": 460,
+            "mean": 0.666,
+            "low_pct": 0.87
+          },
+          "corridor_C|cropland": {
+            "pixels": 6011,
+            "mean": 0.509,
+            "low_pct": 15.21
+          },
+          "band_C|all": {
+            "pixels": 29009,
+            "mean": 0.495,
+            "low_pct": 20.82
+          },
+          "band_C|built_up": {
+            "pixels": 943,
+            "mean": 0.737,
+            "low_pct": 0.53
+          },
+          "band_C|cropland": {
+            "pixels": 6378,
+            "mean": 0.478,
+            "low_pct": 25.49
+          },
+          "corridor_D|all": {
+            "pixels": 9129,
+            "mean": 0.514,
+            "low_pct": 10.27
+          },
+          "corridor_D|built_up": {
+            "pixels": 343,
+            "mean": 0.648,
+            "low_pct": 0.87
+          },
+          "corridor_D|cropland": {
+            "pixels": 5434,
+            "mean": 0.519,
+            "low_pct": 7.36
+          },
+          "band_D|all": {
+            "pixels": 16824,
+            "mean": 0.47,
+            "low_pct": 18.54
+          },
+          "band_D|built_up": {
+            "pixels": 746,
+            "mean": 0.689,
+            "low_pct": 0.94
+          },
+          "band_D|cropland": {
+            "pixels": 8564,
+            "mean": 0.504,
+            "low_pct": 8.9
+          }
+        },
+        "2026-07-02_2026-07-14": {
+          "elsewhere|all": {
+            "pixels": 284217,
+            "mean": 0.526,
+            "low_pct": 15.27
+          },
+          "elsewhere|built_up": {
+            "pixels": 18456,
+            "mean": 0.718,
+            "low_pct": 0.72
+          },
+          "elsewhere|cropland": {
+            "pixels": 114296,
+            "mean": 0.494,
+            "low_pct": 13.8
+          },
+          "corridor_A|all": {
+            "pixels": 11540,
+            "mean": 0.473,
+            "low_pct": 21.39
+          },
+          "corridor_A|built_up": {
+            "pixels": 2260,
+            "mean": 0.64,
+            "low_pct": 2.96
+          },
+          "corridor_A|cropland": {
+            "pixels": 2693,
+            "mean": 0.46,
+            "low_pct": 16.56
+          },
+          "band_A|all": {
+            "pixels": 20591,
+            "mean": 0.468,
+            "low_pct": 25.2
+          },
+          "band_A|built_up": {
+            "pixels": 2477,
+            "mean": 0.714,
+            "low_pct": 1.61
+          },
+          "band_A|cropland": {
+            "pixels": 5519,
+            "mean": 0.516,
+            "low_pct": 15.67
+          },
+          "corridor_C|all": {
+            "pixels": 16698,
+            "mean": 0.467,
+            "low_pct": 18.55
+          },
+          "corridor_C|built_up": {
+            "pixels": 460,
+            "mean": 0.652,
+            "low_pct": 0.87
+          },
+          "corridor_C|cropland": {
+            "pixels": 6011,
+            "mean": 0.49,
+            "low_pct": 14.04
+          },
+          "band_C|all": {
+            "pixels": 29009,
+            "mean": 0.498,
+            "low_pct": 17.49
+          },
+          "band_C|built_up": {
+            "pixels": 943,
+            "mean": 0.702,
+            "low_pct": 1.38
+          },
+          "band_C|cropland": {
+            "pixels": 6378,
+            "mean": 0.505,
+            "low_pct": 15.37
+          },
+          "corridor_D|all": {
+            "pixels": 9129,
+            "mean": 0.526,
+            "low_pct": 10.98
+          },
+          "corridor_D|built_up": {
+            "pixels": 343,
+            "mean": 0.681,
+            "low_pct": 1.17
+          },
+          "corridor_D|cropland": {
+            "pixels": 5434,
+            "mean": 0.54,
+            "low_pct": 7.99
+          },
+          "band_D|all": {
+            "pixels": 16824,
+            "mean": 0.486,
+            "low_pct": 19.24
+          },
+          "band_D|built_up": {
+            "pixels": 746,
+            "mean": 0.72,
+            "low_pct": 0.4
+          },
+          "band_D|cropland": {
+            "pixels": 8564,
+            "mean": 0.551,
+            "low_pct": 5.13
+          }
+        },
+        "2026-07-14_2026-07-26": {
+          "elsewhere|all": {
+            "pixels": 284217,
+            "mean": 0.542,
+            "low_pct": 14.48
+          },
+          "elsewhere|built_up": {
+            "pixels": 18456,
+            "mean": 0.756,
+            "low_pct": 0.33
+          },
+          "elsewhere|cropland": {
+            "pixels": 114296,
+            "mean": 0.512,
+            "low_pct": 13.18
+          },
+          "corridor_A|all": {
+            "pixels": 11540,
+            "mean": 0.549,
+            "low_pct": 12.33
+          },
+          "corridor_A|built_up": {
+            "pixels": 2260,
+            "mean": 0.707,
+            "low_pct": 0.97
+          },
+          "corridor_A|cropland": {
+            "pixels": 2693,
+            "mean": 0.516,
+            "low_pct": 10.95
+          },
+          "band_A|all": {
+            "pixels": 20591,
+            "mean": 0.512,
+            "low_pct": 20.42
+          },
+          "band_A|built_up": {
+            "pixels": 2477,
+            "mean": 0.757,
+            "low_pct": 0.69
+          },
+          "band_A|cropland": {
+            "pixels": 5519,
+            "mean": 0.595,
+            "low_pct": 5.2
+          },
+          "corridor_C|all": {
+            "pixels": 16698,
+            "mean": 0.514,
+            "low_pct": 14.65
+          },
+          "corridor_C|built_up": {
+            "pixels": 460,
+            "mean": 0.69,
+            "low_pct": 1.09
+          },
+          "corridor_C|cropland": {
+            "pixels": 6011,
+            "mean": 0.549,
+            "low_pct": 12.44
+          },
+          "band_C|all": {
+            "pixels": 29009,
+            "mean": 0.514,
+            "low_pct": 17.24
+          },
+          "band_C|built_up": {
+            "pixels": 943,
+            "mean": 0.742,
+            "low_pct": 0.64
+          },
+          "band_C|cropland": {
+            "pixels": 6378,
+            "mean": 0.526,
+            "low_pct": 14.83
+          },
+          "corridor_D|all": {
+            "pixels": 9129,
+            "mean": 0.582,
+            "low_pct": 5.29
+          },
+          "corridor_D|built_up": {
+            "pixels": 343,
+            "mean": 0.718,
+            "low_pct": 0.0
+          },
+          "corridor_D|cropland": {
+            "pixels": 5434,
+            "mean": 0.589,
+            "low_pct": 2.67
+          },
+          "band_D|all": {
+            "pixels": 16824,
+            "mean": 0.499,
+            "low_pct": 18.36
+          },
+          "band_D|built_up": {
+            "pixels": 746,
+            "mean": 0.758,
+            "low_pct": 0.0
+          },
+          "band_D|cropland": {
+            "pixels": 8564,
+            "mean": 0.558,
+            "low_pct": 4.85
+          }
+        }
+      }
+    },
+    "kochkor-ata-nisar-156a": {
+      "track": "156 A, frame 022",
+      "dates": [
+        "2026-06-25",
+        "2026-07-07",
+        "2026-07-19",
+        "2026-08-12"
+      ],
+      "pairs": {
+        "2026-06-25_2026-07-07": {
+          "role": "control",
+          "HH": {
+            "scene_shift_db": -0.59,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 2.85,
+                "brighter_pct": 2.41,
+                "median_change_db": -0.05
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.09,
+                "brighter_pct": 0.1,
+                "median_change_db": 0.34
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 0.51,
+                "brighter_pct": 6.06,
+                "median_change_db": 0.46
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 0.24,
+                "brighter_pct": 1.1,
+                "median_change_db": 0.06
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.04,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.44
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 0.04,
+                "brighter_pct": 3.57,
+                "median_change_db": 0.8
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 3.43,
+                "brighter_pct": 0.77,
+                "median_change_db": 0.06
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.04,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.37
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 0.26,
+                "brighter_pct": 2.87,
+                "median_change_db": 1.01
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 4.97,
+                "brighter_pct": 1.93,
+                "median_change_db": -0.44
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.03
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 0.38,
+                "brighter_pct": 5.37,
+                "median_change_db": 0.26
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 4.92,
+                "brighter_pct": 2.54,
+                "median_change_db": -0.24
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.45
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 0.46,
+                "brighter_pct": 11.68,
+                "median_change_db": 0.96
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 0.67,
+                "brighter_pct": 0.2,
+                "median_change_db": -0.4
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.57,
+                "median_change_db": 0.01
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 0.72,
+                "brighter_pct": 0.24,
+                "median_change_db": -0.47
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 0.83,
+                "brighter_pct": 0.69,
+                "median_change_db": -0.16
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.33
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 0.11,
+                "brighter_pct": 1.33,
+                "median_change_db": -0.18
+              }
+            }
+          },
+          "HV": {
+            "scene_shift_db": -0.27,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 0.92,
+                "brighter_pct": 0.89,
+                "median_change_db": -0.06
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.02,
+                "median_change_db": 0.12
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 0.99,
+                "brighter_pct": 2.24,
+                "median_change_db": 0.24
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 0.1,
+                "brighter_pct": 0.1,
+                "median_change_db": 0.06
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.18
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.19,
+                "median_change_db": 0.52
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 0.91,
+                "brighter_pct": 0.27,
+                "median_change_db": 0.05
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.2
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 0.05,
+                "brighter_pct": 1.01,
+                "median_change_db": 0.55
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 1.36,
+                "brighter_pct": 0.35,
+                "median_change_db": -0.13
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.05
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 0.05,
+                "brighter_pct": 0.96,
+                "median_change_db": 0.26
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 1.18,
+                "brighter_pct": 0.71,
+                "median_change_db": -0.2
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.09
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 0.0,
+                "brighter_pct": 3.22,
+                "median_change_db": 0.53
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 0.62,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.35
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.0
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 0.91,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.39
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 0.2,
+                "brighter_pct": 0.33,
+                "median_change_db": -0.1
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.15
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 0.11,
+                "brighter_pct": 0.66,
+                "median_change_db": -0.19
+              }
+            }
+          }
+        },
+        "2026-07-07_2026-07-19": {
+          "role": "event",
+          "HH": {
+            "scene_shift_db": 0.03,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 0.38,
+                "brighter_pct": 0.46,
+                "median_change_db": -0.01
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.03,
+                "brighter_pct": 0.13,
+                "median_change_db": 0.01
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 0.91,
+                "brighter_pct": 1.02,
+                "median_change_db": -0.1
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 0.2,
+                "brighter_pct": 1.22,
+                "median_change_db": 0.36
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.04,
+                "median_change_db": 0.26
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 0.56,
+                "brighter_pct": 1.78,
+                "median_change_db": 0.37
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 0.06,
+                "brighter_pct": 0.36,
+                "median_change_db": 0.17
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.12,
+                "median_change_db": 0.16
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 0.18,
+                "brighter_pct": 0.75,
+                "median_change_db": 0.01
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 0.13,
+                "brighter_pct": 1.61,
+                "median_change_db": 0.16
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.14
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 0.27,
+                "brighter_pct": 4.02,
+                "median_change_db": 0.06
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.34,
+                "median_change_db": 0.06
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.54,
+                "median_change_db": -0.07
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 0.02,
+                "brighter_pct": 0.82,
+                "median_change_db": 0.12
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 0.93,
+                "brighter_pct": 0.05,
+                "median_change_db": -0.03
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.03
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 1.57,
+                "brighter_pct": 0.07,
+                "median_change_db": -0.05
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 0.77,
+                "brighter_pct": 0.16,
+                "median_change_db": -0.12
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.01
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 1.51,
+                "brighter_pct": 0.28,
+                "median_change_db": -0.29
+              }
+            }
+          },
+          "HV": {
+            "scene_shift_db": -0.02,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 0.49,
+                "brighter_pct": 0.16,
+                "median_change_db": -0.06
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.02,
+                "brighter_pct": 0.03,
+                "median_change_db": -0.03
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 1.21,
+                "brighter_pct": 0.39,
+                "median_change_db": -0.15
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 0.0,
+                "brighter_pct": 1.08,
+                "median_change_db": 0.14
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.04,
+                "median_change_db": 0.14
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 0.0,
+                "brighter_pct": 3.49,
+                "median_change_db": 0.17
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 0.01,
+                "brighter_pct": 0.01,
+                "median_change_db": 0.02
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.05
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.05,
+                "median_change_db": -0.13
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 0.23,
+                "brighter_pct": 0.87,
+                "median_change_db": 0.01
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.21,
+                "median_change_db": 0.13
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 0.62,
+                "brighter_pct": 2.36,
+                "median_change_db": 0.02
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 0.04,
+                "brighter_pct": 0.07,
+                "median_change_db": -0.0
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.01
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 0.14,
+                "brighter_pct": 0.24,
+                "median_change_db": 0.01
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 0.5,
+                "brighter_pct": 0.38,
+                "median_change_db": -0.04
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.28,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.21
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 0.83,
+                "brighter_pct": 0.59,
+                "median_change_db": -0.07
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 0.08,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.15
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.11
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 0.16,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.28
+              }
+            }
+          }
+        },
+        "2026-07-19_2026-08-12": {
+          "role": "control",
+          "HH": {
+            "scene_shift_db": 0.29,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 1.07,
+                "brighter_pct": 1.42,
+                "median_change_db": -0.09
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.14,
+                "brighter_pct": 0.1,
+                "median_change_db": -0.06
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 2.55,
+                "brighter_pct": 3.55,
+                "median_change_db": -0.24
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 0.43,
+                "brighter_pct": 0.24,
+                "median_change_db": -0.5
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.29
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 0.52,
+                "brighter_pct": 0.26,
+                "median_change_db": -0.54
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 0.89,
+                "brighter_pct": 0.37,
+                "median_change_db": -0.36
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.24,
+                "brighter_pct": 0.04,
+                "median_change_db": -0.27
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 2.96,
+                "brighter_pct": 1.3,
+                "median_change_db": -0.38
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 0.55,
+                "brighter_pct": 1.98,
+                "median_change_db": -0.27
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.37
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 1.26,
+                "brighter_pct": 5.54,
+                "median_change_db": -0.37
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 0.31,
+                "brighter_pct": 1.31,
+                "median_change_db": -0.05
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.33,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.19
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 1.17,
+                "brighter_pct": 5.99,
+                "median_change_db": 0.28
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 1.08,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.62
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.57,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.11
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 1.61,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.77
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 1.23,
+                "brighter_pct": 0.13,
+                "median_change_db": -0.51
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 1.07,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.26
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 2.2,
+                "brighter_pct": 0.25,
+                "median_change_db": -0.71
+              }
+            }
+          },
+          "HV": {
+            "scene_shift_db": -0.57,
+            "cells": {
+              "elsewhere|all": {
+                "pixels": 256665,
+                "darker_pct": 1.33,
+                "brighter_pct": 3.86,
+                "median_change_db": -0.01
+              },
+              "elsewhere|built_up": {
+                "pixels": 17983,
+                "darker_pct": 0.07,
+                "brighter_pct": 0.04,
+                "median_change_db": 0.25
+              },
+              "elsewhere|cropland": {
+                "pixels": 101334,
+                "darker_pct": 3.13,
+                "brighter_pct": 9.69,
+                "median_change_db": 0.01
+              },
+              "corridor_A|all": {
+                "pixels": 11523,
+                "darker_pct": 0.42,
+                "brighter_pct": 0.37,
+                "median_change_db": -0.17
+              },
+              "corridor_A|built_up": {
+                "pixels": 2255,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.05
+              },
+              "corridor_A|cropland": {
+                "pixels": 2690,
+                "darker_pct": 1.26,
+                "brighter_pct": 0.26,
+                "median_change_db": -0.12
+              },
+              "band_A|all": {
+                "pixels": 20569,
+                "darker_pct": 0.77,
+                "brighter_pct": 1.03,
+                "median_change_db": -0.22
+              },
+              "band_A|built_up": {
+                "pixels": 2494,
+                "darker_pct": 0.16,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.15
+              },
+              "band_A|cropland": {
+                "pixels": 5466,
+                "darker_pct": 2.71,
+                "brighter_pct": 3.88,
+                "median_change_db": -0.14
+              },
+              "corridor_C|all": {
+                "pixels": 16777,
+                "darker_pct": 0.86,
+                "brighter_pct": 3.94,
+                "median_change_db": -0.27
+              },
+              "corridor_C|built_up": {
+                "pixels": 478,
+                "darker_pct": 1.88,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.2
+              },
+              "corridor_C|cropland": {
+                "pixels": 6016,
+                "darker_pct": 2.09,
+                "brighter_pct": 10.99,
+                "median_change_db": -0.21
+              },
+              "band_C|all": {
+                "pixels": 28999,
+                "darker_pct": 0.46,
+                "brighter_pct": 4.44,
+                "median_change_db": -0.07
+              },
+              "band_C|built_up": {
+                "pixels": 918,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.33,
+                "median_change_db": 0.22
+              },
+              "band_C|cropland": {
+                "pixels": 6309,
+                "darker_pct": 1.44,
+                "brighter_pct": 20.34,
+                "median_change_db": 0.54
+              },
+              "corridor_D|all": {
+                "pixels": 9127,
+                "darker_pct": 0.99,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.41
+              },
+              "corridor_D|built_up": {
+                "pixels": 352,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": 0.25
+              },
+              "corridor_D|cropland": {
+                "pixels": 5400,
+                "darker_pct": 1.54,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.54
+              },
+              "band_D|all": {
+                "pixels": 16784,
+                "darker_pct": 1.36,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.43
+              },
+              "band_D|built_up": {
+                "pixels": 745,
+                "darker_pct": 0.0,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.05
+              },
+              "band_D|cropland": {
+                "pixels": 8540,
+                "darker_pct": 2.67,
+                "brighter_pct": 0.0,
+                "median_change_db": -0.61
+              }
+            }
+          }
+        }
+      },
+      "coherence": {
+        "2026-06-25_2026-07-07": {
+          "elsewhere|all": {
+            "pixels": 276868,
+            "mean": 0.546,
+            "low_pct": 14.02
+          },
+          "elsewhere|built_up": {
+            "pixels": 18525,
+            "mean": 0.737,
+            "low_pct": 0.25
+          },
+          "elsewhere|cropland": {
+            "pixels": 110381,
+            "mean": 0.51,
+            "low_pct": 14.55
+          },
+          "corridor_A|all": {
+            "pixels": 11516,
+            "mean": 0.571,
+            "low_pct": 10.16
+          },
+          "corridor_A|built_up": {
+            "pixels": 2259,
+            "mean": 0.721,
+            "low_pct": 0.22
+          },
+          "corridor_A|cropland": {
+            "pixels": 2717,
+            "mean": 0.527,
+            "low_pct": 12.99
+          },
+          "band_A|all": {
+            "pixels": 20591,
+            "mean": 0.52,
+            "low_pct": 17.73
+          },
+          "band_A|built_up": {
+            "pixels": 2477,
+            "mean": 0.748,
+            "low_pct": 0.08
+          },
+          "band_A|cropland": {
+            "pixels": 5487,
+            "mean": 0.51,
+            "low_pct": 10.72
+          },
+          "corridor_C|all": {
+            "pixels": 16674,
+            "mean": 0.542,
+            "low_pct": 13.72
+          },
+          "corridor_C|built_up": {
+            "pixels": 466,
+            "mean": 0.708,
+            "low_pct": 0.21
+          },
+          "corridor_C|cropland": {
+            "pixels": 5979,
+            "mean": 0.509,
+            "low_pct": 14.02
+          },
+          "band_C|all": {
+            "pixels": 28995,
+            "mean": 0.517,
+            "low_pct": 18.82
+          },
+          "band_C|built_up": {
+            "pixels": 952,
+            "mean": 0.707,
+            "low_pct": 0.11
+          },
+          "band_C|cropland": {
+            "pixels": 6352,
+            "mean": 0.445,
+            "low_pct": 23.44
+          },
+          "corridor_D|all": {
+            "pixels": 9118,
+            "mean": 0.581,
+            "low_pct": 4.51
+          },
+          "corridor_D|built_up": {
+            "pixels": 330,
+            "mean": 0.7,
+            "low_pct": 0.91
+          },
+          "corridor_D|cropland": {
+            "pixels": 5411,
+            "mean": 0.578,
+            "low_pct": 2.96
+          },
+          "band_D|all": {
+            "pixels": 16806,
+            "mean": 0.508,
+            "low_pct": 15.91
+          },
+          "band_D|built_up": {
+            "pixels": 748,
+            "mean": 0.743,
+            "low_pct": 0.13
+          },
+          "band_D|cropland": {
+            "pixels": 8571,
+            "mean": 0.55,
+            "low_pct": 6.17
+          }
+        },
+        "2026-07-07_2026-07-19": {
+          "elsewhere|all": {
+            "pixels": 276868,
+            "mean": 0.559,
+            "low_pct": 11.6
+          },
+          "elsewhere|built_up": {
+            "pixels": 18525,
+            "mean": 0.721,
+            "low_pct": 0.44
+          },
+          "elsewhere|cropland": {
+            "pixels": 110381,
+            "mean": 0.513,
+            "low_pct": 12.5
+          },
+          "corridor_A|all": {
+            "pixels": 11516,
+            "mean": 0.501,
+            "low_pct": 13.75
+          },
+          "corridor_A|built_up": {
+            "pixels": 2259,
+            "mean": 0.619,
+            "low_pct": 3.19
+          },
+          "corridor_A|cropland": {
+            "pixels": 2717,
+            "mean": 0.494,
+            "low_pct": 10.71
+          },
+          "band_A|all": {
+            "pixels": 20591,
+            "mean": 0.499,
+            "low_pct": 17.59
+          },
+          "band_A|built_up": {
+            "pixels": 2477,
+            "mean": 0.702,
+            "low_pct": 1.53
+          },
+          "band_A|cropland": {
+            "pixels": 5487,
+            "mean": 0.465,
+            "low_pct": 16.99
+          },
+          "corridor_C|all": {
+            "pixels": 16674,
+            "mean": 0.526,
+            "low_pct": 14.0
+          },
+          "corridor_C|built_up": {
+            "pixels": 466,
+            "mean": 0.699,
+            "low_pct": 0.86
+          },
+          "corridor_C|cropland": {
+            "pixels": 5979,
+            "mean": 0.48,
+            "low_pct": 15.39
+          },
+          "band_C|all": {
+            "pixels": 28995,
+            "mean": 0.525,
+            "low_pct": 16.39
+          },
+          "band_C|built_up": {
+            "pixels": 952,
+            "mean": 0.669,
+            "low_pct": 0.63
+          },
+          "band_C|cropland": {
+            "pixels": 6352,
+            "mean": 0.445,
+            "low_pct": 19.84
+          },
+          "corridor_D|all": {
+            "pixels": 9118,
+            "mean": 0.566,
+            "low_pct": 7.1
+          },
+          "corridor_D|built_up": {
+            "pixels": 330,
+            "mean": 0.715,
+            "low_pct": 0.0
+          },
+          "corridor_D|cropland": {
+            "pixels": 5411,
+            "mean": 0.56,
+            "low_pct": 6.58
+          },
+          "band_D|all": {
+            "pixels": 16806,
+            "mean": 0.531,
+            "low_pct": 11.75
+          },
+          "band_D|built_up": {
+            "pixels": 748,
+            "mean": 0.746,
+            "low_pct": 0.4
+          },
+          "band_D|cropland": {
+            "pixels": 8571,
+            "mean": 0.572,
+            "low_pct": 4.59
+          }
+        },
+        "2026-07-19_2026-08-12": {
+          "elsewhere|all": {
+            "pixels": 276868,
+            "mean": 0.518,
+            "low_pct": 16.08
+          },
+          "elsewhere|built_up": {
+            "pixels": 18525,
+            "mean": 0.699,
+            "low_pct": 0.46
+          },
+          "elsewhere|cropland": {
+            "pixels": 110381,
+            "mean": 0.447,
+            "low_pct": 20.73
+          },
+          "corridor_A|all": {
+            "pixels": 11516,
+            "mean": 0.517,
+            "low_pct": 12.9
+          },
+          "corridor_A|built_up": {
+            "pixels": 2259,
+            "mean": 0.636,
+            "low_pct": 1.95
+          },
+          "corridor_A|cropland": {
+            "pixels": 2717,
+            "mean": 0.452,
+            "low_pct": 19.21
+          },
+          "band_A|all": {
+            "pixels": 20591,
+            "mean": 0.483,
+            "low_pct": 20.67
+          },
+          "band_A|built_up": {
+            "pixels": 2477,
+            "mean": 0.696,
+            "low_pct": 0.77
+          },
+          "band_A|cropland": {
+            "pixels": 5487,
+            "mean": 0.425,
+            "low_pct": 20.28
+          },
+          "corridor_C|all": {
+            "pixels": 16674,
+            "mean": 0.516,
+            "low_pct": 16.01
+          },
+          "corridor_C|built_up": {
+            "pixels": 466,
+            "mean": 0.673,
+            "low_pct": 0.43
+          },
+          "corridor_C|cropland": {
+            "pixels": 5979,
+            "mean": 0.456,
+            "low_pct": 20.56
+          },
+          "band_C|all": {
+            "pixels": 28995,
+            "mean": 0.491,
+            "low_pct": 21.57
+          },
+          "band_C|built_up": {
+            "pixels": 952,
+            "mean": 0.658,
+            "low_pct": 0.74
+          },
+          "band_C|cropland": {
+            "pixels": 6352,
+            "mean": 0.395,
+            "low_pct": 30.45
+          },
+          "corridor_D|all": {
+            "pixels": 9118,
+            "mean": 0.553,
+            "low_pct": 6.42
+          },
+          "corridor_D|built_up": {
+            "pixels": 330,
+            "mean": 0.689,
+            "low_pct": 0.3
+          },
+          "corridor_D|cropland": {
+            "pixels": 5411,
+            "mean": 0.545,
+            "low_pct": 5.58
+          },
+          "band_D|all": {
+            "pixels": 16806,
+            "mean": 0.481,
+            "low_pct": 18.11
+          },
+          "band_D|built_up": {
+            "pixels": 748,
+            "mean": 0.708,
+            "low_pct": 0.8
+          },
+          "band_D|cropland": {
+            "pixels": 8571,
+            "mean": 0.501,
+            "low_pct": 11.13
+          }
+        }
+      }
+    }
+  }
+}

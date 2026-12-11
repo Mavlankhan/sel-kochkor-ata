@@ -1,0 +1,16 @@
+{
+  "site_id": "kochkor-ata-nisar-156a",
+  "from": "2026-06-25",
+  "to": "2026-07-07",
+  "polarization": "hh",
+  "threshold_db": 3.0,
+  "valid_pct": 100.0,
+  "darker_pct": 2.9,
+  "brighter_pct": 2.2,
+  "changed_pct": 5.0,
+  "darker_km2": 4.1491,
+  "brighter_km2": 3.1076,
+  "changed_km2": 7.2567,
+  "mean_delta_db": -0.7,
+  "scene_shift_db": -0.6
+}

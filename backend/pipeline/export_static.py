@@ -14,6 +14,7 @@ The web reads these files when VITE_API_URL is empty (the default deploy), so th
 visitors see unless the API is hosted. Layout (web/src/core/api/client.ts), under data/web/:
 
     event.json                          GET /event   (the website starts here)
+    analysis/*.json, *.geojson          event-level tables and sai outlines (export_analysis)
     sites.json                          GET /sites   (merged: earlier exported sites kept)
     sites/{id}.json                     GET /sites/{id}
     sites/{id}/layers/{layer}/{date}.png
@@ -37,6 +38,7 @@ from app.features.event.service import EventService
 from app.features.sites.repository import EXT_DIR, LAYERS_DIR, SiteRepository
 from app.features.sites.schemas import SiteSummary
 from app.features.sites.service import SiteService
+from pipeline.export_analysis import CONFIG_FILE, DERIVED_DIR, export_analysis
 
 SITE_DATA_DIR = REPO_ROOT / "data" / "web"
 log = get_logger("export")
@@ -120,7 +122,8 @@ def main() -> None:
     exported = export_static(settings.data_dir, args.out, args.sites)
     index = args.out / "sites.json"
     shipped = {entry["id"] for entry in json.loads(index.read_text())} if index.is_file() else set()
-    export_event(settings.event_file, args.out, shipped)
+    analysis = export_analysis(DERIVED_DIR, args.out, CONFIG_FILE)
+    export_event(settings.event_file, args.out, shipped | set(analysis["ready_stacks"]))
     log.info("Exported %d site(s) and event.json to %s", len(exported), args.out)
 
 

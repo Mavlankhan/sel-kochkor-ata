@@ -1,0 +1,22 @@
+[
+  {
+    "id": "kochkor-ata-nisar-092d",
+    "name": "Kochkor-Ata, NISAR track 092 D, frame 068",
+    "center": [
+      72.46000000000001,
+      41.055022992061566
+    ],
+    "change_type": "mudflow",
+    "source": "nisar"
+  },
+  {
+    "id": "kochkor-ata-nisar-156a",
+    "name": "Kochkor-Ata, NISAR track 156 A, frame 022",
+    "center": [
+      72.46000000000001,
+      41.055022992061566
+    ],
+    "change_type": "mudflow",
+    "source": "nisar"
+  }
+]

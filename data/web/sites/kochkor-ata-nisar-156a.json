@@ -1,0 +1,269 @@
+{
+  "id": "kochkor-ata-nisar-156a",
+  "name": "Kochkor-Ata, NISAR track 156 A, frame 022",
+  "center": [
+    72.46000000000001,
+    41.055022992061566
+  ],
+  "change_type": "mudflow",
+  "source": "nisar",
+  "corners": [
+    [
+      72.39,
+      41.109999999999985
+    ],
+    [
+      72.53,
+      41.109999999999985
+    ],
+    [
+      72.53,
+      40.99999999999999
+    ],
+    [
+      72.39,
+      40.99999999999999
+    ]
+  ],
+  "layers": [
+    "hh",
+    "hv",
+    "rgb"
+  ],
+  "acquisitions": [
+    {
+      "date": "2026-06-25",
+      "granule_id": "NISAR_L2_PR_GCOV_023_156_A_022_2005_DHDH_A_20260625T001601_20260625T001636_P05023_N_F_J_001",
+      "band": "L",
+      "polarizations": [
+        "HH",
+        "HV"
+      ]
+    },
+    {
+      "date": "2026-07-07",
+      "granule_id": "NISAR_L2_PR_GCOV_024_156_A_022_2005_DHDH_A_20260707T001601_20260707T001635_P05023_N_F_J_001",
+      "band": "L",
+      "polarizations": [
+        "HH",
+        "HV"
+      ]
+    },
+    {
+      "date": "2026-07-19",
+      "granule_id": "NISAR_L2_PR_GCOV_025_156_A_022_2005_DHDH_A_20260719T001600_20260719T001635_P05023_N_F_J_001",
+      "band": "L",
+      "polarizations": [
+        "HH",
+        "HV"
+      ]
+    },
+    {
+      "date": "2026-08-12",
+      "granule_id": "NISAR_L2_PR_GCOV_027_156_A_022_2005_DHDH_A_20260812T001558_20260812T001633_P05023_N_F_J_001",
+      "band": "L",
+      "polarizations": [
+        "HH",
+        "HV"
+      ]
+    }
+  ],
+  "points_of_interest": [
+    {
+      "id": "settlement-0",
+      "name": "Кочкор-Ата",
+      "lon": 72.4833977,
+      "lat": 41.0353883,
+      "note": "Settlement point from OpenStreetMap, not a measured flow location."
+    },
+    {
+      "id": "settlement-1",
+      "name": "Бостон",
+      "lon": 72.4466329,
+      "lat": 41.0365606,
+      "note": "Settlement point from OpenStreetMap, not a measured flow location."
+    },
+    {
+      "id": "settlement-2",
+      "name": "Курулуш",
+      "lon": 72.4738123,
+      "lat": 41.0303859,
+      "note": "Settlement point from OpenStreetMap, not a measured flow location."
+    }
+  ],
+  "attribution": "Contains NISAR L-band data (NASA/ISRO), distributed by the ASF DAAC. Processed with the TRACE / Data Nebula pipeline.",
+  "display": {
+    "hh": {
+      "min_db": -25.0,
+      "max_db": 0.0
+    },
+    "hv": {
+      "min_db": -32.0,
+      "max_db": -8.0
+    },
+    "ratio": {
+      "min_db": 0.0,
+      "max_db": 15.0
+    },
+    "change_threshold_db": 3.0,
+    "water_threshold_db": -18.0,
+    "darker_color": "#d73027",
+    "brighter_color": "#4575b4",
+    "water_color": "#1e90ff"
+  },
+  "event_story": {
+    "region": "Nooken district, Jalal-Abad region",
+    "country": "Kyrgyzstan",
+    "event": {
+      "date": "2026-07-13",
+      "label": "Mudflow from sais above Kochkor-Ata, about 19:30 local time",
+      "source": {
+        "name": "Economist.kg, со ссылкой на пресс-службу МЧС КР",
+        "url": "https://economist.kg/society/2026/07/14/nooken-sel-417-dvorov/"
+      }
+    },
+    "facts": [],
+    "story": {},
+    "layers": [
+      {
+        "id": "coherence",
+        "kind": "coherence",
+        "title": "Coherence",
+        "unit": "0–1",
+        "description": "How alike two passes 12 days apart are. Low means the surface changed (sliding ground, but also snow, wet soil or growing plants).",
+        "source": {
+          "name": "NISAR L2 GUNW (NASA/ISRO), ASF DAAC",
+          "url": "https://nisar-docs.asf.alaska.edu/gunw/"
+        },
+        "frames": [
+          {
+            "from": "2026-06-25",
+            "to": "2026-07-07",
+            "file": "ext/coherence/2026-06-25_2026-07-07.png"
+          },
+          {
+            "from": "2026-07-07",
+            "to": "2026-07-19",
+            "file": "ext/coherence/2026-07-07_2026-07-19.png"
+          },
+          {
+            "from": "2026-07-19",
+            "to": "2026-08-12",
+            "file": "ext/coherence/2026-07-19_2026-08-12.png"
+          }
+        ],
+        "legend": {
+          "colors": [
+            "#0000ff",
+            "#ffd9a3"
+          ],
+          "labels": [
+            "0 changed",
+            "1 unchanged"
+          ]
+        }
+      },
+      {
+        "id": "displacement",
+        "kind": "displacement",
+        "title": "Ground motion",
+        "unit": "cm",
+        "description": "Movement toward or away from the satellite in 12 days, relative to the site median. Blank where coherence is too low to trust.",
+        "source": {
+          "name": "NISAR L2 GUNW (NASA/ISRO), ASF DAAC",
+          "url": "https://nisar-docs.asf.alaska.edu/gunw/"
+        },
+        "frames": [
+          {
+            "from": "2026-06-25",
+            "to": "2026-07-07",
+            "file": "ext/displacement/2026-06-25_2026-07-07.png"
+          },
+          {
+            "from": "2026-07-07",
+            "to": "2026-07-19",
+            "file": "ext/displacement/2026-07-07_2026-07-19.png"
+          },
+          {
+            "from": "2026-07-19",
+            "to": "2026-08-12",
+            "file": "ext/displacement/2026-07-19_2026-08-12.png"
+          }
+        ],
+        "legend": {
+          "colors": [
+            "#e63c32",
+            "#00000000",
+            "#326ef0"
+          ],
+          "labels": [
+            "−1.5 cm away",
+            "0",
+            "+1.5 cm toward"
+          ]
+        }
+      },
+      {
+        "id": "coherence_change",
+        "kind": "coherence-change",
+        "title": "Coherence drop at the event",
+        "unit": "Δ 0–1",
+        "description": "Coherence across the event (2026-07-07 → 2026-07-19) minus coherence of the pair before it (2026-06-25 → 2026-07-07). Blue where the ground decorrelated more across the event than before; weather and plants affect both pairs alike. Whole site: mean +0.01, 5.5% of pixels dropped by ≥ 0.2.",
+        "source": {
+          "name": "NISAR L2 GUNW (NASA/ISRO), ASF DAAC",
+          "url": "https://nisar-docs.asf.alaska.edu/gunw/"
+        },
+        "frames": [
+          {
+            "from": "2026-07-07",
+            "to": "2026-07-19",
+            "file": "ext/coherence_change/2026-07-07_2026-07-19.png"
+          }
+        ],
+        "legend": {
+          "colors": [
+            "#00000000",
+            "#0000ff"
+          ],
+          "labels": [
+            "no drop",
+            "−0.5 or more"
+          ]
+        }
+      }
+    ],
+    "overlays": [
+      {
+        "id": "radar_blind",
+        "kind": "image",
+        "title": "Radar blind spots",
+        "file": "ext/radar_blind.png",
+        "description": "Slopes the radar cannot see from this track: layover (steep slopes facing the radar) and shadow (steep slopes facing away). From local terrain slope only; a ridge hiding a valley further away is not marked.",
+        "source": {
+          "name": "Copernicus DEM GLO-30 (© DLR e.V., © Airbus; provided under COPERNICUS by the EU and ESA) + NISAR GCOV look geometry",
+          "url": "https://registry.opendata.aws/copernicus-dem/"
+        }
+      }
+    ],
+    "rain": null,
+    "raw_example": {
+      "linear": "ext/raw/2026-07-07_linear.png",
+      "db": "layers/hh/2026-07-07.png",
+      "date": "2026-07-07"
+    },
+    "point_extras": {
+      "settlement-0": "ext/points/settlement-0.json",
+      "settlement-1": "ext/points/settlement-1.json",
+      "settlement-2": "ext/points/settlement-2.json"
+    },
+    "exposure": null,
+    "validation": null,
+    "limitations": []
+  },
+  "dates": [
+    "2026-06-25",
+    "2026-07-07",
+    "2026-07-19",
+    "2026-08-12"
+  ]
+}

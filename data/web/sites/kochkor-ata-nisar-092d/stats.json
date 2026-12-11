@@ -1,0 +1,30 @@
+{
+  "site_id": "kochkor-ata-nisar-092d",
+  "water_threshold_db": -18.0,
+  "series": [
+    {
+      "date": "2026-06-20",
+      "water_km2": 5.113,
+      "mean_hh_db": -7.506,
+      "mean_hv_db": -16.892
+    },
+    {
+      "date": "2026-07-02",
+      "water_km2": 8.1319,
+      "mean_hh_db": -7.612,
+      "mean_hv_db": -16.87
+    },
+    {
+      "date": "2026-07-14",
+      "water_km2": 2.5865,
+      "mean_hh_db": -6.755,
+      "mean_hv_db": -16.67
+    },
+    {
+      "date": "2026-07-26",
+      "water_km2": 9.8546,
+      "mean_hh_db": -7.511,
+      "mean_hv_db": -16.913
+    }
+  ]
+}
