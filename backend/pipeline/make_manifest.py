@@ -15,6 +15,8 @@ from pipeline.prepare_nisar import MANIFEST_PATH, Manifest
 
 SEARCH_DIR = REPO_ROOT / "data" / "cache" / "search"
 EVENT_FILE = REPO_ROOT / "data" / "event.json"
+PROVISIONAL_GCOV = "NISAR_L2_GCOV_PROVISIONAL_V1"
+PROVISIONAL_GUNW = "NISAR_L2_GUNW_PROVISIONAL_V1"
 log = get_logger("manifest")
 
 
@@ -85,6 +87,9 @@ def build_manifest(event: dict[str, Any], gcov: list[str], gunw: list[str]) -> M
                 "change_type": "mudflow",
                 "bbox": event["bbox_change"],
                 "band": "L",
+                # July 2026 exists only as PROVISIONAL (CRID P05023); one collection per stack
+                "collection": PROVISIONAL_GCOV,
+                "pair_collection": PROVISIONAL_GUNW,
                 "granules": [pick_gcov(gcov, track, day) for day in days],
                 "points_of_interest": points,
                 "pairs": [pick_gunw(gunw, track, a, b) for a, b in pairwise(days)],

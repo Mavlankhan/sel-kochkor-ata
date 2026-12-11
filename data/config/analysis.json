@@ -1,0 +1,22 @@
+{
+  "terrain": {
+    "dem": "Copernicus DEM GLO-30",
+    "channel_min_area_km2": 1.0,
+    "corridor_min_area_km2": 5.0,
+    "corridor_buffer_m": 150,
+    "outlets": {
+      "A": {"lon": 72.4729, "lat": 41.04, "note": "sai through central Kochkor-Ata towards Kurulush"},
+      "C": {"lon": 72.4560, "lat": 41.04, "note": "sai along the east edge of Boston"},
+      "D": {"lon": 72.5229, "lat": 41.04, "note": "eastern sai, east of the town (pysheds route)"}
+    }
+  },
+  "optical": {
+    "brightening_threshold": 0.03,
+    "ndvi_drop_threshold": 0.10,
+    "max_cloud_pct_in_area": 10
+  },
+  "radar": {
+    "change_threshold_db": 3.0,
+    "coherence_low": 0.3
+  }
+}
