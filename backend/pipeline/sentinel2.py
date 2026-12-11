@@ -23,6 +23,7 @@ from numpy.typing import NDArray
 
 from app.core.config import REPO_ROOT
 from app.core.logging import configure_logging, get_logger
+from pipeline.zones import WORLDCOVER, on_grid, strata
 
 STAC = "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/{}"
 CONFIG_FILE = REPO_ROOT / "data" / "config" / "analysis.json"
@@ -111,32 +112,10 @@ def indices(scene: dict[str, Any]) -> tuple[Array, Array, NDArray[np.bool_]]:
     return visible, ndvi, clear
 
 
-def zones_on_grid(
-    meta: dict[str, Any], shape: tuple[int, int], terrain_dir: Path
-) -> NDArray[np.uint8]:
-    """Corridor labels (0 = outside every corridor) resampled onto the S2 grid."""
-    import rasterio
-    from rasterio.warp import Resampling, reproject
-
-    labels = np.zeros(shape, np.uint8)
-    with rasterio.open(terrain_dir / "corridors.tif") as src:
-        reproject(
-            src.read(1),
-            labels,
-            src_transform=src.transform,
-            src_crs=src.crs,
-            dst_transform=rasterio.Affine(*meta["transform"]),
-            dst_crs=meta["crs"],
-            resampling=Resampling.nearest,
-        )
-    return labels
-
-
 def pair_stats(
     before: dict[str, Any],
     after: dict[str, Any],
-    zones: NDArray[np.uint8],
-    names: dict[int, str],
+    masks: dict[str, NDArray[np.bool_]],
     bright_thr: float,
     ndvi_thr: float,
 ) -> dict[str, Any]:
@@ -144,16 +123,15 @@ def pair_stats(
     vis_b, ndvi_b, clear_b = indices(after)
     ok = clear_a & clear_b
     brightened = (vis_b - vis_a) > bright_thr
-    greener_lost = (ndvi_a - ndvi_b) > ndvi_thr
-    stats: dict[str, Any] = {"clear_pct": round(float(100 * ok.mean()), 1), "zones": {}}
-    for label, name in {0: "outside", **names}.items():
-        m = ok & (zones == label)
+    green_lost = (ndvi_a - ndvi_b) > ndvi_thr
+    stats: dict[str, Any] = {"clear_pct": round(float(100 * ok.mean()), 1), "cells": {}}
+    for name, mask in masks.items():
+        m = ok & mask
         n = int(m.sum())
-        stats["zones"][name] = {
+        stats["cells"][name] = {
             "pixels": n,
             "brightened_pct": round(float(100 * brightened[m].mean()), 2) if n else None,
-            "ndvi_drop_pct": round(float(100 * greener_lost[m].mean()), 2) if n else None,
-            "median_visible_change": round(float(np.median((vis_b - vis_a)[m])), 4) if n else None,
+            "ndvi_drop_pct": round(float(100 * green_lost[m].mean()), 2) if n else None,
         }
     return stats
 
@@ -166,18 +144,25 @@ def run(
     stack = next(s for s in event["stacks"] if s["id"] == "kochkor-ata-s2")
     scenes = {day: read_scene(day, bbox, raw_dir) for day in stack["dates"]}
     first = next(iter(scenes.values()))
-    zones = zones_on_grid(first["meta"], first["blue"].shape, terrain_dir)
+    meta, shape = first["meta"], first["blue"].shape
     terrain = json.loads((terrain_dir / "terrain.json").read_text())
-    names = {sai["label"]: f"corridor_{name}" for name, sai in terrain["sais"].items()}
+    names = {sai["label"]: name for name, sai in terrain["sais"].items()}
+    masks = strata(
+        on_grid(terrain_dir / "corridors.tif", meta, shape),
+        on_grid(terrain_dir / "bands.tif", meta, shape),
+        on_grid("/vsicurl/" + WORLDCOVER, meta, shape),
+        names,
+    )
     before, after = stack["event_pair"]
-    # control = no event; morning = up to 13.07 06:08 UTC, ~7 h before the flow (brackets the time)
     pairs = {
         "event": (before, after),
-        "control": ("2026-07-06", "2026-07-11"),
-        "morning_of_event": ("2026-07-11", "2026-07-13"),
+        "control": ("2026-07-06", "2026-07-11"),  # 5 days, no event
+        # 2 days, ends 13.07 06:08 UTC, ~7 h before the flow: checks WHEN, not a control
+        "event_timing_check": ("2026-07-11", "2026-07-13"),
     }
     result: dict[str, Any] = {
         "thresholds": {k: opt[k] for k in ("brightening_threshold", "ndvi_drop_threshold")},
+        "land_cover": "ESA WorldCover 2021 v200 (built-up = 50, cropland = 40)",
         "scenes": {
             d: s["meta"] | {"area_cloud_pct": round(float(100 * (1 - indices(s)[2].mean())), 1)}
             for d, s in scenes.items()
@@ -186,12 +171,7 @@ def run(
     }
     for role, (a, b) in pairs.items():
         result["pairs"][role] = {"from": a, "to": b} | pair_stats(
-            scenes[a],
-            scenes[b],
-            zones,
-            names,
-            opt["brightening_threshold"],
-            opt["ndvi_drop_threshold"],
+            scenes[a], scenes[b], masks, opt["brightening_threshold"], opt["ndvi_drop_threshold"]
         )
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "s2-change.json").write_text(json.dumps(result, indent=2) + "\n")

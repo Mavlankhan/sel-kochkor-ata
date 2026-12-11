@@ -1,5 +1,6 @@
 """Terrain for the event: flow paths, the catchments of the sais that reach the villages, and
-"corridors" (a buffer around each sai's channel inside the change area).
+"corridors" (a buffer around each sai's channel inside the change area) and "bands" (rings
+300-600 m from the channel: the same kind of ground beside the channel, used as reference).
 
     uv run --group pipeline python -m pipeline.terrain
 
@@ -132,16 +133,17 @@ def downstream_path(
     return path
 
 
-def corridor(flow: Flow, basin: Mask, min_area_km2: float, buffer_m: float, lat: float) -> Mask:
-    """Main channel cells of one basin (upstream area ≥ min) plus a buffer of `buffer_m`."""
-    from scipy.ndimage import binary_dilation
+def main_channel(flow: Flow, basin: Mask, min_area_km2: float) -> Mask:
+    return basin & (flow.acc_km2 >= min_area_km2)
 
-    channel = basin & (flow.acc_km2 >= min_area_km2)
-    cell_m = abs(flow.transform[0]) * 111_320 * np.cos(np.radians(lat))
-    radius = max(int(round(buffer_m / cell_m)), 1)
-    yy, xx = np.mgrid[-radius : radius + 1, -radius : radius + 1]
-    disk = (yy * abs(flow.transform[4]) / abs(flow.transform[0])) ** 2 + xx**2 <= radius**2
-    return np.asarray(binary_dilation(channel, structure=disk), dtype=bool)
+
+def distance_m(flow: Flow, channel: Mask, lat: float) -> Grid2D:
+    """Ground distance (m) from every cell to the nearest channel cell."""
+    from scipy.ndimage import distance_transform_edt
+
+    dx = abs(flow.transform[0]) * 111_320 * np.cos(np.radians(lat))
+    dy = abs(flow.transform[4]) * 111_320
+    return np.asarray(distance_transform_edt(~channel, sampling=(dy, dx)), dtype="f8")
 
 
 def slope_deg(dem: Grid2D, transform: tuple[float, ...], lat: float) -> Grid2D:
@@ -200,20 +202,18 @@ def build(
     in_change[max(r_top, 0) : r_bot + 1, max(c_left, 0) : c_right + 1] = True
 
     labels = np.zeros(dem.shape, np.uint8)
-    corridors = np.zeros(dem.shape, np.uint8)
+    names = sorted(cfg["outlets"])
+    distances = []
     sais: dict[str, Any] = {}
-    for k, (name, outlet) in enumerate(sorted(cfg["outlets"].items()), start=1):
+    for k, name in enumerate(names, start=1):
+        outlet = cfg["outlets"][name]
         r, c = snap(flow, outlet["lon"], outlet["lat"])
         basin = upstream(flow, r, c)
         labels[basin & (labels == 0)] = k
-        lane = corridor(
-            flow,
-            basin | _downstream_mask(flow, r, c),
-            cfg["corridor_min_area_km2"],
-            cfg["corridor_buffer_m"],
-            lat_mid,
+        lane = main_channel(
+            flow, basin | _downstream_mask(flow, r, c), cfg["corridor_min_area_km2"]
         )
-        corridors[lane & in_change & (corridors == 0)] = k
+        distances.append(distance_m(flow, lane, lat_mid))
         lon, lat = flow.lonlat(r, c)
         sais[name] = {
             "label": k,
@@ -221,9 +221,23 @@ def build(
             "area_km2": round(float(flow.acc_km2[r, c]), 1),
             "relief_m": round(float(np.nanmax(dem[basin]) - dem[r, c]), 0),
             "mean_slope_deg": round(float(np.nanmean(slope_deg(dem, t6, lat_mid)[basin])), 1),
-            "corridor_km2": round(float((corridors == k).sum() * cell_area_km2(t6, lat_mid)), 2),
             "note": outlet["note"],
         }
+    # Each cell belongs to its nearest sai. Corridor: within the buffer of the channel.
+    # Bands: a ring further out (same ground on both sides, no corridor of any sai inside),
+    # the reference that has the same fields and streets but no channel.
+    dist = np.stack(distances)
+    nearest = (dist.argmin(axis=0) + 1).astype(np.uint8)
+    closest = dist.min(axis=0)
+    corridors = np.where(in_change & (closest <= cfg["corridor_buffer_m"]), nearest, 0).astype(
+        np.uint8
+    )
+    ring = (closest > cfg["band_near_m"]) & (closest <= cfg["band_far_m"])
+    bands = np.where(in_change & ring, nearest, 0).astype(np.uint8)
+    area = cell_area_km2(t6, lat_mid)
+    for k, name in enumerate(names, start=1):
+        sais[name]["corridor_km2"] = round(float((corridors == k).sum() * area), 2)
+        sais[name]["bands_km2"] = round(float((bands == k).sum() * area), 2)
     out_dir.mkdir(parents=True, exist_ok=True)
     profile = {
         "driver": "GTiff",
@@ -238,6 +252,7 @@ def build(
         ("acc_km2", flow.acc_km2, "float32"),
         ("basins", labels, "uint8"),
         ("corridors", corridors, "uint8"),
+        ("bands", bands, "uint8"),
         ("slope_deg", slope_deg(dem, t6, lat_mid), "float32"),
     ):
         with rasterio.open(out_dir / f"{name}.tif", "w", dtype=dtype, **profile) as dst:

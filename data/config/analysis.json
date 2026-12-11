@@ -4,15 +4,29 @@
     "channel_min_area_km2": 1.0,
     "corridor_min_area_km2": 5.0,
     "corridor_buffer_m": 150,
+    "band_near_m": 300,
+    "band_far_m": 600,
     "outlets": {
-      "A": {"lon": 72.4729, "lat": 41.04, "note": "sai through central Kochkor-Ata towards Kurulush"},
-      "C": {"lon": 72.4560, "lat": 41.04, "note": "sai along the east edge of Boston"},
-      "D": {"lon": 72.5229, "lat": 41.04, "note": "eastern sai, east of the town (pysheds route)"}
+      "A": {
+        "lon": 72.4729,
+        "lat": 41.04,
+        "note": "sai through central Kochkor-Ata towards Kurulush"
+      },
+      "C": {
+        "lon": 72.456,
+        "lat": 41.04,
+        "note": "sai along the east edge of Boston"
+      },
+      "D": {
+        "lon": 72.5229,
+        "lat": 41.04,
+        "note": "eastern sai, east of the town (pysheds route)"
+      }
     }
   },
   "optical": {
     "brightening_threshold": 0.03,
-    "ndvi_drop_threshold": 0.10,
+    "ndvi_drop_threshold": 0.1,
     "max_cloud_pct_in_area": 10
   },
   "radar": {

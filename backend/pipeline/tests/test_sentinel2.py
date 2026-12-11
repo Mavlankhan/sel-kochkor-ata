@@ -3,6 +3,7 @@
 import numpy as np
 
 from pipeline.sentinel2 import pair_stats, reflectance
+from pipeline.zones import strata
 
 
 def _scene(visible: float, ndvi_red: float, shape: tuple[int, int] = (10, 10)) -> dict:
@@ -35,10 +36,12 @@ def test_brightening_is_counted_per_zone() -> None:
     for band in ("blue", "green", "red"):
         after[band][:, :3] = 2000  # +0.1 reflectance in the corridor only
 
-    stats = pair_stats(before, after, zones, {1: "corridor_A"}, bright_thr=0.03, ndvi_thr=0.1)
+    masks = {"corridor_A": zones == 1, "elsewhere": zones == 0}
+    stats = pair_stats(before, after, masks, bright_thr=0.03, ndvi_thr=0.1)
 
-    assert stats["zones"]["corridor_A"]["brightened_pct"] == 100.0
-    assert stats["zones"]["outside"]["brightened_pct"] == 0.0
+    assert stats["cells"]["corridor_A"]["brightened_pct"] == 100.0
+    assert stats["cells"]["elsewhere"]["brightened_pct"] == 0.0
+    assert stats["cells"]["corridor_A"]["pixels"] == 30
 
 
 def test_cloudy_pixels_are_left_out() -> None:
@@ -47,7 +50,20 @@ def test_cloudy_pixels_are_left_out() -> None:
     after["scl"][:5] = 9  # high-probability cloud on half the scene
     zones = np.zeros((10, 10), np.uint8)
 
-    stats = pair_stats(before, after, zones, {}, bright_thr=0.03, ndvi_thr=0.1)
+    stats = pair_stats(before, after, {"elsewhere": zones == 0}, bright_thr=0.03, ndvi_thr=0.1)
 
     assert stats["clear_pct"] == 50.0
-    assert stats["zones"]["outside"]["pixels"] == 50
+    assert stats["cells"]["elsewhere"]["pixels"] == 50
+
+
+def test_strata_split_zones_by_land_cover() -> None:
+    corridors = np.array([[1, 1, 0, 0]], np.uint8)
+    bands = np.array([[0, 0, 1, 0]], np.uint8)
+    cover = np.array([[50, 40, 50, 30]], np.uint8)
+
+    masks = strata(corridors, bands, cover, {1: "A"})
+
+    assert masks["corridor_A|all"].tolist() == [[True, True, False, False]]
+    assert masks["corridor_A|built_up"].tolist() == [[True, False, False, False]]
+    assert masks["band_A|built_up"].tolist() == [[False, False, True, False]]
+    assert masks["elsewhere|all"].tolist() == [[False, False, False, True]]

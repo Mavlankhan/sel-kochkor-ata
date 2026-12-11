@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from pipeline.terrain import corridor, downstream_path, route, snap, upstream
+from pipeline.terrain import distance_m, downstream_path, main_channel, route, snap, upstream
 
 # 1 arc-second grid at 41 N, north up
 T = (1 / 3600, 0.0, 72.0, 0.0, -1 / 3600, 41.1)
@@ -42,7 +42,8 @@ def test_accumulation_grows_downstream_along_the_valley() -> None:
 def test_corridor_is_a_buffer_around_the_main_channel_only() -> None:
     flow = route(_two_valleys(), T)
     r, c = snap(flow, *_lonlat(115, 30))
-    lane = corridor(flow, upstream(flow, r, c), min_area_km2=0.05, buffer_m=60, lat=41.05)
+    dist = distance_m(flow, main_channel(flow, upstream(flow, r, c), min_area_km2=0.05), 41.05)
+    lane = dist <= 60
 
     cols = np.nonzero(lane[60])[0]
     assert cols.size > 0
@@ -52,3 +53,16 @@ def test_corridor_is_a_buffer_around_the_main_channel_only() -> None:
 
 def _lonlat(row: int, col: int) -> tuple[float, float]:
     return T[2] + (col + 0.5) * T[0], T[5] + (row + 0.5) * T[4]
+
+
+def test_reference_ring_lies_beside_the_corridor_not_on_it() -> None:
+    flow = route(_two_valleys(), T)
+    r, c = snap(flow, *_lonlat(115, 30))
+    dist = distance_m(flow, main_channel(flow, upstream(flow, r, c), min_area_km2=0.05), 41.05)
+    lane, ring = dist <= 60, (dist > 120) & (dist <= 240)
+
+    assert not (lane & ring).any()
+    cols = np.nonzero(ring[60])[0]
+    # both sides of the valley at column 30, ~5-10 columns away
+    assert (cols < 30).any() and (cols > 30).any()
+    assert np.abs(cols - 30).min() >= 5
