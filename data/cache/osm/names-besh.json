@@ -1,0 +1,429 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-11T15:22:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 296079552,
+  "lat": 40.6828663,
+  "lon": 72.3913684,
+  "tags": {
+    "gns:dsg": "MT: mountain",
+    "gns:ufi": "-2575621",
+    "name": "Besh-Buz",
+    "name:en": "Besh-Buz",
+    "name:ru": "Беш-Буз",
+    "name:uz": "Besh-Buz",
+    "natural": "peak",
+    "source": "NGA GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 1404219283,
+  "lat": 41.0459527,
+  "lon": 72.7960134,
+  "tags": {
+    "addr:country": "KG",
+    "addr:region": "Джалал-Абадская область",
+    "int_name": "Beşik-Jon",
+    "name": "Бешик-Жон",
+    "name:ce": "Бешик-Жон",
+    "name:en": "Beşik-Jon",
+    "name:fa": "بشیک-جان",
+    "name:ky": "Бешик-Жон",
+    "name:ru": "Бешик-Джон",
+    "name:tg": "Бешикҷон",
+    "name:uz": "Beshik-Joʻn",
+    "old_name:en": "Beshik-Jon",
+    "place": "village",
+    "population": "4373",
+    "soate:code": "41703 207 815 01 0",
+    "wikidata": "Q12819753",
+    "wikipedia": "ky:Бешик-Жон"
+  }
+},
+{
+  "type": "node",
+  "id": 2270392175,
+  "lat": 40.6168776,
+  "lon": 72.7017161,
+  "tags": {
+    "addr:country": "UZ",
+    "addr:region": "Andijon Viloyati",
+    "alt_name": "Бештал",
+    "alt_name:en": "Beshtal",
+    "gns:ufi": "-2575652",
+    "is_in": "Uzbekistan, Andijon",
+    "name": "Beshtol",
+    "name:en": "Beshtal",
+    "name:ru": "Бештал",
+    "place": "village",
+    "source": "NGA GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 2312991381,
+  "lat": 41.0368842,
+  "lon": 72.6230314,
+  "tags": {
+    "int_name": "Beş-Jıgaç",
+    "name": "Беш-Жыгач",
+    "name:ce": "Беш-Жыгач",
+    "name:en": "Beş-Jıgaç",
+    "name:fa": "بش‌آغاج",
+    "name:ky": "Беш-Жыгач",
+    "name:ru": "Беш-Джыгач",
+    "name:uz": "Besh-Yogʻoch",
+    "old_name:en": "Besh-Jygach",
+    "place": "hamlet",
+    "wikidata": "Q12819740",
+    "wikipedia": "ky:Беш-Жыгач"
+  }
+},
+{
+  "type": "node",
+  "id": 2329436899,
+  "lat": 41.1377045,
+  "lon": 72.8879928,
+  "tags": {
+    "int_name": "Beş-Badam",
+    "name": "Беш-Бадам",
+    "name:ce": "Беш-Бадам",
+    "name:en": "Beş-Badam",
+    "name:ky": "Беш-Бадам",
+    "name:ru": "Беш-Бадам",
+    "old_name:en": "Besh-Badam",
+    "place": "neighbourhood",
+    "wikidata": "Q1707643",
+    "wikipedia": "ky:Беш-Бадам, Базар-Коргон району"
+  }
+},
+{
+  "type": "node",
+  "id": 4295605078,
+  "lat": 41.3681684,
+  "lon": 72.2366146,
+  "tags": {
+    "name": "Беш-Арча",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 4440774136,
+  "lat": 40.6746291,
+  "lon": 72.9576637,
+  "tags": {
+    "int_name": "Beş-Kapa",
+    "name": "Беш-Капа",
+    "name:ky": "Беш-Капа",
+    "name:ru": "Беш-Капа",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4978995623,
+  "lat": 40.7091760,
+  "lon": 72.0337090,
+  "tags": {
+    "amenity": "childcare",
+    "name": "Бешарик лагер",
+    "name:en": "Beshariq lager",
+    "name:ru": "Бешарик лагер"
+  }
+},
+{
+  "type": "node",
+  "id": 4979030621,
+  "lat": 40.7164082,
+  "lon": 72.3340113,
+  "tags": {
+    "amenity": "bus_station",
+    "name": "Беш карам",
+    "name:ru": "Беш карам"
+  }
+},
+{
+  "type": "node",
+  "id": 5011381432,
+  "lat": 40.8042650,
+  "lon": 72.3784630,
+  "tags": {
+    "addr:country": "UZ",
+    "alt_name": "Бешбуйнак;Бешбуйнок",
+    "alt_name:en": "Beshbuynoq;Yorboshi;Beshbuynak",
+    "name": "Beshbo`ynoq",
+    "name:en": "Beshbuynak",
+    "name:ru": "Бешбуйнак",
+    "place": "village",
+    "source": "NGA GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 5884150989,
+  "lat": 40.6114009,
+  "lon": 72.7050286,
+  "tags": {
+    "amenity": "post_office",
+    "name": "Бештол КФЙ",
+    "name:en": "Beshtol QFY",
+    "name:ru": "Бештал КФЙ"
+  }
+},
+{
+  "type": "node",
+  "id": 6590278976,
+  "lat": 40.7375106,
+  "lon": 72.1940911,
+  "tags": {
+    "name": "Beshgul",
+    "name:ru": "Бешгуль",
+    "place": "village",
+    "source": "@BezopasniyGostepriimniyUzb"
+  }
+},
+{
+  "type": "node",
+  "id": 7208328120,
+  "lat": 40.6118669,
+  "lon": 72.7004178,
+  "tags": {
+    "addr:housenumber": "46",
+    "addr:street": "Умарпошшо кўчаси улица",
+    "amenity": "place_of_worship",
+    "location": "Beshtol",
+    "name": "Beshtol jome' masjidi",
+    "name:ru": "Бештал",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 10694367628,
+  "lat": 40.6102687,
+  "lon": 72.5979203,
+  "tags": {
+    "name": "Beshqovoq",
+    "name:en": "Beshkavak",
+    "name:ru": "Бешкавак",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10700533566,
+  "lat": 40.9517383,
+  "lon": 72.0219578,
+  "tags": {
+    "name": "Beshqo'rg'on",
+    "name:en": "Beshkurgan",
+    "name:ru": "Бешкурган",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11923289947,
+  "lat": 41.0535464,
+  "lon": 72.6343038,
+  "tags": {
+    "name": "Беш-Көчө",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "way",
+  "id": 70994282,
+  "center": {
+    "lat": 41.0320196,
+    "lon": 72.7429282
+  },
+  "tags": {
+    "addr:city": "Базар-Коргон",
+    "addr:postcode": "720800",
+    "addr:street": "Жалал-Абадская улица",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "ДОО \"Алтын-Бешик\""
+  }
+},
+{
+  "type": "way",
+  "id": 220987492,
+  "center": {
+    "lat": 41.1272537,
+    "lon": 72.1995712
+  },
+  "tags": {
+    "highway": "unclassified",
+    "name": "Беш-Сала көчөсү",
+    "smoothness": "bad",
+    "surface": "gravel"
+  }
+},
+{
+  "type": "way",
+  "id": 965510600,
+  "center": {
+    "lat": 40.6171929,
+    "lon": 72.7002507
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "Beshtol",
+    "name:en": "Beshtal",
+    "name:ru": "Бештал",
+    "name:uz": "Beshtol",
+    "wikidata": "Q12082505",
+    "wikipedia": "uz:Beshtol"
+  }
+},
+{
+  "type": "way",
+  "id": 1428962506,
+  "center": {
+    "lat": 40.7361622,
+    "lon": 72.6907592
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Beshkaram Ko’chasi"
+  }
+},
+{
+  "type": "way",
+  "id": 1546771731,
+  "center": {
+    "lat": 41.1500245,
+    "lon": 72.8842855
+  },
+  "tags": {
+    "name": "ПС 35/10кВ Беш-Бадам",
+    "power": "substation",
+    "ref": "585",
+    "source": "Ministry of Energy of Kyrgyzstan",
+    "voltage": "35000"
+  }
+},
+{
+  "type": "relation",
+  "id": 19791701,
+  "center": {
+    "lat": 41.0471074,
+    "lon": 72.7963441
+  },
+  "tags": {
+    "addr:country": "KG",
+    "addr:region": "Джалал-Абадская область",
+    "int_name": "Beşik-Jon",
+    "landuse": "residential",
+    "name": "Бешик-Жон",
+    "name:ce": "Бешик-Жон",
+    "name:en": "Beşik-Jon",
+    "name:fa": "بشیک-جان",
+    "name:ky": "Бешик-Жон",
+    "name:ru": "Бешик-Джон",
+    "name:tg": "Бешикҷон",
+    "name:uz": "Beshik-Joʻn",
+    "old_name:en": "Beshik-Jon",
+    "place": "village",
+    "population": "4373",
+    "type": "multipolygon",
+    "wikidata": "Q12819753",
+    "wikipedia": "ky:Бешик-Жон"
+  }
+},
+{
+  "type": "relation",
+  "id": 19798502,
+  "center": {
+    "lat": 41.0365446,
+    "lon": 72.6248012
+  },
+  "tags": {
+    "int_name": "Beş-Jıgaç",
+    "landuse": "residential",
+    "name": "Беш-Жыгач",
+    "name:ce": "Беш-Жыгач",
+    "name:en": "Beş-Jıgaç",
+    "name:fa": "بش‌آغاج",
+    "name:ky": "Беш-Жыгач",
+    "name:ru": "Беш-Джыгач",
+    "name:uz": "Besh-Yogʻoch",
+    "old_name:en": "Besh-Jygach",
+    "place": "hamlet",
+    "type": "multipolygon",
+    "wikidata": "Q12819740",
+    "wikipedia": "ky:Беш-Жыгач"
+  }
+},
+{
+  "type": "relation",
+  "id": 19802452,
+  "center": {
+    "lat": 41.1369055,
+    "lon": 72.8844716
+  },
+  "tags": {
+    "int_name": "Beş-Badam",
+    "landuse": "residential",
+    "name": "Беш-Бадам",
+    "name:ce": "Беш-Бадам",
+    "name:en": "Beş-Badam",
+    "name:ky": "Беш-Бадам",
+    "name:ru": "Беш-Бадам",
+    "old_name:en": "Besh-Badam",
+    "place": "neighbourhood",
+    "type": "multipolygon",
+    "wikidata": "Q1707643",
+    "wikipedia": "ky:Беш-Бадам, Базар-Коргон району"
+  }
+},
+{
+  "type": "relation",
+  "id": 19875309,
+  "center": {
+    "lat": 40.6621617,
+    "lon": 72.9656566
+  },
+  "tags": {
+    "int_name": "Beş-Kapa",
+    "landuse": "residential",
+    "name": "Беш-Капа",
+    "name:ky": "Беш-Капа",
+    "name:ru": "Беш-Капа",
+    "place": "neighbourhood",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 20513485,
+  "center": {
+    "lat": 40.8123002,
+    "lon": 72.3780008
+  },
+  "tags": {
+    "admin_level": "10",
+    "alt_name": "Beshboʻynoq MFY",
+    "boundary": "administrative",
+    "name": "Beshboʻynoq mahallasi",
+    "name:ru": "махалля Бешбуйнок",
+    "name:uz": "Beshboʻynoq mahallasi",
+    "official_name": "Beshboʻynoq mahalla fuqarolar yigʻini",
+    "official_name:ru": "махаллинский сход граждан Бешбуйнок",
+    "type": "boundary"
+  }
+}
+
+  ]
+}

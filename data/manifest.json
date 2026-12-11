@@ -1,0 +1,144 @@
+{
+  "sites": [
+    {
+      "id": "kochkor-ata-nisar-092d",
+      "name": "Kochkor-Ata, NISAR track 092 D, frame 068",
+      "change_type": "mudflow",
+      "bbox": [
+        72.39,
+        41.0,
+        72.53,
+        41.11
+      ],
+      "band": "L",
+      "granules": [
+        "NISAR_L2_PR_GCOV_023_092_D_068_2005_DHDH_A_20260620T140947_20260620T141022_P05023_N_F_J_001",
+        "NISAR_L2_PR_GCOV_024_092_D_068_2005_DHDH_A_20260702T140947_20260702T141021_P05023_N_F_J_001",
+        "NISAR_L2_PR_GCOV_025_092_D_068_2005_DHDH_A_20260714T140946_20260714T141021_P05023_F_F_J_001",
+        "NISAR_L2_PR_GCOV_026_092_D_068_2005_DHDH_A_20260726T140945_20260726T141020_P05023_N_F_J_001"
+      ],
+      "collection": "NISAR_L2_GCOV_V1",
+      "points_of_interest": [
+        {
+          "id": "settlement-0",
+          "name": "Кочкор-Ата",
+          "lon": 72.4833977,
+          "lat": 41.0353883,
+          "note": "Settlement point from OpenStreetMap, not a measured flow location."
+        },
+        {
+          "id": "settlement-1",
+          "name": "Бостон",
+          "lon": 72.4466329,
+          "lat": 41.0365606,
+          "note": "Settlement point from OpenStreetMap, not a measured flow location."
+        },
+        {
+          "id": "settlement-2",
+          "name": "Курулуш",
+          "lon": 72.4738123,
+          "lat": 41.0303859,
+          "note": "Settlement point from OpenStreetMap, not a measured flow location."
+        }
+      ],
+      "pairs": [
+        "NISAR_L2_PR_GUNW_023_092_D_068_024_2000_SH_20260620T140947_20260620T141022_20260702T140947_20260702T141021_P05023_N_F_J_001",
+        "NISAR_L2_PR_GUNW_024_092_D_068_025_2000_SH_20260702T140947_20260702T141021_20260714T140946_20260714T141021_P05023_F_F_J_001",
+        "NISAR_L2_PR_GUNW_025_092_D_068_026_2000_SH_20260714T140946_20260714T141021_20260726T140945_20260726T141020_P05023_N_F_J_001"
+      ],
+      "pair_collection": "NISAR_L2_GUNW_V1",
+      "event_story": {
+        "region": "Nooken district, Jalal-Abad region",
+        "country": "Kyrgyzstan",
+        "event": {
+          "date": "2026-07-13",
+          "label": "Mudflow from sais above Kochkor-Ata, about 19:30 local time",
+          "source": {
+            "name": "Economist.kg, со ссылкой на пресс-службу МЧС КР",
+            "url": "https://economist.kg/society/2026/07/14/nooken-sel-417-dvorov/"
+          }
+        },
+        "facts": [],
+        "story": {},
+        "layers": [],
+        "overlays": [],
+        "rain": null,
+        "raw_example": null,
+        "point_extras": {},
+        "exposure": null,
+        "validation": null,
+        "limitations": []
+      }
+    },
+    {
+      "id": "kochkor-ata-nisar-156a",
+      "name": "Kochkor-Ata, NISAR track 156 A, frame 022",
+      "change_type": "mudflow",
+      "bbox": [
+        72.39,
+        41.0,
+        72.53,
+        41.11
+      ],
+      "band": "L",
+      "granules": [
+        "NISAR_L2_PR_GCOV_023_156_A_022_2005_DHDH_A_20260625T001601_20260625T001636_P05023_N_F_J_001",
+        "NISAR_L2_PR_GCOV_024_156_A_022_2005_DHDH_A_20260707T001601_20260707T001635_P05023_N_F_J_001",
+        "NISAR_L2_PR_GCOV_025_156_A_022_2005_DHDH_A_20260719T001600_20260719T001635_P05023_N_F_J_001",
+        "NISAR_L2_PR_GCOV_027_156_A_022_2005_DHDH_A_20260812T001558_20260812T001633_P05023_N_F_J_001"
+      ],
+      "collection": "NISAR_L2_GCOV_V1",
+      "points_of_interest": [
+        {
+          "id": "settlement-0",
+          "name": "Кочкор-Ата",
+          "lon": 72.4833977,
+          "lat": 41.0353883,
+          "note": "Settlement point from OpenStreetMap, not a measured flow location."
+        },
+        {
+          "id": "settlement-1",
+          "name": "Бостон",
+          "lon": 72.4466329,
+          "lat": 41.0365606,
+          "note": "Settlement point from OpenStreetMap, not a measured flow location."
+        },
+        {
+          "id": "settlement-2",
+          "name": "Курулуш",
+          "lon": 72.4738123,
+          "lat": 41.0303859,
+          "note": "Settlement point from OpenStreetMap, not a measured flow location."
+        }
+      ],
+      "pairs": [
+        "NISAR_L2_PR_GUNW_023_156_A_022_024_2000_SH_20260625T001601_20260625T001636_20260707T001601_20260707T001635_P05023_N_F_J_001",
+        "NISAR_L2_PR_GUNW_024_156_A_022_025_2000_SH_20260707T001601_20260707T001635_20260719T001600_20260719T001635_P05023_N_F_J_001",
+        "NISAR_L2_PR_GUNW_025_156_A_022_027_2000_SH_20260719T001600_20260719T001635_20260812T001558_20260812T001633_P05023_N_F_J_001"
+      ],
+      "pair_collection": "NISAR_L2_GUNW_V1",
+      "event_story": {
+        "region": "Nooken district, Jalal-Abad region",
+        "country": "Kyrgyzstan",
+        "event": {
+          "date": "2026-07-13",
+          "label": "Mudflow from sais above Kochkor-Ata, about 19:30 local time",
+          "source": {
+            "name": "Economist.kg, со ссылкой на пресс-службу МЧС КР",
+            "url": "https://economist.kg/society/2026/07/14/nooken-sel-417-dvorov/"
+          }
+        },
+        "facts": [],
+        "story": {},
+        "layers": [],
+        "overlays": [],
+        "rain": null,
+        "raw_example": null,
+        "point_extras": {},
+        "exposure": null,
+        "validation": null,
+        "limitations": []
+      }
+    }
+  ]
+}

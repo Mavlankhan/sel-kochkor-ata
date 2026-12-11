@@ -1,0 +1,150 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-11T15:23:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2310860128,
+  "lat": 41.0365606,
+  "lon": 72.4466329,
+  "tags": {
+    "int_name": "Boston",
+    "name": "Бостон",
+    "name:en": "Boston",
+    "name:ky": "Бостон",
+    "name:ru": "Бостон",
+    "place": "village",
+    "wikidata": "Q12820215",
+    "wikipedia": "ky:Бостон, Ноокен району"
+  }
+},
+{
+  "type": "node",
+  "id": 2311169031,
+  "lat": 41.0478001,
+  "lon": 72.5601852,
+  "tags": {
+    "name": "Курулуш",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 2320437426,
+  "lat": 40.9800522,
+  "lon": 72.6653702,
+  "tags": {
+    "int_name": "Çoŋ-Kuruluş",
+    "name": "Чоң-Курулуш",
+    "name:ce": "Чон-Курулуш",
+    "name:ky": "Чоң-Курулуш",
+    "name:ru": "Чон-Курулуш",
+    "name:tg": "Чон-Курулуш",
+    "name:uz": "Choʻn-Qurulush",
+    "place": "village",
+    "wikidata": "Q15498155",
+    "wikipedia": "ky:Чоң-Курулуш"
+  }
+},
+{
+  "type": "node",
+  "id": 13286695521,
+  "lat": 41.0303859,
+  "lon": 72.4738123,
+  "tags": {
+    "int_name": "Kuruluş",
+    "name": "Курулуш",
+    "name:ce": "Курулуш",
+    "name:ky": "Курулуш",
+    "name:ru": "Курулуш",
+    "name:uz": "Qurulush",
+    "place": "village",
+    "wikidata": "Q12830726",
+    "wikipedia": "ky:Курулуш (Ноокен району, Момбеков айыл аймагы)"
+  }
+},
+{
+  "type": "way",
+  "id": 222141902,
+  "center": {
+    "lat": 41.0480143,
+    "lon": 72.5605317
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "Курулуш",
+    "place": "village"
+  }
+},
+{
+  "type": "relation",
+  "id": 19727502,
+  "center": {
+    "lat": 40.9775729,
+    "lon": 72.6619065
+  },
+  "tags": {
+    "int_name": "Çoŋ-Kuruluş",
+    "landuse": "residential",
+    "name": "Чоң-Курулуш",
+    "name:ce": "Чон-Курулуш",
+    "name:ky": "Чоң-Курулуш",
+    "name:ru": "Чон-Курулуш",
+    "name:tg": "Чон-Курулуш",
+    "name:uz": "Choʻn-Qurulush",
+    "place": "village",
+    "type": "multipolygon",
+    "wikidata": "Q15498155",
+    "wikipedia": "ky:Чоң-Курулуш"
+  }
+},
+{
+  "type": "relation",
+  "id": 19799346,
+  "center": {
+    "lat": 41.0422102,
+    "lon": 72.4523715
+  },
+  "tags": {
+    "int_name": "Boston",
+    "landuse": "residential",
+    "name": "Бостон",
+    "name:en": "Boston",
+    "name:ja": "ボストン",
+    "name:ky": "Бостон",
+    "name:ru": "Бостон",
+    "place": "village",
+    "type": "multipolygon",
+    "wikidata": "Q12820215",
+    "wikipedia": "ky:Бостон, Ноокен району"
+  }
+},
+{
+  "type": "relation",
+  "id": 19801552,
+  "center": {
+    "lat": 41.0264153,
+    "lon": 72.4691798
+  },
+  "tags": {
+    "int_name": "Kuruluş",
+    "landuse": "residential",
+    "name": "Курулуш",
+    "name:ce": "Курулуш",
+    "name:ky": "Курулуш",
+    "name:ru": "Курулуш",
+    "name:uz": "Qurulush",
+    "place": "village",
+    "type": "multipolygon",
+    "wikidata": "Q12830726",
+    "wikipedia": "ky:Курулуш (Ноокен району, Момбеков айыл аймагы)"
+  }
+}
+
+  ]
+}

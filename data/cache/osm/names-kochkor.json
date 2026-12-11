@@ -1,0 +1,239 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-11T15:22:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 296218974,
+  "lat": 41.0353883,
+  "lon": 72.4833977,
+  "tags": {
+    "addr:country": "KG",
+    "addr:district": "Ноокенский район",
+    "addr:region": "Джалал-Абадская область",
+    "int_name": "Koçkor-Ata",
+    "is_in": "Kyrgyzstan, Jalal-Abad",
+    "name": "Кочкор-Ата",
+    "name:be": "Качкор-Ата",
+    "name:ce": "Кочкор-Ата",
+    "name:ckb": "قۆچقۆر-ئاتا",
+    "name:en": "Koçkor-Ata",
+    "name:fa": "کاچکارآتا",
+    "name:hsb": "Kočkor-Ata",
+    "name:ja": "コチコル・アタ",
+    "name:kk": "Қошқарата",
+    "name:ky": "Кочкор-Ата",
+    "name:lt": "Kočkor Ata",
+    "name:ml": "കാച്ച്കാർ-ആത്ത",
+    "name:pl": "Koczkor-Ata",
+    "name:ru": "Кочкор-Ата",
+    "name:tg": "Қучқор-Ота",
+    "name:tr": "Koçkor-Ata",
+    "name:tt": "Кучкар-Ата",
+    "name:uz": "Qoʻchqorota",
+    "name:zh": "科奇科爾阿塔",
+    "old_name:en": "Kochkor-Ata",
+    "place": "town",
+    "population": "17500",
+    "wikidata": "Q2224040",
+    "wikipedia": "ky:Кочкор-Ата"
+  }
+},
+{
+  "type": "node",
+  "id": 2309287490,
+  "lat": 41.0927606,
+  "lon": 72.4717930,
+  "tags": {
+    "int_name": "Eski Koçkor-Ata",
+    "name": "Эски Кочкор-Ата",
+    "name:ky": "Эски Кочкор-Ата",
+    "name:ru": "Эски Кочкор-Ата",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "way",
+  "id": 179018944,
+  "center": {
+    "lat": 40.9176492,
+    "lon": 72.9726295
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Кочкоров Кимсанбай көчөсү"
+  }
+},
+{
+  "type": "way",
+  "id": 217917318,
+  "center": {
+    "lat": 40.6440129,
+    "lon": 72.8906032
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Кочкорова улица"
+  }
+},
+{
+  "type": "way",
+  "id": 217920374,
+  "center": {
+    "lat": 40.6785151,
+    "lon": 72.9026831
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Кочкорова улица"
+  }
+},
+{
+  "type": "way",
+  "id": 222131622,
+  "center": {
+    "lat": 41.0294890,
+    "lon": 72.4985863
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Кочкор-Ата граница"
+  }
+},
+{
+  "type": "way",
+  "id": 222136039,
+  "center": {
+    "lat": 41.0460505,
+    "lon": 72.4807891
+  },
+  "tags": {
+    "addr:city": "Кочкор-Ата",
+    "addr:housenumber": "33",
+    "addr:street": "Транспортная",
+    "building": "college",
+    "building:levels": "1",
+    "name": "Кочкор-Атинский колледж"
+  }
+},
+{
+  "type": "way",
+  "id": 222136346,
+  "center": {
+    "lat": 41.0404631,
+    "lon": 72.4793877
+  },
+  "tags": {
+    "addr:city": "Кочкор-Ата",
+    "addr:housenumber": "17/1",
+    "addr:street": "Мурадян көчөсү",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Центры общеврачебной практики Кочкор-Ата",
+    "short_name": "ОВП"
+  }
+},
+{
+  "type": "way",
+  "id": 222137704,
+  "center": {
+    "lat": 41.0350461,
+    "lon": 72.4854339
+  },
+  "tags": {
+    "addr:city": "Кочкор-Ата",
+    "addr:housenumber": "17",
+    "addr:street": "Токтогул көчөсү",
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Мэрия г. Кочкор-Ата",
+    "townhall:type": "city"
+  }
+},
+{
+  "type": "way",
+  "id": 435656854,
+  "center": {
+    "lat": 40.8623941,
+    "lon": 72.9904277
+  },
+  "tags": {
+    "highway": "tertiary",
+    "maxspeed": "40",
+    "name": "Ул. Халилова Кочкора",
+    "oneway": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1042107189,
+  "center": {
+    "lat": 40.9525787,
+    "lon": 72.9726716
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Адыш Кочкоров көчөсү"
+  }
+},
+{
+  "type": "relation",
+  "id": 19801563,
+  "center": {
+    "lat": 41.0657934,
+    "lon": 72.4843279
+  },
+  "tags": {
+    "int_name": "Koçkor-Ata",
+    "landuse": "residential",
+    "name": "Кочкор-Ата",
+    "name:be": "Качкор-Ата",
+    "name:ce": "Кочкор-Ата",
+    "name:ckb": "قۆچقۆر-ئاتا",
+    "name:en": "Koçkor-Ata",
+    "name:fa": "کاچکارآتا",
+    "name:hsb": "Kočkor-Ata",
+    "name:ja": "コチコル・アタ",
+    "name:kk": "Қошқарата",
+    "name:ky": "Кочкор-Ата",
+    "name:lt": "Kočkor Ata",
+    "name:ml": "കാച്ച്കാർ-ആത്ത",
+    "name:pl": "Koczkor-Ata",
+    "name:ru": "Кочкор-Ата",
+    "name:tg": "Қучқор-Ота",
+    "name:tr": "Koçkor-Ata",
+    "name:tt": "Кучкар-Ата",
+    "name:uz": "Qoʻchqorota",
+    "name:zh": "科奇科爾阿塔",
+    "old_name:en": "Kochkor-Ata",
+    "place": "town",
+    "type": "multipolygon",
+    "wikidata": "Q2224040",
+    "wikipedia": "ky:Кочкор-Ата"
+  }
+},
+{
+  "type": "relation",
+  "id": 19802093,
+  "center": {
+    "lat": 41.0945916,
+    "lon": 72.4722955
+  },
+  "tags": {
+    "int_name": "Eski Koçkor-Ata",
+    "landuse": "residential",
+    "name": "Эски Кочкор-Ата",
+    "name:ky": "Эски Кочкор-Ата",
+    "name:ru": "Эски Кочкор-Ата",
+    "place": "neighbourhood",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

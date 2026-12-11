@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+!.env.example
+# heavy / regenerable data
+data/raw/
+data/derived/
+# python / node
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+web/dist/
+
+# unpublished sources (MChS operational information): local only, never committed
+data/private/

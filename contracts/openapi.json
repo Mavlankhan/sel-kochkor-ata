@@ -1,0 +1,2213 @@
+{
+  "components": {
+    "schemas": {
+      "Acquisition": {
+        "description": "Provenance for one date: which radar product the layers for that date came from.",
+        "properties": {
+          "band": {
+            "enum": [
+              "L",
+              "S",
+              "C"
+            ],
+            "title": "Band",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "granule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Source product ID; null for demo data.",
+            "title": "Granule Id"
+          },
+          "polarizations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Polarizations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "date",
+          "granule_id",
+          "band",
+          "polarizations"
+        ],
+        "title": "Acquisition",
+        "type": "object"
+      },
+      "ChangeStats": {
+        "description": "The change image between two dates as numbers. Percentages are of the pixels that\nhave data on both dates; areas are true ground area.",
+        "properties": {
+          "brighter_km2": {
+            "title": "Brighter Km2",
+            "type": "number"
+          },
+          "brighter_pct": {
+            "title": "Brighter Pct",
+            "type": "number"
+          },
+          "changed_km2": {
+            "title": "Changed Km2",
+            "type": "number"
+          },
+          "changed_pct": {
+            "description": "darker + brighter",
+            "title": "Changed Pct",
+            "type": "number"
+          },
+          "darker_km2": {
+            "title": "Darker Km2",
+            "type": "number"
+          },
+          "darker_pct": {
+            "title": "Darker Pct",
+            "type": "number"
+          },
+          "from": {
+            "format": "date",
+            "title": "From",
+            "type": "string"
+          },
+          "mean_delta_db": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Mean change over the valid pixels (to \u2212 from); null when none are valid.",
+            "title": "Mean Delta Db"
+          },
+          "polarization": {
+            "enum": [
+              "hh",
+              "hv"
+            ],
+            "title": "Polarization",
+            "type": "string"
+          },
+          "scene_shift_db": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Median change over the valid pixels (to \u2212 from): the scene-wide shift (moisture, calibration) removed before thresholding; null when none are valid.",
+            "title": "Scene Shift Db"
+          },
+          "site_id": {
+            "title": "Site Id",
+            "type": "string"
+          },
+          "threshold_db": {
+            "description": "A pixel counts as changed at |\u0394dB \u2212 scene_shift_db| \u2265 this",
+            "title": "Threshold Db",
+            "type": "number"
+          },
+          "to": {
+            "format": "date",
+            "title": "To",
+            "type": "string"
+          },
+          "valid_pct": {
+            "description": "Share of the site with data on both dates",
+            "title": "Valid Pct",
+            "type": "number"
+          }
+        },
+        "required": [
+          "site_id",
+          "from",
+          "to",
+          "polarization",
+          "threshold_db",
+          "valid_pct",
+          "darker_pct",
+          "brighter_pct",
+          "changed_pct",
+          "darker_km2",
+          "brighter_km2",
+          "changed_km2",
+          "mean_delta_db"
+        ],
+        "title": "ChangeStats",
+        "type": "object"
+      },
+      "DbRange": {
+        "properties": {
+          "max_db": {
+            "title": "Max Db",
+            "type": "number"
+          },
+          "min_db": {
+            "title": "Min Db",
+            "type": "number"
+          }
+        },
+        "required": [
+          "min_db",
+          "max_db"
+        ],
+        "title": "DbRange",
+        "type": "object"
+      },
+      "Display": {
+        "description": "How the site's images were drawn: the web legend must use these numbers.",
+        "properties": {
+          "brighter_color": {
+            "title": "Brighter Color",
+            "type": "string"
+          },
+          "change_threshold_db": {
+            "description": "Change images colour |\u0394dB| above this",
+            "title": "Change Threshold Db",
+            "type": "number"
+          },
+          "darker_color": {
+            "title": "Darker Color",
+            "type": "string"
+          },
+          "hh": {
+            "$ref": "#/components/schemas/DbRange"
+          },
+          "hv": {
+            "$ref": "#/components/schemas/DbRange"
+          },
+          "ratio": {
+            "$ref": "#/components/schemas/DbRange",
+            "description": "Blue channel of the colour mix: HH minus HV"
+          },
+          "water_color": {
+            "title": "Water Color",
+            "type": "string"
+          },
+          "water_threshold_db": {
+            "title": "Water Threshold Db",
+            "type": "number"
+          }
+        },
+        "required": [
+          "hh",
+          "hv",
+          "ratio",
+          "change_threshold_db",
+          "water_threshold_db",
+          "darker_color",
+          "brighter_color",
+          "water_color"
+        ],
+        "title": "Display",
+        "type": "object"
+      },
+      "DualText": {
+        "description": "The same text in two registers: plain language and research detail.",
+        "properties": {
+          "explore": {
+            "title": "Explore",
+            "type": "string"
+          },
+          "research": {
+            "title": "Research",
+            "type": "string"
+          }
+        },
+        "required": [
+          "explore",
+          "research"
+        ],
+        "title": "DualText",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "Event": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceRef"
+          }
+        },
+        "required": [
+          "date",
+          "label",
+          "source"
+        ],
+        "title": "Event",
+        "type": "object"
+      },
+      "EventDetail": {
+        "properties": {
+          "bbox_change": {
+            "description": "west, south, east, north",
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Bbox Change",
+            "type": "array"
+          },
+          "bbox_relief": {
+            "description": "west, south, east, north",
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Bbox Relief",
+            "type": "array"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "place": {
+            "$ref": "#/components/schemas/LocalText"
+          },
+          "reports": {
+            "items": {
+              "$ref": "#/components/schemas/Report"
+            },
+            "minItems": 1,
+            "title": "Reports",
+            "type": "array"
+          },
+          "settlements": {
+            "items": {
+              "$ref": "#/components/schemas/Settlement"
+            },
+            "title": "Settlements",
+            "type": "array"
+          },
+          "stacks": {
+            "items": {
+              "$ref": "#/components/schemas/Stack"
+            },
+            "title": "Stacks",
+            "type": "array"
+          },
+          "time_local": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{2}:\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Local"
+          },
+          "time_utc": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Utc"
+          },
+          "timezone": {
+            "default": "Asia/Bishkek",
+            "title": "Timezone",
+            "type": "string"
+          },
+          "title": {
+            "$ref": "#/components/schemas/LocalText"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "date",
+          "place",
+          "settlements",
+          "bbox_relief",
+          "bbox_change",
+          "reports",
+          "stacks"
+        ],
+        "title": "EventDetail",
+        "type": "object"
+      },
+      "EventStory": {
+        "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "event": {
+            "$ref": "#/components/schemas/Event"
+          },
+          "exposure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Exposure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            },
+            "title": "Facts",
+            "type": "array"
+          },
+          "layers": {
+            "items": {
+              "$ref": "#/components/schemas/ExtLayer"
+            },
+            "title": "Layers",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "overlays": {
+            "items": {
+              "$ref": "#/components/schemas/ExtOverlay"
+            },
+            "title": "Overlays",
+            "type": "array"
+          },
+          "point_extras": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Point-of-interest id \u2192 file with per-pair coherence and LOS (cm)",
+            "title": "Point Extras",
+            "type": "object"
+          },
+          "rain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Rain"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "raw_example": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RawExample"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "story": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DualText"
+            },
+            "propertyNames": {
+              "enum": [
+                "place",
+                "rain",
+                "radar",
+                "tracking",
+                "exposure"
+              ]
+            },
+            "title": "Story",
+            "type": "object"
+          },
+          "validation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Validation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "region",
+          "country",
+          "event",
+          "facts",
+          "story",
+          "layers",
+          "overlays",
+          "rain",
+          "point_extras",
+          "exposure",
+          "validation",
+          "limitations"
+        ],
+        "title": "EventStory",
+        "type": "object"
+      },
+      "Exposure": {
+        "properties": {
+          "buildings": {
+            "title": "Buildings",
+            "type": "integer"
+          },
+          "distance_km": {
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "nearest_settlement": {
+            "title": "Nearest Settlement",
+            "type": "string"
+          },
+          "radius_km": {
+            "title": "Radius Km",
+            "type": "number"
+          },
+          "roads_km": {
+            "title": "Roads Km",
+            "type": "number"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceRef"
+          }
+        },
+        "required": [
+          "radius_km",
+          "buildings",
+          "roads_km",
+          "nearest_settlement",
+          "distance_km",
+          "method",
+          "source"
+        ],
+        "title": "Exposure",
+        "type": "object"
+      },
+      "ExtFrame": {
+        "description": "One image of an extra layer: either one date, or a pair of dates (from \u2192 to).",
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From"
+          },
+          "to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "ExtFrame",
+        "type": "object"
+      },
+      "ExtLayer": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "frames": {
+            "items": {
+              "$ref": "#/components/schemas/ExtFrame"
+            },
+            "title": "Frames",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "description": "coherence, displacement or optical (others allowed)",
+            "title": "Kind",
+            "type": "string"
+          },
+          "legend": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Legend"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceRef"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "unit",
+          "description",
+          "source",
+          "frames",
+          "legend"
+        ],
+        "title": "ExtLayer",
+        "type": "object"
+      },
+      "ExtOverlay": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "polygon",
+              "exposure",
+              "outline"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceRef"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "file",
+          "description",
+          "source"
+        ],
+        "title": "ExtOverlay",
+        "type": "object"
+      },
+      "Fact": {
+        "properties": {
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "Fact",
+        "type": "object"
+      },
+      "Figure": {
+        "description": "One number exactly as a source gives it.",
+        "properties": {
+          "key": {
+            "description": "e.g. yards_flooded",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/components/schemas/LocalText"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/LocalText",
+            "description": "What the number covers, e.g. which settlements"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/LocalText"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "value",
+          "unit",
+          "label",
+          "scope"
+        ],
+        "title": "Figure",
+        "type": "object"
+      },
+      "HealthStatus": {
+        "properties": {
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "HealthStatus",
+        "type": "object"
+      },
+      "Legend": {
+        "properties": {
+          "colors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Colors",
+            "type": "array"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          }
+        },
+        "required": [
+          "colors",
+          "labels"
+        ],
+        "title": "Legend",
+        "type": "object"
+      },
+      "LocalText": {
+        "description": "The same text in Russian (first) and English (for OSCE readers).",
+        "properties": {
+          "en": {
+            "title": "En",
+            "type": "string"
+          },
+          "ru": {
+            "title": "Ru",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ru",
+          "en"
+        ],
+        "title": "LocalText",
+        "type": "object"
+      },
+      "PointOfInterest": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "lon",
+          "lat"
+        ],
+        "title": "PointOfInterest",
+        "type": "object"
+      },
+      "PointTimeseries": {
+        "properties": {
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/TimeseriesEntry"
+            },
+            "title": "Series",
+            "type": "array"
+          },
+          "site_id": {
+            "title": "Site Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "site_id",
+          "lon",
+          "lat",
+          "series"
+        ],
+        "title": "PointTimeseries",
+        "type": "object"
+      },
+      "Rain": {
+        "properties": {
+          "file": {
+            "description": "File with {\"series\": [{\"date\", \"mm\"}]}",
+            "title": "File",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceRef"
+          }
+        },
+        "required": [
+          "file",
+          "source",
+          "note"
+        ],
+        "title": "Rain",
+        "type": "object"
+      },
+      "RawExample": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "db": {
+            "title": "Db",
+            "type": "string"
+          },
+          "linear": {
+            "title": "Linear",
+            "type": "string"
+          }
+        },
+        "required": [
+          "linear",
+          "db",
+          "date"
+        ],
+        "title": "RawExample",
+        "type": "object"
+      },
+      "Report": {
+        "properties": {
+          "figures": {
+            "items": {
+              "$ref": "#/components/schemas/Figure"
+            },
+            "title": "Figures",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/components/schemas/LocalText",
+            "description": "How the site captions this source"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LocalText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "public": {
+            "description": "False = not published; show with its own label only",
+            "title": "Public",
+            "type": "boolean"
+          },
+          "published": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Publication or letter date",
+            "title": "Published"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceRef"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "published",
+          "public",
+          "label",
+          "figures"
+        ],
+        "title": "Report",
+        "type": "object"
+      },
+      "Settlement": {
+        "properties": {
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lon"
+          },
+          "names": {
+            "description": "Every spelling found in the sources, preferred first",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Names",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LocalText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "osm": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "OSM element, e.g. \"node/296218974\"",
+            "title": "Osm"
+          }
+        },
+        "required": [
+          "names"
+        ],
+        "title": "Settlement",
+        "type": "object"
+      },
+      "SiteDetail": {
+        "properties": {
+          "acquisitions": {
+            "items": {
+              "$ref": "#/components/schemas/Acquisition"
+            },
+            "title": "Acquisitions",
+            "type": "array"
+          },
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "center": {
+            "description": "[lon, lat]",
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Center",
+            "type": "array"
+          },
+          "change_type": {
+            "enum": [
+              "water",
+              "crops",
+              "forest",
+              "ice",
+              "deformation",
+              "mudflow"
+            ],
+            "title": "Change Type",
+            "type": "string"
+          },
+          "corners": {
+            "description": "Image corners as [lon, lat]: top-left, top-right, bottom-right, bottom-left. Every layer and date of the site shares these corners.",
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              }
+            ],
+            "title": "Corners",
+            "type": "array"
+          },
+          "dates": {
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "readOnly": true,
+            "title": "Dates",
+            "type": "array"
+          },
+          "display": {
+            "$ref": "#/components/schemas/Display"
+          },
+          "event_story": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EventStory"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Mudflow story extras (event story); null for other sites."
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "layers": {
+            "items": {
+              "enum": [
+                "hh",
+                "hv",
+                "rgb",
+                "water"
+              ],
+              "type": "string"
+            },
+            "title": "Layers",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "points_of_interest": {
+            "items": {
+              "$ref": "#/components/schemas/PointOfInterest"
+            },
+            "title": "Points Of Interest",
+            "type": "array"
+          },
+          "source": {
+            "description": "'demo' is synthetic data; the UI must label it.",
+            "enum": [
+              "demo",
+              "nisar"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "center",
+          "change_type",
+          "source",
+          "corners",
+          "layers",
+          "acquisitions",
+          "attribution",
+          "dates"
+        ],
+        "title": "SiteDetail",
+        "type": "object"
+      },
+      "SiteStats": {
+        "properties": {
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/StatsEntry"
+            },
+            "title": "Series",
+            "type": "array"
+          },
+          "site_id": {
+            "title": "Site Id",
+            "type": "string"
+          },
+          "water_threshold_db": {
+            "description": "HH below this counts as open water.",
+            "title": "Water Threshold Db",
+            "type": "number"
+          }
+        },
+        "required": [
+          "site_id",
+          "water_threshold_db",
+          "series"
+        ],
+        "title": "SiteStats",
+        "type": "object"
+      },
+      "SiteSummary": {
+        "properties": {
+          "center": {
+            "description": "[lon, lat]",
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Center",
+            "type": "array"
+          },
+          "change_type": {
+            "enum": [
+              "water",
+              "crops",
+              "forest",
+              "ice",
+              "deformation",
+              "mudflow"
+            ],
+            "title": "Change Type",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "source": {
+            "description": "'demo' is synthetic data; the UI must label it.",
+            "enum": [
+              "demo",
+              "nisar"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "center",
+          "change_type",
+          "source"
+        ],
+        "title": "SiteSummary",
+        "type": "object"
+      },
+      "SourceRef": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "SourceRef",
+        "type": "object"
+      },
+      "Stack": {
+        "description": "One prepared image stack (a pipeline site). The web shows sensor and dates, not the id.",
+        "properties": {
+          "dates": {
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "title": "Dates",
+            "type": "array"
+          },
+          "event_pair": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "format": "date",
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Last date before and first date after the event",
+            "title": "Event Pair"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "product": {
+            "title": "Product",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "radar-l",
+              "radar-c",
+              "optical",
+              "rain",
+              "terrain",
+              "exposure"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "sensor": {
+            "title": "Sensor",
+            "type": "string"
+          },
+          "status": {
+            "description": "ready = exported to data/web/",
+            "enum": [
+              "planned",
+              "ready"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "track": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "sensor",
+          "product",
+          "dates",
+          "status"
+        ],
+        "title": "Stack",
+        "type": "object"
+      },
+      "StatsEntry": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "mean_hh_db": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when the date has no valid pixels.",
+            "title": "Mean Hh Db"
+          },
+          "mean_hv_db": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Hv Db"
+          },
+          "water_km2": {
+            "title": "Water Km2",
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "water_km2",
+          "mean_hh_db",
+          "mean_hv_db"
+        ],
+        "title": "StatsEntry",
+        "type": "object"
+      },
+      "TimeseriesEntry": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "hh_db": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when the point has no data on this date.",
+            "title": "Hh Db"
+          },
+          "hv_db": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hv Db"
+          }
+        },
+        "required": [
+          "date",
+          "hh_db",
+          "hv_db"
+        ],
+        "title": "TimeseriesEntry",
+        "type": "object"
+      },
+      "Validation": {
+        "properties": {
+          "changed_inside_pct": {
+            "title": "Changed Inside Pct",
+            "type": "number"
+          },
+          "changed_outside_pct": {
+            "title": "Changed Outside Pct",
+            "type": "number"
+          },
+          "coherence_change_inside": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Mean \u0394\u03b3 (event pair \u2212 pair before) inside the corridor",
+            "title": "Coherence Change Inside"
+          },
+          "coherence_change_outside": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Mean \u0394\u03b3 (event pair \u2212 pair before) in the stable area",
+            "title": "Coherence Change Outside"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "pair": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "format": "date",
+                "type": "string"
+              }
+            ],
+            "title": "Pair",
+            "type": "array"
+          },
+          "threshold_db": {
+            "title": "Threshold Db",
+            "type": "number"
+          }
+        },
+        "required": [
+          "threshold_db",
+          "pair",
+          "changed_inside_pct",
+          "changed_outside_pct",
+          "method"
+        ],
+        "title": "Validation",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Read-only API over satellite layers (NISAR, Sentinel-1/2, HLS, IMERG) for the Kochkor-Ata mudflow of 13 July 2026, prepared offline by the pipeline.",
+    "title": "What the Satellite Saw API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/event": {
+      "get": {
+        "description": "What happened, every public report of it (each with its own numbers, never merged), the study area and the image stacks prepared for it. The website starts here.",
+        "operationId": "get_event_api_v1_event_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The event file has not been written yet."
+          }
+        },
+        "summary": "The event and its sources",
+        "tags": [
+          "event"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "description": "Returns ok when the API process is up. Used by the hosting platform.",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness check",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/sites": {
+      "get": {
+        "description": "Every study area the pipeline has prepared. Empty until a site is built.",
+        "operationId": "list_sites_api_v1_sites_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SiteSummary"
+                  },
+                  "title": "Response List Sites Api V1 Sites Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List prepared sites",
+        "tags": [
+          "sites"
+        ]
+      }
+    },
+    "/api/v1/sites/{site_id}": {
+      "get": {
+        "description": "Corners, dates, layers, provenance and points of interest for one site.",
+        "operationId": "get_site_api_v1_sites__site_id__get",
+        "parameters": [
+          {
+            "description": "Site ID, e.g. demo-synthetic",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "description": "Site ID, e.g. demo-synthetic",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "title": "Site Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unknown site, date or layer."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Invalid parameters."
+          }
+        },
+        "summary": "Get one site",
+        "tags": [
+          "sites"
+        ]
+      }
+    },
+    "/api/v1/sites/{site_id}/change-stats": {
+      "get": {
+        "description": "The same comparison as change.png, counted: share and ground area of pixels that got darker or brighter by at least the threshold, and the mean change in dB. A changed pixel is a reason to look, not proof of a mudflow.",
+        "operationId": "get_change_stats_api_v1_sites__site_id__change_stats_get",
+        "parameters": [
+          {
+            "description": "Site ID, e.g. demo-synthetic",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "description": "Site ID, e.g. demo-synthetic",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "title": "Site Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Earlier date",
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "description": "Earlier date",
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Later date",
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "schema": {
+              "description": "Later date",
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "polarization",
+            "required": false,
+            "schema": {
+              "default": "hh",
+              "enum": [
+                "hh",
+                "hv"
+              ],
+              "title": "Polarization",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeStats"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unknown site, date or layer."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Invalid parameters."
+          }
+        },
+        "summary": "Change between two dates as numbers",
+        "tags": [
+          "sites"
+        ]
+      }
+    },
+    "/api/v1/sites/{site_id}/change.png": {
+      "get": {
+        "description": "Red: surface got darker to radar (e.g. new water, harvest). Blue: got brighter (e.g. water retreat, crop growth). Unchanged pixels are transparent.",
+        "operationId": "get_change_api_v1_sites__site_id__change_png_get",
+        "parameters": [
+          {
+            "description": "Site ID, e.g. demo-synthetic",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "description": "Site ID, e.g. demo-synthetic",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "title": "Site Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Earlier date",
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "description": "Earlier date",
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Later date",
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "schema": {
+              "description": "Later date",
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "polarization",
+            "required": false,
+            "schema": {
+              "default": "hh",
+              "enum": [
+                "hh",
+                "hv"
+              ],
+              "title": "Polarization",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {}
+            },
+            "description": "Transparent PNG over the site corners."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unknown site, date or layer."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Invalid parameters."
+          }
+        },
+        "summary": "Change between two dates",
+        "tags": [
+          "sites"
+        ]
+      }
+    },
+    "/api/v1/sites/{site_id}/files/{file_path}": {
+      "get": {
+        "description": "Files the event_story block points at (ext/\u2026), plus layer images (layers/\u2026). Paths are the same as in the static export, relative to the site folder.",
+        "operationId": "get_site_file_api_v1_sites__site_id__files__file_path__get",
+        "parameters": [
+          {
+            "description": "Site ID, e.g. demo-synthetic",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "description": "Site ID, e.g. demo-synthetic",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "title": "Site Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "file_path",
+            "required": true,
+            "schema": {
+              "title": "File Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unknown site, date or layer."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Invalid parameters."
+          }
+        },
+        "summary": "A file of the site's story",
+        "tags": [
+          "sites"
+        ]
+      }
+    },
+    "/api/v1/sites/{site_id}/layers/{layer}/{date}.png": {
+      "get": {
+        "description": "hh/hv: grayscale backscatter \u00b7 rgb: HH/HV/ratio colour mix \u00b7 water: water mask.",
+        "operationId": "get_layer_api_v1_sites__site_id__layers__layer___date__png_get",
+        "parameters": [
+          {
+            "description": "Site ID, e.g. demo-synthetic",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "description": "Site ID, e.g. demo-synthetic",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "title": "Site Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "layer",
+            "required": true,
+            "schema": {
+              "enum": [
+                "hh",
+                "hv",
+                "rgb",
+                "water"
+              ],
+              "title": "Layer",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Date",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {}
+            },
+            "description": "Transparent PNG over the site corners."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unknown site, date or layer."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Invalid parameters."
+          }
+        },
+        "summary": "Layer image for one date",
+        "tags": [
+          "sites"
+        ]
+      }
+    },
+    "/api/v1/sites/{site_id}/stats": {
+      "get": {
+        "description": "Open-water area and mean backscatter for each acquisition date.",
+        "operationId": "get_stats_api_v1_sites__site_id__stats_get",
+        "parameters": [
+          {
+            "description": "Site ID, e.g. demo-synthetic",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "description": "Site ID, e.g. demo-synthetic",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "title": "Site Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteStats"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unknown site, date or layer."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Invalid parameters."
+          }
+        },
+        "summary": "Site statistics per date",
+        "tags": [
+          "sites"
+        ]
+      }
+    },
+    "/api/v1/sites/{site_id}/timeseries": {
+      "get": {
+        "description": "HH and HV in dB at a clicked point (3x3 pixel average) for every date.",
+        "operationId": "get_timeseries_api_v1_sites__site_id__timeseries_get",
+        "parameters": [
+          {
+            "description": "Site ID, e.g. demo-synthetic",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "description": "Site ID, e.g. demo-synthetic",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "title": "Site Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 85,
+              "minimum": -85,
+              "title": "Lat",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointTimeseries"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unknown site, date or layer."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Invalid parameters."
+          }
+        },
+        "summary": "Backscatter over time at a point",
+        "tags": [
+          "sites"
+        ]
+      }
+    }
+  }
+}

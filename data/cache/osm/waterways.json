@@ -1,0 +1,305 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-11T15:23:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 27734788,
+  "center": {
+    "lat": 40.9502034,
+    "lon": 72.4858316
+  },
+  "tags": {
+    "boat": "no",
+    "int_name": "Pahta-Abad kanalı",
+    "name": "Пахта-Абад каналы",
+    "name:ky": "Пахта-Абад каналы",
+    "name:ru": "Пахтаабадский канал",
+    "name:uz": "Paxtaobod kanali",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 221165128,
+  "center": {
+    "lat": 41.0409660,
+    "lon": 72.4017492
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 221165129,
+  "center": {
+    "lat": 41.0827148,
+    "lon": 72.4065169
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 221946695,
+  "center": {
+    "lat": 41.0483949,
+    "lon": 72.4378629
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 222113377,
+  "center": {
+    "lat": 41.0268286,
+    "lon": 72.4022308
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 222120702,
+  "center": {
+    "lat": 41.0979857,
+    "lon": 72.4920380
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 222120704,
+  "center": {
+    "lat": 41.1480911,
+    "lon": 72.5614413
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Шаркыратма",
+    "waterway": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 222184211,
+  "center": {
+    "lat": 41.0428211,
+    "lon": 72.5429008
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 222192315,
+  "center": {
+    "lat": 41.0017655,
+    "lon": 72.4956932
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 431114436,
+  "center": {
+    "lat": 41.0299686,
+    "lon": 72.4881734
+  },
+  "tags": {
+    "layer": "-1",
+    "tunnel": "yes",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 431114438,
+  "center": {
+    "lat": 41.0334525,
+    "lon": 72.5056343
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 431114441,
+  "center": {
+    "lat": 41.0123497,
+    "lon": 72.5144585
+  },
+  "tags": {
+    "int_name": "Şarkıratma",
+    "name": "Шаркыратма",
+    "name:ky": "Шаркыратма",
+    "name:ru": "Шаркыратма",
+    "name:uz": "Sharshara",
+    "waterway": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 431114442,
+  "center": {
+    "lat": 41.0290016,
+    "lon": 72.5242163
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Шаркыратма",
+    "tunnel": "yes",
+    "waterway": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 431449024,
+  "center": {
+    "lat": 41.0460349,
+    "lon": 72.5490794
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 431449049,
+  "center": {
+    "lat": 41.0283903,
+    "lon": 72.5550387
+  },
+  "tags": {
+    "int_name": "Alaş-Say",
+    "name": "Алаш-Сай",
+    "name:ky": "Алаш-Сай",
+    "name:ru": "Алаш-Сай",
+    "waterway": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 1120107079,
+  "center": {
+    "lat": 41.0378940,
+    "lon": 72.4670591
+  },
+  "tags": {
+    "layer": "-1",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1120107080,
+  "center": {
+    "lat": 41.0389472,
+    "lon": 72.4686867
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1120107081,
+  "center": {
+    "lat": 41.0400419,
+    "lon": 72.4702899
+  },
+  "tags": {
+    "layer": "-1",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1243369825,
+  "center": {
+    "lat": 41.0326106,
+    "lon": 72.4729366
+  },
+  "tags": {
+    "layer": "-1",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 1243369826,
+  "center": {
+    "lat": 41.0355536,
+    "lon": 72.4577255
+  },
+  "tags": {
+    "layer": "-1",
+    "tunnel": "culvert",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 1570438542,
+  "center": {
+    "lat": 40.9910194,
+    "lon": 72.4994562
+  },
+  "tags": {
+    "int_name": "Şarkıratma",
+    "name": "Шаркыратма",
+    "name:ky": "Шаркыратма",
+    "name:ru": "Шаркыратма",
+    "name:uz": "Sharshara",
+    "waterway": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 1570438543,
+  "center": {
+    "lat": 40.9957700,
+    "lon": 72.5020549
+  },
+  "tags": {
+    "int_name": "Şarkıratma",
+    "layer": "-1",
+    "name": "Шаркыратма",
+    "name:ky": "Шаркыратма",
+    "name:ru": "Шаркыратма",
+    "name:uz": "Sharshara",
+    "tunnel": "culvert",
+    "waterway": "river"
+  }
+}
+
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-11T15:22:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2310860130,
+  "lat": 41.0441753,
+  "lon": 72.4146436,
+  "tags": {
+    "int_name": "Mombekov",
+    "name": "Момбеков",
+    "name:ce": "Момбеков",
+    "name:ky": "Момбеков",
+    "name:ru": "Момбеково",
+    "place": "village",
+    "wikidata": "Q15504943",
+    "wikipedia": "ky:Момбеков (айыл)"
+  }
+},
+{
+  "type": "node",
+  "id": 2311661123,
+  "lat": 41.0390866,
+  "lon": 72.5878325,
+  "tags": {
+    "int_name": "Nooken",
+    "name": "Ноокен",
+    "name:en": "Nooken",
+    "name:fa": "نوکن",
+    "name:ky": "Ноокен",
+    "name:ky-Arab": "نووكەن",
+    "name:ru": "Ноокен",
+    "name:tg": "Новкен",
+    "name:tr": "Nooken",
+    "name:uz": "Novken",
+    "name:uz-Arab": "نوکېن",
+    "name:uz-Cyrl": "Новкен",
+    "name:uz-Latn": "Novken",
+    "old_name": "Комминтерн",
+    "place": "village",
+    "wikidata": "Q3541156",
+    "wikipedia": "ky:Ноокен"
+  }
+},
+{
+  "type": "node",
+  "id": 4306450555,
+  "lat": 41.0650696,
+  "lon": 72.6369363,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Ноокен"
+  }
+},
+{
+  "type": "node",
+  "id": 9295100833,
+  "lat": 41.0633245,
+  "lon": 72.6285115,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Ноокен жарма"
+  }
+},
+{
+  "type": "way",
+  "id": 222192307,
+  "center": {
+    "lat": 41.0372715,
+    "lon": 72.5652824
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "Ноокен",
+    "place": "village"
+  }
+},
+{
+  "type": "way",
+  "id": 223239364,
+  "center": {
+    "lat": 41.0669250,
+    "lon": 72.6411564
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Налоговая инспекция Ноокенкого района"
+  }
+},
+{
+  "type": "way",
+  "id": 252079018,
+  "center": {
+    "lat": 41.0650983,
+    "lon": 72.6311945
+  },
+  "tags": {
+    "amenity": "parking",
+    "name": "Ноокенский автовокзал"
+  }
+},
+{
+  "type": "way",
+  "id": 252097059,
+  "center": {
+    "lat": 41.0641845,
+    "lon": 72.6362023
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "РОВД Ноокенского района"
+  }
+},
+{
+  "type": "way",
+  "id": 1007530601,
+  "center": {
+    "lat": 41.0633002,
+    "lon": 72.6285113
+  },
+  "tags": {
+    "amenity": "cafe",
+    "building": "yes",
+    "name": "Ноокен жарма"
+  }
+},
+{
+  "type": "relation",
+  "id": 15554117,
+  "center": {
+    "lat": 41.2314626,
+    "lon": 72.5424898
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Ноокен району",
+    "name:en": "Nooken District",
+    "name:fa": "ناحیه‌ی نوکن",
+    "name:ja": "ノオケン地区",
+    "name:kk": "Наукен ауданы",
+    "name:kk-Arab": "ناۋكەن اۋدانى",
+    "name:kk-Cyrl": "Наукен ауданы",
+    "name:kk-Latn": "Nauken audany",
+    "name:ky": "Ноокен району",
+    "name:ky-Arab": "نووكەن وودانى",
+    "name:ru": "Ноокенский район",
+    "name:tg": "Ноҳияи Новкен",
+    "name:tr": "Nooken ilçesi",
+    "name:uz": "Novken tumani",
+    "name:uz-Arab": "نوکېن تومنی",
+    "name:uz-Cyrl": "Новкен тумани",
+    "name:uz-Latn": "Novken tumani",
+    "type": "boundary",
+    "wikidata": "Q2573293",
+    "wikipedia": "ky:Ноокен району"
+  }
+},
+{
+  "type": "relation",
+  "id": 19798619,
+  "center": {
+    "lat": 41.0364444,
+    "lon": 72.5807028
+  },
+  "tags": {
+    "int_name": "Nooken",
+    "landuse": "residential",
+    "name": "Ноокен",
+    "name:en": "Nooken",
+    "name:fa": "نوکن",
+    "name:ky": "Ноокен",
+    "name:ky-Arab": "نووكەن",
+    "name:ru": "Ноокен",
+    "name:tg": "Новкен",
+    "name:tr": "Nooken",
+    "name:uz": "Novken",
+    "name:uz-Arab": "نوکېن",
+    "name:uz-Cyrl": "Новкен",
+    "name:uz-Latn": "Novken",
+    "old_name": "Комминтерн",
+    "place": "village",
+    "type": "multipolygon",
+    "wikidata": "Q3541156",
+    "wikipedia": "ky:Ноокен"
+  }
+},
+{
+  "type": "relation",
+  "id": 19801676,
+  "center": {
+    "lat": 41.0484076,
+    "lon": 72.4130482
+  },
+  "tags": {
+    "int_name": "Mombekov",
+    "landuse": "residential",
+    "name": "Момбеков",
+    "name:ce": "Момбеков",
+    "name:ky": "Момбеков",
+    "name:ru": "Момбеково",
+    "place": "village",
+    "type": "multipolygon",
+    "wikidata": "Q15504943",
+    "wikipedia": "ky:Момбеков (айыл)"
+  }
+}
+
+  ]
+}

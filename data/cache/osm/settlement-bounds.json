@@ -1,0 +1,176 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-11T15:24:48Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 19799346,
+  "bounds": {
+    "minlat": 41.0294868,
+    "minlon": 72.4313606,
+    "maxlat": 41.0549335,
+    "maxlon": 72.4733824
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 222113378,
+      "role": "outer"
+    },
+    {
+      "type": "node",
+      "ref": 2310860128,
+      "role": "label"
+    }
+  ],
+  "tags": {
+    "int_name": "Boston",
+    "landuse": "residential",
+    "name": "Бостон",
+    "name:en": "Boston",
+    "name:ja": "ボストン",
+    "name:ky": "Бостон",
+    "name:ru": "Бостон",
+    "place": "village",
+    "type": "multipolygon",
+    "wikidata": "Q12820215",
+    "wikipedia": "ky:Бостон, Ноокен району"
+  }
+},
+{
+  "type": "relation",
+  "id": 19801552,
+  "bounds": {
+    "minlat": 41.0149842,
+    "minlon": 72.4605794,
+    "maxlat": 41.0378464,
+    "maxlon": 72.4777802
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 222140939,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1581239733,
+      "role": "outer"
+    },
+    {
+      "type": "node",
+      "ref": 13286695521,
+      "role": "label"
+    }
+  ],
+  "tags": {
+    "int_name": "Kuruluş",
+    "landuse": "residential",
+    "name": "Курулуш",
+    "name:ce": "Курулуш",
+    "name:ky": "Курулуш",
+    "name:ru": "Курулуш",
+    "name:uz": "Qurulush",
+    "place": "village",
+    "type": "multipolygon",
+    "wikidata": "Q12830726",
+    "wikipedia": "ky:Курулуш (Ноокен району, Момбеков айыл аймагы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 19801563,
+  "bounds": {
+    "minlat": 41.0276959,
+    "minlon": 72.4653475,
+    "maxlat": 41.1038909,
+    "maxlon": 72.5033084
+  },
+  "members": [
+    {
+      "type": "node",
+      "ref": 296218974,
+      "role": "label"
+    },
+    {
+      "type": "way",
+      "ref": 222140940,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 221946604,
+      "role": "outer"
+    }
+  ],
+  "tags": {
+    "int_name": "Koçkor-Ata",
+    "landuse": "residential",
+    "name": "Кочкор-Ата",
+    "name:be": "Качкор-Ата",
+    "name:ce": "Кочкор-Ата",
+    "name:ckb": "قۆچقۆر-ئاتا",
+    "name:en": "Koçkor-Ata",
+    "name:fa": "کاچکارآتا",
+    "name:hsb": "Kočkor-Ata",
+    "name:ja": "コチコル・アタ",
+    "name:kk": "Қошқарата",
+    "name:ky": "Кочкор-Ата",
+    "name:lt": "Kočkor Ata",
+    "name:ml": "കാച്ച്കാർ-ആത്ത",
+    "name:pl": "Koczkor-Ata",
+    "name:ru": "Кочкор-Ата",
+    "name:tg": "Қучқор-Ота",
+    "name:tr": "Koçkor-Ata",
+    "name:tt": "Кучкар-Ата",
+    "name:uz": "Qoʻchqorota",
+    "name:zh": "科奇科爾阿塔",
+    "old_name:en": "Kochkor-Ata",
+    "place": "town",
+    "type": "multipolygon",
+    "wikidata": "Q2224040",
+    "wikipedia": "ky:Кочкор-Ата"
+  }
+},
+{
+  "type": "relation",
+  "id": 19801676,
+  "bounds": {
+    "minlat": 41.0357835,
+    "minlon": 72.3941646,
+    "maxlat": 41.0610317,
+    "maxlon": 72.4319318
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 222113380,
+      "role": "outer"
+    },
+    {
+      "type": "node",
+      "ref": 2310860130,
+      "role": "label"
+    }
+  ],
+  "tags": {
+    "int_name": "Mombekov",
+    "landuse": "residential",
+    "name": "Момбеков",
+    "name:ce": "Момбеков",
+    "name:ky": "Момбеков",
+    "name:ru": "Момбеково",
+    "place": "village",
+    "type": "multipolygon",
+    "wikidata": "Q15504943",
+    "wikipedia": "ky:Момбеков (айыл)"
+  }
+}
+
+  ]
+}
