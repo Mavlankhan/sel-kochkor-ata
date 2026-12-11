@@ -1,0 +1,48 @@
+{
+  "method": "How unusual is the coherence drop on built-up land in sai corridor A? The corridor's exact\nshape is moved to random positions (translations) over the change area; for each position the\nsame statistic is computed on built-up pixels it covers outside every real corridor. The share\nof placements whose drop is at least the observed one is reported (a permutation-style check\nthat keeps the shape, width and spatial correlation of the real corridor, unlike a pixel\nbootstrap).",
+  "seed": 20260713,
+  "max_shift_m": 4000.0,
+  "min_share": 0.5,
+  "stacks": {
+    "kochkor-ata-nisar-092d": {
+      "pair_before": [
+        "2026-06-20",
+        "2026-07-02"
+      ],
+      "pair_event": [
+        "2026-07-02",
+        "2026-07-14"
+      ],
+      "observed_drop": -0.123,
+      "real_pixels": 2260,
+      "placements": 100,
+      "tries": 427,
+      "share_at_least_as_low": 0.02,
+      "placement_drop_median": -0.034,
+      "placement_drop_p5_p95": [
+        -0.063,
+        -0.017
+      ]
+    },
+    "kochkor-ata-nisar-156a": {
+      "pair_before": [
+        "2026-06-25",
+        "2026-07-07"
+      ],
+      "pair_event": [
+        "2026-07-07",
+        "2026-07-19"
+      ],
+      "observed_drop": -0.102,
+      "real_pixels": 2259,
+      "placements": 100,
+      "tries": 385,
+      "share_at_least_as_low": 0.0,
+      "placement_drop_median": -0.024,
+      "placement_drop_p5_p95": [
+        -0.038,
+        -0.013
+      ]
+    }
+  }
+}

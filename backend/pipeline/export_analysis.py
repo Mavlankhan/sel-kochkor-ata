@@ -27,6 +27,9 @@ TABLES = {
     "nisar-zones/nisar-zones.json": "nisar-zones.json",
     "rain/rain.json": "rain.json",
     "exposure/exposure-zones.json": "exposure-zones.json",
+    "settlements/settlement-zones.json": "settlement-zones.json",
+    "settlements/settlements.geojson": "settlements.geojson",
+    "false-corridors/false-corridors.json": "false-corridors.json",
 }
 # stack id (data/event.json) whose result is this published table
 STACK_OF_TABLE = {

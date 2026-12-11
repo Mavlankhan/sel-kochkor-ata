@@ -1,0 +1,923 @@
+{
+  "cover": "built-up only (ESA WorldCover 2021 class 50)",
+  "s2": {
+    "event": {
+      "Бостон|elsewhere": {
+        "pixels": 5668,
+        "brightened_pct": 0.42
+      },
+      "Бостон|corridor_A": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Бостон|band_A": {
+        "pixels": 178,
+        "brightened_pct": 0.0
+      },
+      "Бостон|corridor_C": {
+        "pixels": 502,
+        "brightened_pct": 0.4
+      },
+      "Бостон|band_C": {
+        "pixels": 1124,
+        "brightened_pct": 3.47
+      },
+      "Бостон|corridor_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Бостон|band_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Кочкор-Ата|elsewhere": {
+        "pixels": 28720,
+        "brightened_pct": 1.55
+      },
+      "Кочкор-Ата|corridor_A": {
+        "pixels": 5874,
+        "brightened_pct": 13.81
+      },
+      "Кочкор-Ата|band_A": {
+        "pixels": 7330,
+        "brightened_pct": 1.35
+      },
+      "Кочкор-Ата|corridor_C": {
+        "pixels": 907,
+        "brightened_pct": 0.88
+      },
+      "Кочкор-Ата|band_C": {
+        "pixels": 20,
+        "brightened_pct": 10.0
+      },
+      "Кочкор-Ата|corridor_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Кочкор-Ата|band_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Курулуш|elsewhere": {
+        "pixels": 2170,
+        "brightened_pct": 9.72
+      },
+      "Курулуш|corridor_A": {
+        "pixels": 2628,
+        "brightened_pct": 4.64
+      },
+      "Курулуш|band_A": {
+        "pixels": 1401,
+        "brightened_pct": 6.78
+      },
+      "Курулуш|corridor_C": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Курулуш|band_C": {
+        "pixels": 924,
+        "brightened_pct": 5.3
+      },
+      "Курулуш|corridor_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Курулуш|band_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|elsewhere": {
+        "pixels": 10379,
+        "brightened_pct": 0.32
+      },
+      "Момбеков|corridor_A": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|band_A": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|corridor_C": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|band_C": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|corridor_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|band_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      }
+    },
+    "control": {
+      "Бостон|elsewhere": {
+        "pixels": 5668,
+        "brightened_pct": 2.77
+      },
+      "Бостон|corridor_A": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Бостон|band_A": {
+        "pixels": 178,
+        "brightened_pct": 1.69
+      },
+      "Бостон|corridor_C": {
+        "pixels": 502,
+        "brightened_pct": 0.8
+      },
+      "Бостон|band_C": {
+        "pixels": 1124,
+        "brightened_pct": 0.98
+      },
+      "Бостон|corridor_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Бостон|band_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Кочкор-Ата|elsewhere": {
+        "pixels": 28720,
+        "brightened_pct": 1.46
+      },
+      "Кочкор-Ата|corridor_A": {
+        "pixels": 5874,
+        "brightened_pct": 1.07
+      },
+      "Кочкор-Ата|band_A": {
+        "pixels": 7330,
+        "brightened_pct": 1.66
+      },
+      "Кочкор-Ата|corridor_C": {
+        "pixels": 907,
+        "brightened_pct": 0.55
+      },
+      "Кочкор-Ата|band_C": {
+        "pixels": 20,
+        "brightened_pct": 0.0
+      },
+      "Кочкор-Ата|corridor_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Кочкор-Ата|band_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Курулуш|elsewhere": {
+        "pixels": 2170,
+        "brightened_pct": 7.93
+      },
+      "Курулуш|corridor_A": {
+        "pixels": 2628,
+        "brightened_pct": 10.31
+      },
+      "Курулуш|band_A": {
+        "pixels": 1401,
+        "brightened_pct": 1.57
+      },
+      "Курулуш|corridor_C": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Курулуш|band_C": {
+        "pixels": 924,
+        "brightened_pct": 1.19
+      },
+      "Курулуш|corridor_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Курулуш|band_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|elsewhere": {
+        "pixels": 10379,
+        "brightened_pct": 3.05
+      },
+      "Момбеков|corridor_A": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|band_A": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|corridor_C": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|band_C": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|corridor_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      },
+      "Момбеков|band_D": {
+        "pixels": 0,
+        "brightened_pct": null
+      }
+    }
+  },
+  "coherence": {
+    "kochkor-ata-nisar-092d": {
+      "2026-06-20_2026-07-02": {
+        "Бостон|elsewhere": {
+          "pixels": 1457,
+          "mean": 0.727
+        },
+        "Бостон|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_A": {
+          "pixels": 36,
+          "mean": 0.816
+        },
+        "Бостон|corridor_C": {
+          "pixels": 126,
+          "mean": 0.689
+        },
+        "Бостон|band_C": {
+          "pixels": 280,
+          "mean": 0.678
+        },
+        "Бостон|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|elsewhere": {
+          "pixels": 7120,
+          "mean": 0.728
+        },
+        "Кочкор-Ата|corridor_A": {
+          "pixels": 1460,
+          "mean": 0.79
+        },
+        "Кочкор-Ата|band_A": {
+          "pixels": 1807,
+          "mean": 0.761
+        },
+        "Кочкор-Ата|corridor_C": {
+          "pixels": 229,
+          "mean": 0.627
+        },
+        "Кочкор-Ата|band_C": {
+          "pixels": 5,
+          "mean": 0.936
+        },
+        "Кочкор-Ата|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|elsewhere": {
+          "pixels": 585,
+          "mean": 0.72
+        },
+        "Курулуш|corridor_A": {
+          "pixels": 653,
+          "mean": 0.714
+        },
+        "Курулуш|band_A": {
+          "pixels": 373,
+          "mean": 0.802
+        },
+        "Курулуш|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_C": {
+          "pixels": 238,
+          "mean": 0.73
+        },
+        "Курулуш|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|elsewhere": {
+          "pixels": 2591,
+          "mean": 0.705
+        },
+        "Момбеков|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_D": {
+          "pixels": 0,
+          "mean": null
+        }
+      },
+      "2026-07-02_2026-07-14": {
+        "Бостон|elsewhere": {
+          "pixels": 1457,
+          "mean": 0.72
+        },
+        "Бостон|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_A": {
+          "pixels": 36,
+          "mean": 0.725
+        },
+        "Бостон|corridor_C": {
+          "pixels": 126,
+          "mean": 0.707
+        },
+        "Бостон|band_C": {
+          "pixels": 280,
+          "mean": 0.63
+        },
+        "Бостон|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|elsewhere": {
+          "pixels": 7120,
+          "mean": 0.691
+        },
+        "Кочкор-Ата|corridor_A": {
+          "pixels": 1460,
+          "mean": 0.66
+        },
+        "Кочкор-Ата|band_A": {
+          "pixels": 1807,
+          "mean": 0.727
+        },
+        "Кочкор-Ата|corridor_C": {
+          "pixels": 229,
+          "mean": 0.606
+        },
+        "Кочкор-Ата|band_C": {
+          "pixels": 5,
+          "mean": 0.89
+        },
+        "Кочкор-Ата|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|elsewhere": {
+          "pixels": 585,
+          "mean": 0.621
+        },
+        "Курулуш|corridor_A": {
+          "pixels": 653,
+          "mean": 0.6
+        },
+        "Курулуш|band_A": {
+          "pixels": 373,
+          "mean": 0.692
+        },
+        "Курулуш|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_C": {
+          "pixels": 238,
+          "mean": 0.659
+        },
+        "Курулуш|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|elsewhere": {
+          "pixels": 2591,
+          "mean": 0.739
+        },
+        "Момбеков|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_D": {
+          "pixels": 0,
+          "mean": null
+        }
+      },
+      "2026-07-14_2026-07-26": {
+        "Бостон|elsewhere": {
+          "pixels": 1457,
+          "mean": 0.765
+        },
+        "Бостон|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_A": {
+          "pixels": 36,
+          "mean": 0.755
+        },
+        "Бостон|corridor_C": {
+          "pixels": 126,
+          "mean": 0.735
+        },
+        "Бостон|band_C": {
+          "pixels": 280,
+          "mean": 0.695
+        },
+        "Бостон|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|elsewhere": {
+          "pixels": 7120,
+          "mean": 0.746
+        },
+        "Кочкор-Ата|corridor_A": {
+          "pixels": 1460,
+          "mean": 0.721
+        },
+        "Кочкор-Ата|band_A": {
+          "pixels": 1807,
+          "mean": 0.768
+        },
+        "Кочкор-Ата|corridor_C": {
+          "pixels": 229,
+          "mean": 0.658
+        },
+        "Кочкор-Ата|band_C": {
+          "pixels": 5,
+          "mean": 0.893
+        },
+        "Кочкор-Ата|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|elsewhere": {
+          "pixels": 585,
+          "mean": 0.705
+        },
+        "Курулуш|corridor_A": {
+          "pixels": 653,
+          "mean": 0.682
+        },
+        "Курулуш|band_A": {
+          "pixels": 373,
+          "mean": 0.755
+        },
+        "Курулуш|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_C": {
+          "pixels": 238,
+          "mean": 0.717
+        },
+        "Курулуш|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|elsewhere": {
+          "pixels": 2591,
+          "mean": 0.755
+        },
+        "Момбеков|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_D": {
+          "pixels": 0,
+          "mean": null
+        }
+      }
+    },
+    "kochkor-ata-nisar-156a": {
+      "2026-06-25_2026-07-07": {
+        "Бостон|elsewhere": {
+          "pixels": 1459,
+          "mean": 0.692
+        },
+        "Бостон|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_A": {
+          "pixels": 33,
+          "mean": 0.732
+        },
+        "Бостон|corridor_C": {
+          "pixels": 129,
+          "mean": 0.638
+        },
+        "Бостон|band_C": {
+          "pixels": 284,
+          "mean": 0.713
+        },
+        "Бостон|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|elsewhere": {
+          "pixels": 7124,
+          "mean": 0.772
+        },
+        "Кочкор-Ата|corridor_A": {
+          "pixels": 1449,
+          "mean": 0.734
+        },
+        "Кочкор-Ата|band_A": {
+          "pixels": 1821,
+          "mean": 0.758
+        },
+        "Кочкор-Ата|corridor_C": {
+          "pixels": 232,
+          "mean": 0.743
+        },
+        "Кочкор-Ата|band_C": {
+          "pixels": 6,
+          "mean": 0.693
+        },
+        "Кочкор-Ата|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|elsewhere": {
+          "pixels": 580,
+          "mean": 0.735
+        },
+        "Курулуш|corridor_A": {
+          "pixels": 650,
+          "mean": 0.7
+        },
+        "Курулуш|band_A": {
+          "pixels": 368,
+          "mean": 0.704
+        },
+        "Курулуш|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_C": {
+          "pixels": 236,
+          "mean": 0.689
+        },
+        "Курулуш|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|elsewhere": {
+          "pixels": 2577,
+          "mean": 0.716
+        },
+        "Момбеков|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_D": {
+          "pixels": 0,
+          "mean": null
+        }
+      },
+      "2026-07-07_2026-07-19": {
+        "Бостон|elsewhere": {
+          "pixels": 1459,
+          "mean": 0.669
+        },
+        "Бостон|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_A": {
+          "pixels": 33,
+          "mean": 0.612
+        },
+        "Бостон|corridor_C": {
+          "pixels": 129,
+          "mean": 0.598
+        },
+        "Бостон|band_C": {
+          "pixels": 284,
+          "mean": 0.664
+        },
+        "Бостон|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|elsewhere": {
+          "pixels": 7124,
+          "mean": 0.745
+        },
+        "Кочкор-Ата|corridor_A": {
+          "pixels": 1449,
+          "mean": 0.634
+        },
+        "Кочкор-Ата|band_A": {
+          "pixels": 1821,
+          "mean": 0.729
+        },
+        "Кочкор-Ата|corridor_C": {
+          "pixels": 232,
+          "mean": 0.751
+        },
+        "Кочкор-Ата|band_C": {
+          "pixels": 6,
+          "mean": 0.664
+        },
+        "Кочкор-Ата|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|elsewhere": {
+          "pixels": 580,
+          "mean": 0.627
+        },
+        "Курулуш|corridor_A": {
+          "pixels": 650,
+          "mean": 0.576
+        },
+        "Курулуш|band_A": {
+          "pixels": 368,
+          "mean": 0.61
+        },
+        "Курулуш|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_C": {
+          "pixels": 236,
+          "mean": 0.621
+        },
+        "Курулуш|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|elsewhere": {
+          "pixels": 2577,
+          "mean": 0.73
+        },
+        "Момбеков|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_D": {
+          "pixels": 0,
+          "mean": null
+        }
+      },
+      "2026-07-19_2026-08-12": {
+        "Бостон|elsewhere": {
+          "pixels": 1459,
+          "mean": 0.658
+        },
+        "Бостон|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_A": {
+          "pixels": 33,
+          "mean": 0.631
+        },
+        "Бостон|corridor_C": {
+          "pixels": 129,
+          "mean": 0.581
+        },
+        "Бостон|band_C": {
+          "pixels": 284,
+          "mean": 0.643
+        },
+        "Бостон|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Бостон|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|elsewhere": {
+          "pixels": 7124,
+          "mean": 0.723
+        },
+        "Кочкор-Ата|corridor_A": {
+          "pixels": 1449,
+          "mean": 0.641
+        },
+        "Кочкор-Ата|band_A": {
+          "pixels": 1821,
+          "mean": 0.712
+        },
+        "Кочкор-Ата|corridor_C": {
+          "pixels": 232,
+          "mean": 0.696
+        },
+        "Кочкор-Ата|band_C": {
+          "pixels": 6,
+          "mean": 0.7
+        },
+        "Кочкор-Ата|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Кочкор-Ата|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|elsewhere": {
+          "pixels": 580,
+          "mean": 0.659
+        },
+        "Курулуш|corridor_A": {
+          "pixels": 650,
+          "mean": 0.623
+        },
+        "Курулуш|band_A": {
+          "pixels": 368,
+          "mean": 0.644
+        },
+        "Курулуш|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_C": {
+          "pixels": 236,
+          "mean": 0.625
+        },
+        "Курулуш|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Курулуш|band_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|elsewhere": {
+          "pixels": 2577,
+          "mean": 0.688
+        },
+        "Момбеков|corridor_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_A": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_C": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|corridor_D": {
+          "pixels": 0,
+          "mean": null
+        },
+        "Момбеков|band_D": {
+          "pixels": 0,
+          "mean": null
+        }
+      }
+    }
+  }
+}
