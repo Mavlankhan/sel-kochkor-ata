@@ -16,3 +16,5 @@ web/dist/
 # unpublished sources (MChS operational information): local only, never committed
 data/private/
 docs/screens/
+offline-kit/
+offline-kit.zip

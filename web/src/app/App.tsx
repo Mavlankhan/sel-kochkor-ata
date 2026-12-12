@@ -1,9 +1,11 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
 import type { EventDetail, Findings, S2Layers } from '../core/data/types'
-import { useJson, type Loaded } from '../core/data/useJson'
+import { all } from '../core/data/all'
+import { useJson } from '../core/data/useJson'
 import { LangContext, langFromUrl, type Lang } from '../core/i18n/lang'
 import { Cards } from '../features/story/components/Cards'
 import { Hero } from '../features/story/components/Hero'
+import { PrintApp } from '../features/print/PrintApp'
 import { COPY } from '../features/story/copy'
 import type {
   ExposureJson,
@@ -30,17 +32,22 @@ interface Config {
 
 const NAV = ['terrain', 'rain', 'seen', 'unseen', 'exposure', 'sources', 'field', 'limits'] as const
 
-/** All loaded, or the first error, or still loading. */
-function all<T extends Record<string, Loaded<unknown>>>(items: T): { [K in keyof T]: T[K] extends Loaded<infer D> ? D : never } | string | null {
-  const values = Object.values(items)
-  const failed = values.find((x) => x.state === 'error')
-  if (failed && failed.state === 'error') return failed.message
-  if (values.some((x) => x.state !== 'ready')) return null
-  return Object.fromEntries(Object.entries(items).map(([k, v]) => [k, v.state === 'ready' ? v.data : null])) as never
-}
+const PRINT_VIEWS = ['report', 'notes', 'slide']
 
 export function App() {
-  const lang: Lang = useMemo(() => langFromUrl(), [])
+  const view = new URLSearchParams(window.location.search).get('view') ?? ''
+  const lang: Lang = langFromUrl()
+  if (PRINT_VIEWS.includes(view)) {
+    return (
+      <LangContext.Provider value={lang}>
+        <PrintApp view={view} />
+      </LangContext.Provider>
+    )
+  }
+  return <Site lang={lang} />
+}
+
+function Site({ lang }: { lang: Lang }) {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])

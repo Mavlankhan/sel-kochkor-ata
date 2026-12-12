@@ -84,6 +84,7 @@ export interface Findings {
   findings: Finding[]
   questions: Finding[]
   limits: Finding[]
+  answers: Finding[]
 }
 
 /** pipeline.s2_layers → layers/s2/index.json */

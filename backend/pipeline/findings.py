@@ -190,6 +190,17 @@ def _ground(web: Path) -> dict[str, Any]:
     }
 
 
+def _numbers(web: Path) -> dict[str, Any]:
+    reports = at(web, "event.json#reports")
+    i = next(n for n, r in enumerate(reports) if r["public"] and r["figures"])
+    keys = [f["key"] for f in reports[i]["figures"]]
+    base = f"event.json#reports/{i}/figures"
+    return {
+        "yards": ref(web, f"{base}/{keys.index('yards_flooded')}/value", 0),
+        "inside": ref(web, f"{base}/{keys.index('houses_water_inside')}/value", 0),
+    }
+
+
 # group → finding id → builder of its values (texts: data/content/findings-text.json)
 GROUPS = {
     "findings": {
@@ -201,6 +212,13 @@ GROUPS = {
     },
     "questions": {"q_road": _road, "q_kurulush": _kurulush, "q_boston": _unseen},
     "limits": {"l_thresholds": _thresholds, "l_nisar": _nisar, "l_ground": _ground},
+    "answers": {
+        "a_boston": _unseen,
+        "a_consistency": _sai_a,
+        "a_imerg": _rain,
+        "a_window": _window,
+        "a_numbers": _numbers,
+    },
 }
 
 

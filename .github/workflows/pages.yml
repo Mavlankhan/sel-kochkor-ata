@@ -1,0 +1,47 @@
+# Builds web/ with the committed data/web/ and publishes it to GitHub Pages.
+# Runs on push to master (and by hand). data/private/ is gitignored, so it cannot reach the build;
+# check_dist_private.py checks the built site anyway before upload.
+name: pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npx tsc -b && npx oxlint && npx vite build --base="/${{ github.event.repository.name }}/"
+        working-directory: web
+      - run: python3 scripts/check_dist_private.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

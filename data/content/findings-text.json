@@ -42,5 +42,25 @@
   "l_ground": {
     "ru": "Ничего из этого не проверено на месте. Числа МЧС — не наши измерения. Здания OpenStreetMap — не дворы: в коридоре сая A их {bld_a}, это порядок величины рядом с {yards} дворами по данным МЧС, а не число пострадавших домов. Дождь IMERG — средний по ячейке IMERG, а не над конкретным селом.",
     "en": "None of this is checked on the ground. MChS numbers are not our measurements. OpenStreetMap buildings are not yards: {bld_a} lie in sai A's corridor, an order of magnitude next to the MChS's {yards} yards, not a count of damaged houses. IMERG rain is a mean over an IMERG cell, not rain over a given village."
+  },
+  "a_boston": {
+    "ru": "«Почему спутник не увидел Бостон?» — В застройке Бостона у сая C посветлело {b_s2_event} % пикселей против {b_s2_control} % без события, когерентность не упала ({b_coh_before} → {b_coh_event}). Вода во дворах стояла часы, а первый снимок Sentinel-2 — через несколько суток; если наносов было мало, следа не остаётся. Это вопрос к проверке на месте, а не довод, что воды не было.",
+    "en": "“Why did the satellites not see Boston?” — On built-up land in Boston along sai C, {b_s2_event}% of pixels brightened against {b_s2_control}% without the event; coherence did not drop ({b_coh_before} → {b_coh_event}). Water stood in the yards for hours and the first Sentinel-2 image came days later; with little sediment no trace remains. It is a question for a field check, not evidence that there was no water."
+  },
+  "a_consistency": {
+    "ru": "«Насколько это точно?» — Точность мы не знаем: на месте ничего не проверено. Мы можем сказать о согласованности: два независимых метода (Sentinel-2 и когерентность NISAR на двух треках) показывают изменение в одном и том же месте, а среди 100 случайных положений коридора такое падение когерентности встретилось {fc092} и {fc156} раз.",
+    "en": "“How accurate is this?” — We do not know the accuracy: nothing was checked on the ground. We can speak of consistency: two independent methods (Sentinel-2 and NISAR coherence on two tracks) show a change in the same place, and among 100 random corridor placements a coherence drop this large occurred {fc092} and {fc156} times."
+  },
+  "a_imerg": {
+    "ru": "«Почему дождь такой маленький?» — IMERG — это спутниковая оценка по ячейке {cell_w}×{cell_h} км. Она поймала время грозы (пик в получасе с {peak_local}), но средний дождь по ячейке ({peak_mm} мм за полчаса по водосбору A) не отражает ливень над небольшим водосбором. Для малых саёв нужны местные дождемеры.",
+    "en": "“Why is the rain so small?” — IMERG is a satellite estimate over a {cell_w}×{cell_h} km cell. It caught the timing of the storm (peak in the half hour from {peak_local}), but the cell mean ({peak_mm} mm per half hour over catchment A) does not reflect a downpour over a small catchment. Small sais need local rain gauges."
+  },
+  "a_window": {
+    "ru": "«Почему через {d156} сут радар ещё видит?» — Яркость радара через {d156} сут уже не отличается, а когерентность — это сравнение двух снимков: пара 07.07 → 19.07 охватывает событие, поэтому изменение поверхности между снимками в ней видно, даже если вода давно ушла.",
+    "en": "“Why does radar still see it after {d156} days?” — Radar brightness no longer differs after {d156} days, but coherence compares two images: the 7 → 19 July pair spans the event, so a surface change between the images shows in it even after the water is gone."
+  },
+  "a_numbers": {
+    "ru": "«Откуда цифры пострадавших?» — Это не наши измерения. Публичные цифры — {yards} дворов и {inside} домов с водой внутри — из сообщения пресс-службы МЧС КР в Economist.kg от 14.07.2026. Оперативная информация МЧС по сёлам отличается в сумме; расхождение мы показываем как есть и не исправляем.",
+    "en": "“Where do the damage numbers come from?” — They are not our measurements. The public numbers — {yards} yards and {inside} houses with water inside — are from the MChS press service via Economist.kg, 14 July 2026. The MChS operational information by village sums differently; we show the difference as it is and do not correct it."
   }
 }

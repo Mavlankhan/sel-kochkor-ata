@@ -1,0 +1,41 @@
+{
+  "view_lonlat": [
+    72.447,
+    41.012,
+    72.517,
+    41.082
+  ],
+  "figures": {
+    "s2-before": {
+      "file": "figures/s2-before.jpg",
+      "date": "2026-07-11",
+      "source": "Sentinel-2 L2A S2C_43TBF_20260711_0_L2A (ESA Copernicus)"
+    },
+    "s2-after": {
+      "file": "figures/s2-after.jpg",
+      "date": "2026-07-16",
+      "source": "Sentinel-2 L2A S2B_43TBF_20260716_0_L2A (ESA Copernicus), ESA WorldCover 2021"
+    },
+    "coherence": {
+      "file": "figures/coherence.jpg",
+      "from": "2026-07-02",
+      "to": "2026-07-14",
+      "source": "NISAR L2 GUNW, CRID P05023 provisional (NASA/ISRO, ASF DAAC), track 092 D",
+      "legend": {
+        "colors": [
+          "#00000000",
+          "#0000ff"
+        ],
+        "labels": [
+          "no drop",
+          "\u22120.5 or more"
+        ]
+      }
+    },
+    "terrain": {
+      "file": "figures/terrain.jpg",
+      "source": "Copernicus DEM GLO-30 (\u00a9 DLR/Airbus); OSM"
+    }
+  },
+  "overlays": "black line: sai A corridor (DEM); dashed: settlement boundaries (OpenStreetMap)"
+}

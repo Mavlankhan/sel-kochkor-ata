@@ -342,5 +342,107 @@
         }
       }
     }
+  ],
+  "answers": [
+    {
+      "id": "a_boston",
+      "ru": "«Почему спутник не увидел Бостон?» — В застройке Бостона у сая C посветлело {b_s2_event} % пикселей против {b_s2_control} % без события, когерентность не упала ({b_coh_before} → {b_coh_event}). Вода во дворах стояла часы, а первый снимок Sentinel-2 — через несколько суток; если наносов было мало, следа не остаётся. Это вопрос к проверке на месте, а не довод, что воды не было.",
+      "en": "“Why did the satellites not see Boston?” — On built-up land in Boston along sai C, {b_s2_event}% of pixels brightened against {b_s2_control}% without the event; coherence did not drop ({b_coh_before} → {b_coh_event}). Water stood in the yards for hours and the first Sentinel-2 image came days later; with little sediment no trace remains. It is a question for a field check, not evidence that there was no water.",
+      "values": {
+        "b_coh_before": {
+          "value": 0.69,
+          "digits": 2,
+          "source": "analysis/settlement-zones.json#coherence/kochkor-ata-nisar-092d/2026-06-20_2026-07-02/Бостон|corridor_C/mean"
+        },
+        "b_coh_event": {
+          "value": 0.71,
+          "digits": 2,
+          "source": "analysis/settlement-zones.json#coherence/kochkor-ata-nisar-092d/2026-07-02_2026-07-14/Бостон|corridor_C/mean"
+        },
+        "b_s2_control": {
+          "value": 0.8,
+          "digits": 1,
+          "source": "analysis/settlement-zones.json#s2/control/Бостон|corridor_C/brightened_pct"
+        },
+        "b_s2_event": {
+          "value": 0.4,
+          "digits": 1,
+          "source": "analysis/settlement-zones.json#s2/event/Бостон|corridor_C/brightened_pct"
+        }
+      }
+    },
+    {
+      "id": "a_consistency",
+      "ru": "«Насколько это точно?» — Точность мы не знаем: на месте ничего не проверено. Мы можем сказать о согласованности: два независимых метода (Sentinel-2 и когерентность NISAR на двух треках) показывают изменение в одном и том же месте, а среди 100 случайных положений коридора такое падение когерентности встретилось {fc092} и {fc156} раз.",
+      "en": "“How accurate is this?” — We do not know the accuracy: nothing was checked on the ground. We can speak of consistency: two independent methods (Sentinel-2 and NISAR coherence on two tracks) show a change in the same place, and among 100 random corridor placements a coherence drop this large occurred {fc092} and {fc156} times.",
+      "values": {
+        "fc092": {
+          "value": 2,
+          "digits": 0,
+          "source": "analysis/false-corridors.json#stacks/kochkor-ata-nisar-092d/share_at_least_as_low × 100"
+        },
+        "fc156": {
+          "value": 0,
+          "digits": 0,
+          "source": "analysis/false-corridors.json#stacks/kochkor-ata-nisar-156a/share_at_least_as_low × 100"
+        }
+      }
+    },
+    {
+      "id": "a_imerg",
+      "ru": "«Почему дождь такой маленький?» — IMERG — это спутниковая оценка по ячейке {cell_w}×{cell_h} км. Она поймала время грозы (пик в получасе с {peak_local}), но средний дождь по ячейке ({peak_mm} мм за полчаса по водосбору A) не отражает ливень над небольшим водосбором. Для малых саёв нужны местные дождемеры.",
+      "en": "“Why is the rain so small?” — IMERG is a satellite estimate over a {cell_w}×{cell_h} km cell. It caught the timing of the storm (peak in the half hour from {peak_local}), but the cell mean ({peak_mm} mm per half hour over catchment A) does not reflect a downpour over a small catchment. Small sais need local rain gauges.",
+      "values": {
+        "cell_h": {
+          "value": 11,
+          "digits": 0,
+          "source": "analysis/rain.json#cell_km/north_south"
+        },
+        "cell_w": {
+          "value": 8.4,
+          "digits": 1,
+          "source": "analysis/rain.json#cell_km/east_west"
+        },
+        "peak_local": {
+          "value": "19:00",
+          "digits": null,
+          "source": "analysis/rain.json#half_hourly_mm (half hour with most rain over A on 2026-07-13) + 6 h"
+        },
+        "peak_mm": {
+          "value": 0.6,
+          "digits": 1,
+          "source": "analysis/rain.json#half_hourly_mm/2026-07-13T13:00:00Z/A"
+        }
+      }
+    },
+    {
+      "id": "a_window",
+      "ru": "«Почему через {d156} сут радар ещё видит?» — Яркость радара через {d156} сут уже не отличается, а когерентность — это сравнение двух снимков: пара 07.07 → 19.07 охватывает событие, поэтому изменение поверхности между снимками в ней видно, даже если вода давно ушла.",
+      "en": "“Why does radar still see it after {d156} days?” — Radar brightness no longer differs after {d156} days, but coherence compares two images: the 7 → 19 July pair spans the event, so a surface change between the images shows in it even after the water is gone.",
+      "values": {
+        "d156": {
+          "value": 5.4,
+          "digits": 1,
+          "source": "sites/kochkor-ata-nisar-156a.json#acquisitions (acquisition time in the granule or scene name) − event.json#time_utc"
+        }
+      }
+    },
+    {
+      "id": "a_numbers",
+      "ru": "«Откуда цифры пострадавших?» — Это не наши измерения. Публичные цифры — {yards} дворов и {inside} домов с водой внутри — из сообщения пресс-службы МЧС КР в Economist.kg от 14.07.2026. Оперативная информация МЧС по сёлам отличается в сумме; расхождение мы показываем как есть и не исправляем.",
+      "en": "“Where do the damage numbers come from?” — They are not our measurements. The public numbers — {yards} yards and {inside} houses with water inside — are from the MChS press service via Economist.kg, 14 July 2026. The MChS operational information by village sums differently; we show the difference as it is and do not correct it.",
+      "values": {
+        "inside": {
+          "value": 80,
+          "digits": 0,
+          "source": "event.json#reports/0/figures/1/value"
+        },
+        "yards": {
+          "value": 417,
+          "digits": 0,
+          "source": "event.json#reports/0/figures/0/value"
+        }
+      }
+    }
   ]
 }

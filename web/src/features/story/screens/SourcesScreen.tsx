@@ -21,7 +21,9 @@ const NZ = 'analysis/nisar-zones.json'
 
 /** Who saw what. Numbers come from data/web/; the verdict of each cell repeats the conclusion
  * drawn in the sections above (sai A seen, Kurulush unclear, Boston and sai D not seen). */
-export function SourcesScreen({ zones, nisar, s1, s2, findings }: { zones: SettlementZonesJson; nisar: NisarZonesJson; s1: S1Json; s2: S2ChangeJson; findings: Findings }) {
+export interface MatrixProps { zones: SettlementZonesJson; nisar: NisarZonesJson; s1: S1Json; s2: S2ChangeJson; findings: Findings }
+
+export function Matrix({ zones, nisar, s1, s2, findings }: MatrixProps) {
   const lang = useLang()
   const win = valuesOf(findings, 'window')
   const h092 = win['h092'] ? formatValue(win['h092'], lang) : '—'
@@ -68,7 +70,6 @@ export function SourcesScreen({ zones, nisar, s1, s2, findings }: { zones: Settl
   const head = lang === 'ru' ? ['Метод', 'Кочкор-Ата, сай A', 'Курулуш', 'Бостон, сай C', 'Сай D'] : ['Method', 'Kochkor-Ata, sai A', 'Kurulush', 'Boston, sai C', 'Sai D']
   const verdictText: Record<Verdict, string> = { seen: SC.seen[lang], unclear: lang === 'ru' ? 'неясно' : 'unclear', unseen: SC.notSeen[lang] }
   return (
-    <Section id="sources" title={SC.sourcesTitle[lang]} tone="surface">
       <div className="table-scroll">
         <table className="data matrix">
           <thead>
@@ -100,6 +101,14 @@ export function SourcesScreen({ zones, nisar, s1, s2, findings }: { zones: Settl
           </tbody>
         </table>
       </div>
+  )
+}
+
+export function SourcesScreen(props: MatrixProps) {
+  const lang = useLang()
+  return (
+    <Section id="sources" title={SC.sourcesTitle[lang]} tone="surface">
+      <Matrix {...props} />
       <p className="note">{SC.sourcesNote[lang]}</p>
     </Section>
   )

@@ -18,14 +18,14 @@ Data Nebula, используется с разрешения команды.
 
 ## Status
 
-Stage 2 (skeleton): the backend and pipeline are copied and renamed for this event, tests pass,
-nothing is processed yet. `data/web/` does not exist until the pipeline runs (stage 3).
+Stages 1–5 done locally: data, pipeline, website (RU/EN), printable report, slides, speaker
+notes, offline kit. Not deployed yet (see "Deploy" below).
 
 ## Layout
 
 ```
 data/event.json        hand-written: the event, its reports (public and not), the stacks
-data/manifest.json     NISAR stacks for pipeline.prepare_nisar (scripts/make_manifest.py)
+data/manifest.json     NISAR stacks for pipeline.prepare_nisar (pipeline.make_manifest)
 data/cache/            cached search answers (ASF, CMR, STAC, OSM Overpass, MChS page)
 data/raw/, derived/    gitignored: downloads and prepared stacks
 data/web/              website data written by pipeline.export_static (committed)
@@ -55,10 +55,62 @@ Settings and the Earthdata token live in `.env` at the repo root (gitignored; se
 
 `pysheds` needs `numpy<2.4` (it still calls `np.in1d`); the pin is in `backend/pyproject.toml`.
 
+## Materials for the conference
+
+Rendered from the running dev servers (`scripts/render_materials.sh`):
+
+| File | What |
+|---|---|
+| `docs/materials/report-ru.pdf`, `report-en.pdf` | A4 report, 2 pages, public (only `public: true` sources) |
+| `docs/materials/notes-ru.pdf` | speaker notes: three points, what not to say, answers to hard questions |
+| `docs/materials/slides/{ru,en}/0N-*.png` | six 1920×1080 slides, each with image dates and sources |
+| `data/private/materials/report-dsp-ru.pdf`, `notes-dsp-ru.pdf` | **local only, gitignored**: «Для служебного пользования МЧС КР», with the unpublished MChS numbers |
+
+```bash
+cd web && npx vite --port 5180                      # public dev server
+cd web && SEL_PRIVATE=1 npx vite --port 5181        # serves data/private/ (local only)
+scripts/render_materials.sh                         # PDFs and PNGs from both servers
+```
+
+Pages of the site in print mode: `?view=report`, `?view=notes`, `?view=slide&n=title|s2|coherence|rain|matrix|unseen`
+(add `&lang=en`; add `&private=1` on the SEL_PRIVATE server for the official-use versions).
+
+## Show it without internet
+
+```bash
+scripts/make_offline_kit.sh      # → offline-kit/ and offline-kit.zip
+```
+
+On the presentation laptop unzip `offline-kit.zip`, then `./start.sh` (Linux/macOS) or
+`start.bat` (Windows, needs Python 3). The site opens at http://127.0.0.1:8765/ and makes no
+external requests (checked). Without Python, use `materials/` (PDF and PNG). The official-use
+report is not in the kit.
+
+## Checks before a commit or deploy
+
+```bash
+cd backend && uv run --group pipeline pytest && uv run ruff check . && uv run pyright
+cd web && npx tsc -b && npx oxlint && npm run build
+scripts/site_numbers.sh                 # every number on the RU/EN page is in data/web/
+python3 scripts/check_dist_private.py   # nothing from data/private/ in web/dist/
+```
+
+## Deploy (prepared, not run)
+
+`.github/workflows/pages.yml` builds `web/` with the committed `data/web/` on every push to
+`master`, runs `check_dist_private.py`, and publishes `web/dist/` to GitHub Pages.
+
+1. Create the repository `mavlankhan/sel-kochkor-ata` on GitHub (public or private with Pages).
+2. Settings → Pages → Source: **GitHub Actions**.
+3. Locally: `git remote add origin git@github.com:mavlankhan/sel-kochkor-ata.git`, then
+   `git push -u origin master` (on command only).
+4. The site appears at `https://mavlankhan.github.io/sel-kochkor-ata/` after the workflow
+   (~2 min). `?view=report&private=1` there shows an error, by design: no private data online.
+
 ## Sources and licences
 
 NISAR (NASA/ISRO, ASF DAAC), Sentinel-1 via OPERA RTC-S1 (NASA JPL, ASF), Sentinel-2 L2A
-(ESA Copernicus, Earth Search by Element 84), NASA HLS, GPM IMERG (NASA GES DISC),
+(ESA Copernicus, Earth Search by Element 84), GPM IMERG (NASA GES DISC), ESA WorldCover 2021,
 Copernicus DEM GLO-30 (© DLR/Airbus, ESA), OpenStreetMap (© OpenStreetMap contributors, ODbL).
 Event numbers: MChS of Kyrgyzstan via Economist.kg (public) and an unpublished MChS message,
 always labelled as such on the site.
