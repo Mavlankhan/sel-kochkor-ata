@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Набросок B · главный экран</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: var(--fs-body)/var(--lh) var(--font); }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--s5); }
+  .bar { display: flex; justify-content: space-between; padding: var(--s2) 0; border-bottom: 2px solid var(--ink);
+         font-weight: 600; }
+  .bar .lang { font-family: var(--mono); font-size: var(--fs-small); }
+  .kicker { font-family: var(--mono); font-size: var(--fs-small); color: var(--ink-2); margin: var(--s5) 0 var(--s2); }
+  h1 { font-size: var(--fs-h1); line-height: 1.05; margin: 0 0 var(--s4); font-weight: 800; letter-spacing: -.02em;
+       max-width: 22ch; }
+  .cards { display: grid; grid-template-columns: 1.15fr 1fr 0.9fr; gap: var(--s3); margin-bottom: var(--s4); }
+  .card { border-radius: var(--radius); padding: var(--s3); display: flex; flex-direction: column; gap: var(--s1); }
+  .card h2 { font-size: var(--fs-h3); margin: 0; }
+  .card .big { font-family: var(--font); font-variant-numeric: tabular-nums; font-size: var(--fs-stat); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+  .card .cap { font-size: var(--fs-small); color: var(--ink-2); }
+  .seen { background: var(--signal-soft); border-left: 8px solid var(--signal); }
+  .seen .big { color: var(--signal-ink); }
+  .unseen { border: 2px solid var(--unseen); }
+  .mchs { border: 2px solid var(--ink); }
+  .strip { height: 46vh; border-radius: var(--radius); background: #ddd url("assets/hero-map-s2-0716.png") center 66% / cover no-repeat;
+           position: relative; margin-bottom: var(--s5); }
+  .strip .tag { position: absolute; right: var(--s2); bottom: var(--s2); background: #fff; padding: 6px 12px;
+                border-radius: var(--radius); font-size: var(--fs-small); border: 1px solid var(--rule); }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 var(--gutter); }
+    .cards { grid-template-columns: 1fr; }
+    .strip { height: 60vh; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><span>Что видел спутник</span><span class="lang">RU · EN</span></div>
+  <div class="kicker">13 июля 2026 · около 19:30 · Кочкор-Ата, Бостон, Курулуш, Коп-Там / Көп-Тай</div>
+  <h1>Что спутники увидели после селя — и чего не увидели</h1>
+  <div class="cards">
+    <div class="card seen">
+      <h2>Увидели</h2>
+      <div class="big">13,8&nbsp;%</div>
+      <div>застройки вдоль сая A в центре Кочкор-Аты посветлело после 13.07</div>
+      <div class="cap">Sentinel-2, 11.07 → 16.07; в паре без события — 1,1&nbsp;%, в соседних полосах — 1,35&nbsp;%. Утром 13.07 изменений ещё нет.</div>
+    </div>
+    <div class="card unseen unseen-hatch">
+      <h2>Не увидели</h2>
+      <div>Бостон · восточный сай · Курулуш у русла</div>
+      <div class="cap">Там сигнал на уровне соседних полос и пар без события. Радар через 4–5 дней (Sentinel-1, NISAR 156A) по обратному рассеянию не показал ничего.</div>
+    </div>
+    <div class="card mchs">
+      <h2>По данным МЧС КР</h2>
+      <div class="big">417</div>
+      <div>дворов затоплено, в 80 домах вода внутри</div>
+      <div class="cap">Economist.kg, 14.07.2026 · не наши измерения</div>
+    </div>
+  </div>
+  <div class="strip"><div class="tag">Sentinel-2, 16.07.2026 · оранжевым — посветлевшая застройка · линия — коридор сая A</div></div>
+</div>
+</body>
+</html>
