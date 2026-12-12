@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IBM+Plex+Mono:wght@500;600&display=swap');
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--fs-body) / var(--lh) var(--font); overflow-x: hidden; }
+a { color: var(--ink); text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.topbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+  height: 64px; padding: 0 var(--s5); background: var(--bg); border-bottom: 2px solid var(--ink); }
+.topbar .brand { font-weight: 800; font-size: 22px; text-decoration: none; color: var(--ink); }
+.topbar .lang { font: 600 var(--fs-small) / 1 var(--mono); padding: 10px 14px; border: 2px solid var(--ink); border-radius: var(--radius);
+  background: var(--bg); color: var(--ink); text-decoration: none; }
+.status { padding: var(--s6) var(--s5); font-size: var(--fs-h3); }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+@media (max-width: 640px) { .topbar { padding: 0 var(--gutter); } .status { padding: var(--s5) var(--gutter); } }

@@ -14,5 +14,9 @@
   "kurulush": {
     "ru": "Курулуш: радар видит изменение по всему селу, оптика — нет, причина не установлена. Когерентность застройки села упала на {k092} (092D) и на {k156} (156A); среди 100 участков застройки той же формы в других местах снимка такого падения не было ни разу ({kp092} и {kp156} из 100). Sentinel-2 в Курулуше изменений, отличных от пары без события, не показал.",
     "en": "Kurulush: radar sees a change across the whole village, optical does not; the cause is not established. Coherence over the village's built-up land fell by {k092} (092D) and {k156} (156A); among 100 built-up patches of the same shape elsewhere in the image no such drop occurred ({kp092} and {kp156} of 100). Sentinel-2 shows no change in Kurulush beyond the pair without the event."
+  },
+  "unseen": {
+    "ru": "Не увидели: Бостон и восточный сай. В застройке Бостона вдоль сая C посветлело {b_s2_event} % пикселей — против {b_s2_control} % в паре без события; когерентность там не упала ({b_coh_before} → {b_coh_event}, трек 092D). У восточного сая D в застройке — {d_s2_event} % против {d_s2_control} % без события. По данным МЧС, в Бостоне дворы затоплены: спутники этого не показали.",
+    "en": "Not seen: Boston and the eastern sai. On built-up land in Boston along sai C, {b_s2_event}% of pixels brightened — against {b_s2_control}% in the pair without the event; coherence did not drop there ({b_coh_before} → {b_coh_event}, track 092D). Along the eastern sai D, built-up land shows {d_s2_event}% against {d_s2_control}% without the event. According to the MChS, yards in Boston were flooded: the satellites did not show it."
   }
 }

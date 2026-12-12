@@ -1,0 +1,31 @@
+.hero { display: grid; grid-template-columns: 44fr 56fr; min-height: calc(100vh - 64px); border-bottom: 2px solid var(--ink); }
+.hero-text { padding: var(--s6) var(--s5) var(--s5); display: flex; flex-direction: column; gap: var(--s4); }
+.kicker { font: 500 var(--fs-small) / 1.4 var(--mono); color: var(--ink-2); margin: 0; }
+.hero h1 { font-size: clamp(36px, 3.7vw, 68px); line-height: 1.06; margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+.hero h1 em { font-style: normal; color: var(--signal-ink); }
+.mchs { border: 2px solid var(--ink); border-radius: var(--radius); padding: var(--s3); display: grid; gap: var(--s1); }
+.mchs-row { display: grid; grid-template-columns: minmax(3.2ch, auto) 1fr; gap: var(--s3); align-items: baseline; }
+.mchs-n { font-size: clamp(48px, 4.6vw, 88px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.mchs-src { margin: var(--s1) 0 0; font-size: var(--fs-small); color: var(--ink-2); }
+.mchs-src a { color: inherit; }
+.found { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.found li { display: grid; gap: 4px; padding-left: var(--s3); border-left: 8px solid; }
+.found li span { color: var(--ink-2); font-size: var(--fs-small); }
+.found .seen { border-color: var(--signal); }
+.found .unclear { border-color: var(--rain); }
+.found .unseen { border-image: repeating-linear-gradient(-45deg, var(--unseen) 0 3px, #fff 3px 6px) 8; }
+.hero-map { margin: 0; position: sticky; top: 64px; align-self: start; height: calc(100vh - 64px); min-height: 520px; display: flex; flex-direction: column; }
+.hero-map .s2map { flex: 1; }
+.legend { position: absolute; left: var(--s3); bottom: var(--s4); background: rgba(255, 255, 255, 0.95); border: 1px solid var(--rule);
+  border-radius: var(--radius); padding: var(--s2) var(--s3); font-size: var(--fs-small); display: grid; gap: 6px; max-width: 560px; z-index: 2; }
+.legend i { display: inline-block; width: 16px; height: 16px; margin-right: 10px; vertical-align: -3px; }
+.sw-signal { background: var(--signal); }
+.sw-corridor { border: 3px solid var(--ink); }
+.sw-towns { border: 2px dashed var(--ink-3); }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-map { order: -1; min-height: 0; position: relative; top: 0; height: auto; }
+  .hero-map .s2map { height: 62vh; flex: none; }
+  .legend { position: static; max-width: none; border-width: 0 0 1px; border-radius: 0; }
+  .hero-text { padding: var(--s4) var(--gutter); }
+}

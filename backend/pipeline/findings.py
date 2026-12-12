@@ -133,7 +133,26 @@ def _kurulush(web: Path) -> dict[str, Any]:
     }
 
 
-BUILDERS = {"sai_a": _sai_a, "window": _window, "rain": _rain, "kurulush": _kurulush}
+def _unseen(web: Path) -> dict[str, Any]:
+    s2 = "analysis/s2-change.json#pairs"
+    boston = "Бостон|corridor_C"
+    return {
+        "b_s2_event": ref(web, f"{SZ}#s2/event/{boston}/brightened_pct", 1),
+        "b_s2_control": ref(web, f"{SZ}#s2/control/{boston}/brightened_pct", 1),
+        "b_coh_before": ref(web, f"{SZ}#coherence/{T092}/2026-06-20_2026-07-02/{boston}/mean", 2),
+        "b_coh_event": ref(web, f"{SZ}#coherence/{T092}/2026-07-02_2026-07-14/{boston}/mean", 2),
+        "d_s2_event": ref(web, f"{s2}/event/cells/corridor_D|built_up/brightened_pct", 1),
+        "d_s2_control": ref(web, f"{s2}/control/cells/corridor_D|built_up/brightened_pct", 1),
+    }
+
+
+BUILDERS = {
+    "sai_a": _sai_a,
+    "unseen": _unseen,
+    "kurulush": _kurulush,
+    "window": _window,
+    "rain": _rain,
+}
 
 
 def build(web: Path, texts: dict[str, dict[str, str]]) -> dict[str, Any]:

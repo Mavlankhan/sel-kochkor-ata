@@ -1,0 +1,62 @@
+/* «Что видел спутник» — design tokens, draft 12.12.2026.
+   Light, high contrast, readable from the back of a hall on a projector.
+   Rule: colour carries meaning, never decoration.
+     signal   = something the satellites measured above the reference (sai A, Kochkor-Ata)
+     unseen   = checked and not seen (Boston, sai D, Sentinel-1, NISAR 156A backscatter)
+     source   = official numbers (MChS), always with their caption
+     rain     = precipitation only
+   Contrast on --bg (#fff), checked with the WCAG formula: ink 18.5, ink-2 10.5, ink-3 5.8,
+   signal-ink 7.3, signal 5.2 (fills and large text only), unseen-ink 7.8, rain-ink 8.8. */
+
+:root {
+  /* surfaces */
+  --bg: #ffffff;
+  --surface: #f3f4f1;
+  --surface-2: #e7e9e4;
+  --rule: #c7cbc4;
+
+  /* text */
+  --ink: #111418;
+  --ink-2: #3a4049;
+  --ink-3: #5e6670; /* captions only, ≥ 18 px */
+
+  /* meaning */
+  --signal: #c2410c;      /* fills, map overlays */
+  --signal-ink: #9a3412;  /* text in signal colour */
+  --signal-soft: #fde7da;
+  --unseen: #6b7380;      /* hatched fills */
+  --unseen-ink: #4b5360;
+  --unseen-soft: #eceef1;
+  --source: #111418;      /* MChS numbers: black on white, boxed */
+  --rain: #1d5fa8;
+  --rain-ink: #164b85;
+  --rain-soft: #e1ecf8;
+
+  /* type: Inter (Cyrillic) for text, IBM Plex Mono for numbers that are data */
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --fs-body: 20px;   /* projector minimum for running text */
+  --fs-small: 17px;  /* captions, sources */
+  --fs-h3: 26px;
+  --fs-h2: 38px;
+  --fs-h1: clamp(40px, 4.4vw, 72px);
+  --fs-stat: clamp(56px, 6vw, 112px);
+  --lh: 1.45;
+
+  /* spacing (8 px grid) */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+  --s6: 72px;
+  --gutter: 16px;   /* phone side gutter */
+  --radius: 6px;
+  --maxw: 1440px;
+}
+
+/* hatched fill for "checked, not seen" areas and cards */
+.unseen-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg, var(--unseen-soft) 0 8px, #ffffff 8px 16px);
+}

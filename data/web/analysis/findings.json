@@ -54,6 +54,70 @@
       }
     },
     {
+      "id": "unseen",
+      "ru": "Не увидели: Бостон и восточный сай. В застройке Бостона вдоль сая C посветлело {b_s2_event} % пикселей — против {b_s2_control} % в паре без события; когерентность там не упала ({b_coh_before} → {b_coh_event}, трек 092D). У восточного сая D в застройке — {d_s2_event} % против {d_s2_control} % без события. По данным МЧС, в Бостоне дворы затоплены: спутники этого не показали.",
+      "en": "Not seen: Boston and the eastern sai. On built-up land in Boston along sai C, {b_s2_event}% of pixels brightened — against {b_s2_control}% in the pair without the event; coherence did not drop there ({b_coh_before} → {b_coh_event}, track 092D). Along the eastern sai D, built-up land shows {d_s2_event}% against {d_s2_control}% without the event. According to the MChS, yards in Boston were flooded: the satellites did not show it.",
+      "values": {
+        "b_s2_event": {
+          "value": 0.4,
+          "digits": 1,
+          "source": "analysis/settlement-zones.json#s2/event/Бостон|corridor_C/brightened_pct"
+        },
+        "b_s2_control": {
+          "value": 0.8,
+          "digits": 1,
+          "source": "analysis/settlement-zones.json#s2/control/Бостон|corridor_C/brightened_pct"
+        },
+        "b_coh_before": {
+          "value": 0.69,
+          "digits": 2,
+          "source": "analysis/settlement-zones.json#coherence/kochkor-ata-nisar-092d/2026-06-20_2026-07-02/Бостон|corridor_C/mean"
+        },
+        "b_coh_event": {
+          "value": 0.71,
+          "digits": 2,
+          "source": "analysis/settlement-zones.json#coherence/kochkor-ata-nisar-092d/2026-07-02_2026-07-14/Бостон|corridor_C/mean"
+        },
+        "d_s2_event": {
+          "value": 1.2,
+          "digits": 1,
+          "source": "analysis/s2-change.json#pairs/event/cells/corridor_D|built_up/brightened_pct"
+        },
+        "d_s2_control": {
+          "value": 1.6,
+          "digits": 1,
+          "source": "analysis/s2-change.json#pairs/control/cells/corridor_D|built_up/brightened_pct"
+        }
+      }
+    },
+    {
+      "id": "kurulush",
+      "ru": "Курулуш: радар видит изменение по всему селу, оптика — нет, причина не установлена. Когерентность застройки села упала на {k092} (092D) и на {k156} (156A); среди 100 участков застройки той же формы в других местах снимка такого падения не было ни разу ({kp092} и {kp156} из 100). Sentinel-2 в Курулуше изменений, отличных от пары без события, не показал.",
+      "en": "Kurulush: radar sees a change across the whole village, optical does not; the cause is not established. Coherence over the village's built-up land fell by {k092} (092D) and {k156} (156A); among 100 built-up patches of the same shape elsewhere in the image no such drop occurred ({kp092} and {kp156} of 100). Sentinel-2 shows no change in Kurulush beyond the pair without the event.",
+      "values": {
+        "k092": {
+          "value": 0.1,
+          "digits": 2,
+          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-092d/observed × -1"
+        },
+        "k156": {
+          "value": 0.11,
+          "digits": 2,
+          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-156a/observed × -1"
+        },
+        "kp092": {
+          "value": 0,
+          "digits": 0,
+          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-092d/share_at_least_as_extreme × 100"
+        },
+        "kp156": {
+          "value": 0,
+          "digits": 0,
+          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-156a/share_at_least_as_extreme × 100"
+        }
+      }
+    },
+    {
       "id": "window",
       "ru": "Окно наблюдения. Яркость радара (обратное рассеяние) показала изменение в застройке коридора A только в снимке через {h092} ч после схода ({nisar_bright} % пикселей посветлело против {nisar_bright_band} % в соседних полосах); в снимках через {d_s1} сут (Sentinel-1) и {d156} сут (NISAR 156A) — нет. Изменение поверхности по когерентности видно и в паре со снимком через {d156} сут. Вывод: следы воды и влаги радар ловит в первые сутки; съёмку стоит заказывать в первые 1–2 суток, а пару «до/после» для когерентности — иметь заранее.",
       "en": "Observation window. Radar brightness (backscatter) showed a change on built-up land in corridor A only in the image taken {h092} h after the flow ({nisar_bright}% of pixels brightened against {nisar_bright_band}% in the bands beside it); not in the images {d_s1} days (Sentinel-1) and {d156} days (NISAR 156A) after. Surface change in coherence still shows in the pair whose second image is {d156} days after. Conclusion: radar catches water and moisture in the first day; task acquisitions within 1–2 days and keep a before/after pair for coherence.",
@@ -114,33 +178,6 @@
           "value": 74,
           "digits": 0,
           "source": "analysis/rain.json#accumulation_mm/A/30d"
-        }
-      }
-    },
-    {
-      "id": "kurulush",
-      "ru": "Курулуш: радар видит изменение по всему селу, оптика — нет, причина не установлена. Когерентность застройки села упала на {k092} (092D) и на {k156} (156A); среди 100 участков застройки той же формы в других местах снимка такого падения не было ни разу ({kp092} и {kp156} из 100). Sentinel-2 в Курулуше изменений, отличных от пары без события, не показал.",
-      "en": "Kurulush: radar sees a change across the whole village, optical does not; the cause is not established. Coherence over the village's built-up land fell by {k092} (092D) and {k156} (156A); among 100 built-up patches of the same shape elsewhere in the image no such drop occurred ({kp092} and {kp156} of 100). Sentinel-2 shows no change in Kurulush beyond the pair without the event.",
-      "values": {
-        "k092": {
-          "value": 0.1,
-          "digits": 2,
-          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-092d/observed × -1"
-        },
-        "k156": {
-          "value": 0.11,
-          "digits": 2,
-          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-156a/observed × -1"
-        },
-        "kp092": {
-          "value": 0,
-          "digits": 0,
-          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-092d/share_at_least_as_extreme × 100"
-        },
-        "kp156": {
-          "value": 0,
-          "digits": 0,
-          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-156a/share_at_least_as_extreme × 100"
         }
       }
     }

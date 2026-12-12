@@ -1,0 +1,38 @@
+{
+  "corners": [
+    [
+      72.38565,
+      41.113085
+    ],
+    [
+      72.534122,
+      41.113085
+    ],
+    [
+      72.534122,
+      40.996902
+    ],
+    [
+      72.38565,
+      40.996902
+    ]
+  ],
+  "source": "Sentinel-2 L2A (ESA Copernicus) via Earth Search",
+  "layers": {
+    "2026-07-11": {
+      "file": "layers/s2/2026-07-11.jpg",
+      "scene": "S2C_43TBF_20260711_0_L2A"
+    },
+    "2026-07-16": {
+      "file": "layers/s2/2026-07-16.jpg",
+      "scene": "S2B_43TBF_20260716_0_L2A"
+    },
+    "brightened_built_up": {
+      "file": "layers/s2/brightened-built-up.png",
+      "from": "2026-07-11",
+      "to": "2026-07-16",
+      "threshold": 0.03,
+      "rule": "built-up (ESA WorldCover 2021) and mean visible reflectance rose by more than the threshold"
+    }
+  }
+}
