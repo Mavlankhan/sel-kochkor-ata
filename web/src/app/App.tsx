@@ -94,7 +94,7 @@ function Site({ lang }: { lang: Lang }) {
           <>
             <Hero event={data.event} findings={data.findings} layers={data.layers} bufferM={data.config.terrain.corridor_buffer_m} />
             <Cards event={data.event} findings={data.findings} />
-            <TerrainScreen terrain={data.terrain} event={data.event} />
+            <TerrainScreen terrain={data.terrain} />
             <RainScreen rain={data.rain} findings={data.findings} />
             <SeenScreen event={data.event} findings={data.findings} layers={data.layers} zones={data.zones} />
             <UnseenScreen findings={data.findings} />

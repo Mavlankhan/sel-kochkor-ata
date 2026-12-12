@@ -1,4 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
+:root { --topbar-h: 64px; --secnav-h: 54px; --chrome-h: calc(var(--topbar-h) + var(--secnav-h)); }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: var(--fs-body) / var(--lh) var(--font); overflow-x: hidden; }
 a { color: var(--ink); text-underline-offset: 3px; }

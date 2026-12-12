@@ -47,6 +47,11 @@ export interface MapMarker {
 
 interface Props {
   bounds: [number, number, number, number]
+  /** contain: the whole box is visible; cover: the box fills the frame (edges cropped). */
+  fit?: 'contain' | 'cover'
+  /** The view can never leave this box (e.g. the inner part of an image, away from its
+   * nodata edges). */
+  maxBounds?: [number, number, number, number]
   images?: ImageLayer[]
   vectors?: VectorLayer[]
   markers?: MapMarker[]
@@ -55,15 +60,30 @@ interface Props {
   className?: string
 }
 
+const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))
+
+/** Centre and zoom that show `b` in a w x h frame: whole (contain) or filling it (cover).
+ * MapLibre's world is 512 px wide at zoom 0. */
+function camera(b: [number, number, number, number], fit: 'contain' | 'cover', w: number, h: number) {
+  const [west, south, east, north] = b
+  const fx = (east - west) / 360
+  const fy = (mercY(north) - mercY(south)) / (2 * Math.PI)
+  const zw = Math.log2(Math.max(w, 1) / (512 * fx))
+  const zh = Math.log2(Math.max(h, 1) / (512 * fy))
+  const yMid = (mercY(north) + mercY(south)) / 2
+  const lat = (Math.atan(Math.sinh(yMid)) * 180) / Math.PI
+  return { center: [(west + east) / 2, lat] as [number, number], zoom: fit === 'cover' ? Math.max(zw, zh) : Math.min(zw, zh) }
+}
+
 /** A map of local images and GeoJSON only: no basemap tiles, so it works offline. */
-export function LayerMap({ bounds, images = [], vectors = [], markers = [], attribution, label, className }: Props) {
+export function LayerMap({ bounds, fit = 'contain', maxBounds, images = [], vectors = [], markers = [], attribution, label, className }: Props) {
   const box = useRef<HTMLDivElement>(null)
   // layers are rebuilt when their description changes; a stable key avoids needless rebuilds
-  const key = JSON.stringify({ bounds, images, vectors, markers })
+  const key = JSON.stringify({ bounds, fit, maxBounds, images, vectors, markers })
   useEffect(() => {
     if (!box.current) return
     // the effect reads its inputs from `key`, so it reruns exactly when they change
-    const { bounds, images, vectors, markers } = JSON.parse(key) as Required<Pick<Props, 'bounds' | 'images' | 'vectors' | 'markers'>>
+    const { bounds, fit, maxBounds, images, vectors, markers } = JSON.parse(key) as Required<Pick<Props, 'bounds' | 'fit' | 'images' | 'vectors' | 'markers'>> & Pick<Props, 'maxBounds'>
     const sources: Record<string, SourceSpecification> = {}
     const layers: LayerSpecification[] = [{ id: 'bg', type: 'background', paint: { 'background-color': '#e7e9e4' } }]
     for (const im of images) {
@@ -95,11 +115,12 @@ export function LayerMap({ bounds, images = [], vectors = [], markers = [], attr
       )
     }
     const style: StyleSpecification = { version: 8, sources, layers }
+    const el = box.current
     const map = new MapLibre({
-      container: box.current,
+      container: el,
       style,
-      bounds,
-      fitBoundsOptions: { padding: 8 },
+      ...camera(bounds, fit, el.clientWidth, el.clientHeight),
+      ...(maxBounds ? { maxBounds } : {}),
       attributionControl: false,
       scrollZoom: false,
       dragRotate: false,
@@ -114,7 +135,10 @@ export function LayerMap({ bounds, images = [], vectors = [], markers = [], attr
       new Marker({ element: el }).setLngLat([m.lon, m.lat]).addTo(map)
     }
     // the container changes size with fonts, the viewport and the layout; keep the canvas in step
-    const observer = new ResizeObserver(() => map.resize())
+    const observer = new ResizeObserver(() => {
+      map.resize()
+      map.jumpTo(camera(bounds, fit, el.clientWidth, el.clientHeight))
+    })
     observer.observe(box.current)
     return () => {
       observer.disconnect()

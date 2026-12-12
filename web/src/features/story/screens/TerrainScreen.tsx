@@ -1,6 +1,5 @@
 import { LayerMap } from '../../../core/map/LayerMap'
-import { dataUrl } from '../../../core/data/useJson'
-import type { EventDetail } from '../../../core/data/types'
+import { dataUrl, useJson } from '../../../core/data/useJson'
 import { useLang } from '../../../core/i18n/lang'
 import { SC } from '../screensCopy'
 import type { TerrainJson } from './analysisTypes'
@@ -9,17 +8,37 @@ import { Section } from './Section'
 
 const SAI_COLOR: Record<string, string> = { A: '#c2410c', C: '#4b5360', D: '#1d5fa8' }
 
-export function TerrainScreen({ terrain, event }: { terrain: TerrainJson; event: EventDetail }) {
+interface BasinFeature {
+  properties: { sai: string }
+  geometry: { coordinates: number[][][][] }
+}
+
+/** Label point of each catchment: the mean vertex of its largest outer ring (placement only,
+ * no number is shown). */
+function labelPoints(fc: { features: BasinFeature[] }) {
+  return fc.features.map((f) => {
+    const ring = f.geometry.coordinates.map((poly) => poly[0] ?? []).sort((a, b) => b.length - a.length)[0] ?? []
+    const lon = ring.reduce((a, p) => a + (p[0] ?? 0), 0) / Math.max(ring.length, 1)
+    const lat = ring.reduce((a, p) => a + (p[1] ?? 0), 0) / Math.max(ring.length, 1)
+    return { lon, lat, label: `${f.properties.sai}` }
+  })
+}
+
+export function TerrainScreen({ terrain }: { terrain: TerrainJson }) {
   const lang = useLang()
+  const basins = useJson<{ features: BasinFeature[] }>('analysis/basins.geojson')
+  const saiLabels = basins.state === 'ready' ? labelPoints(basins.data) : []
   const colorBy: ['match', ['get', string], ...string[]] = ['match', ['get', 'sai'], ...Object.entries(SAI_COLOR).flat(), '#888888']
   const src = 'analysis/terrain.json#sais'
   return (
     <Section id="terrain" title={SC.terrainTitle[lang]}>
       <p className="lead">{SC.terrainLead[lang]}</p>
-      <div className="split">
-        <figure className="map-frame tall">
+      <div className="split terrain-split">
+        <figure className="map-frame terrain-map">
           <LayerMap
             bounds={terrain.bbox_relief}
+            fit="cover"
+            maxBounds={terrain.bbox_relief}
             images={[{ id: 'shade', url: dataUrl(terrain.hillshade.file), corners: terrain.hillshade.corners }]}
             vectors={[
               { id: 'basins', url: dataUrl('analysis/basins.geojson'), kind: 'fill', color: colorBy as never, opacity: 0.22 },
@@ -27,7 +46,7 @@ export function TerrainScreen({ terrain, event }: { terrain: TerrainJson; event:
               { id: 'corridors', url: dataUrl('analysis/corridors.geojson'), kind: 'line', color: '#111418', width: 2 },
               { id: 'towns', url: dataUrl('analysis/settlements.geojson'), kind: 'line', color: '#111418', width: 1.5, dash: [2, 2] },
             ]}
-            markers={event.settlements.filter((s) => s.lon != null && s.lat != null).map((s) => ({ lon: s.lon as number, lat: s.lat as number, label: s.names[0] ?? '' }))}
+            markers={saiLabels.map((m) => ({ ...m, label: `${lang === 'ru' ? 'сай' : 'sai'} ${m.label}` }))}
             attribution="Copernicus DEM GLO-30 © DLR/Airbus · OSM"
             label={SC.terrainTitle[lang]}
           />
@@ -45,7 +64,14 @@ export function TerrainScreen({ terrain, event }: { terrain: TerrainJson; event:
           </figcaption>
         </figure>
         <div>
-          <table className="data">
+          <table className="data fixed">
+            <colgroup>
+              <col style={{ width: '12%' }} />
+              <col style={{ width: '17%' }} />
+              <col style={{ width: '17%' }} />
+              <col style={{ width: '17%' }} />
+              <col style={{ width: '37%' }} />
+            </colgroup>
             <thead>
               <tr>
                 <th>{SC.thSai[lang]}</th>

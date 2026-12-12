@@ -15,6 +15,15 @@ interface Props {
   bufferM: number
 }
 
+/** The inner part of an image placed by its corners: the warped scene has slanted nodata
+ * edges, so the view stays a few per cent inside them. */
+function inset(c: S2Layers['corners'], k = 0.05): [number, number, number, number] {
+  const [[w, n], [e], [, s]] = [c[0], c[1], c[2]]
+  const dx = (e - w) * k
+  const dy = (n - s) * k
+  return [w + dx, s + dy, e - dx, n - dy]
+}
+
 export function Hero({ event, findings, layers, bufferM }: Props) {
   const lang = useLang()
   const headline = event.reports.find((r) => r.public && r.figures.length > 0)
@@ -34,7 +43,10 @@ export function Hero({ event, findings, layers, bufferM }: Props) {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-text">
         <p className="kicker">
-          {date} · {COPY.about[lang]} {event.time_local} · {event.place[lang]}
+          <span className="when">
+            {date} · {COPY.about[lang]} {event.time_local}
+          </span>{' '}
+          · {event.place[lang]}
         </p>
         <h1 id="hero-title">
           {cut > 0 ? (
@@ -86,6 +98,8 @@ export function Hero({ event, findings, layers, bufferM }: Props) {
       <figure className="hero-map">
         <LayerMap
           bounds={[72.452, 41.018, 72.515, 41.078]}
+          fit="cover"
+          maxBounds={inset(layers.corners)}
           images={[
             { id: 'scene', url: dataUrl(layers.layers[after]?.file ?? ''), corners: layers.corners, saturation: -0.45 },
             { id: 'mask', url: dataUrl(mask.file), corners: layers.corners, nearest: true },

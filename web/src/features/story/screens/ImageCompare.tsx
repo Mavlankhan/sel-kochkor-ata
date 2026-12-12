@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { dataUrl } from '../../../core/data/useJson'
 import type { S2Layers } from '../../../core/data/types'
 import { useLang } from '../../../core/i18n/lang'
@@ -25,6 +25,31 @@ export function ImageCompare({ layers, before, after }: { layers: S2Layers; befo
   const lang = useLang()
   const [split, setSplit] = useState(50)
   const [mask, setMask] = useState(true)
+  const stage = useRef<HTMLDivElement>(null)
+  const dragging = useRef(false)
+  const moveTo = (clientX: number) => {
+    const r = stage.current?.getBoundingClientRect()
+    if (!r) return
+    setSplit(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)))
+  }
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    dragging.current = true
+    e.currentTarget.setPointerCapture(e.pointerId)
+    moveTo(e.clientX)
+  }
+  const onMove = (e: PointerEvent<HTMLDivElement>) => dragging.current && moveTo(e.clientX)
+  const onUp = () => {
+    dragging.current = false
+  }
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 10 : 2
+    if (e.key === 'ArrowLeft') setSplit((v) => Math.max(0, v - step))
+    else if (e.key === 'ArrowRight') setSplit((v) => Math.min(100, v + step))
+    else if (e.key === 'Home') setSplit(0)
+    else if (e.key === 'End') setSplit(100)
+    else return
+    e.preventDefault()
+  }
   const b = layers.layers[before]
   const a = layers.layers[after]
   const m = layers.layers['brightened_built_up']
@@ -33,13 +58,26 @@ export function ImageCompare({ layers, before, after }: { layers: S2Layers; befo
   const label = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}`
   return (
     <figure className="compare">
-      <div className="compare-stage">
+      <div className="compare-stage" ref={stage} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <img src={dataUrl(b.file)} alt={`Sentinel-2 ${before}`} style={style} />
         <div className="compare-after" style={{ clipPath: `inset(0 0 0 ${split}%)` }}>
           <img src={dataUrl(a.file)} alt={`Sentinel-2 ${after}`} style={style} />
           {mask && <img src={dataUrl(m.file)} alt="" className="compare-mask" style={style} />}
         </div>
-        <div className="compare-line" style={{ left: `${split}%` }} />
+        <div className="compare-line" style={{ left: `${split}%` }}>
+          <div
+            className="compare-handle"
+            role="slider"
+            tabIndex={0}
+            aria-label={SC.compareSlider[lang]}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(split)}
+            onKeyDown={onKey}
+          >
+            <span aria-hidden="true">‹ ›</span>
+          </div>
+        </div>
         <span className="compare-tag left">
           {SC.compareBefore[lang]} · {label(before)}
         </span>
@@ -48,10 +86,6 @@ export function ImageCompare({ layers, before, after }: { layers: S2Layers; befo
         </span>
       </div>
       <div className="compare-controls">
-        <label className="slider">
-          <span className="sr-only">{SC.compareSlider[lang]}</span>
-          <input type="range" min={0} max={100} value={split} onChange={(e) => setSplit(Number(e.target.value))} aria-label={SC.compareSlider[lang]} />
-        </label>
         <label className="check">
           <input type="checkbox" checked={mask} onChange={(e) => setMask(e.target.checked)} /> {SC.compareMask[lang]}
         </label>

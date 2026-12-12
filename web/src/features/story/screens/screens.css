@@ -64,7 +64,7 @@ table.data .dot { display: inline-block; width: 12px; height: 12px; border-radiu
 .limits { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s2); max-width: 90ch; }
 .radar .status { padding: var(--s4); border: 1px dashed var(--rule); border-radius: var(--radius); font-size: var(--fs-small); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.secnav { position: sticky; top: 64px; z-index: 9; display: flex; gap: var(--s1); overflow-x: auto; padding: var(--s1) var(--s5); background: var(--bg); border-bottom: 1px solid var(--rule); }
+.secnav { position: sticky; top: var(--topbar-h); z-index: 9; display: flex; gap: var(--s1); overflow-x: auto; height: var(--secnav-h); align-items: center; padding: 0 var(--s5); background: var(--bg); border-bottom: 1px solid var(--rule); }
 .secnav a { font-size: var(--fs-small); text-decoration: none; padding: 6px 10px; border-radius: 4px; white-space: nowrap; color: var(--ink-2); }
 .secnav a:hover { background: var(--surface); color: var(--ink); }
 @media (max-width: 1000px) { .split, .two-col { grid-template-columns: 1fr; } }
@@ -81,3 +81,17 @@ table.data .dot { display: inline-block; width: 12px; height: 12px; border-radiu
 .split > div, .two-col > table { overflow-x: auto; }
 .chart .event-line { stroke: var(--signal); stroke-width: 3; }
 .key-line { display: inline-block; width: 3px; height: 16px; background: var(--signal); vertical-align: -3px; margin-right: 4px; }
+/* terrain: a portrait map (the catchments are tall), the table beside it without scrolling */
+.terrain-split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.terrain-map .layermap { height: 760px; }
+table.data.fixed { table-layout: fixed; }
+table.data.fixed th, table.data.fixed td { overflow-wrap: anywhere; hyphens: auto; }
+.layermap-label { font-size: 16px; }
+@media (max-width: 1000px) { .terrain-map .layermap { height: 520px; } }
+/* before/after: the handle sits on the dividing line; drag with mouse or finger, or arrow keys */
+.compare-stage { cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.compare-line { pointer-events: none; }
+.compare-handle { pointer-events: auto; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); display: grid; place-items: center;
+  font: 800 22px/1 var(--font); color: var(--ink); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); cursor: ew-resize; }
+.compare-handle:focus-visible { outline: 4px solid var(--signal); outline-offset: 3px; }
