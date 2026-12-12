@@ -30,6 +30,7 @@ TABLES = {
     "settlements/settlement-zones.json": "settlement-zones.json",
     "settlements/settlements.geojson": "settlements.geojson",
     "false-corridors/false-corridors.json": "false-corridors.json",
+    "false-places/false-places.json": "false-places.json",
 }
 # stack id (data/event.json) whose result is this published table
 STACK_OF_TABLE = {

@@ -1,0 +1,160 @@
+"""The site's and the report's conclusions, built from the exported tables so every number in
+them is a number in data/web/ (never typed by hand).
+
+    uv run --group pipeline python -m pipeline.findings     # after pipeline.export_static
+
+Texts (RU/EN, with {placeholders}) live in data/content/findings-text.json. This module
+fills data/web/analysis/findings.json with, per finding, the texts and every value with the
+file#key it comes from and the decimals to show. The website formats the values; a test
+re-reads each one from its source.
+"""
+
+import datetime as dt
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from app.core.config import REPO_ROOT
+from app.core.logging import configure_logging, get_logger
+
+WEB_DIR = REPO_ROOT / "data" / "web"
+TEXT_FILE = REPO_ROOT / "data" / "content" / "findings-text.json"
+LOCAL_OFFSET_H = 6  # Asia/Bishkek, no daylight saving
+log = get_logger("findings")
+
+SZ = "analysis/settlement-zones.json"
+FC = "analysis/false-corridors.json"
+FP = "analysis/false-places.json"
+NZ = "analysis/nisar-zones.json"
+RAIN = "analysis/rain.json"
+KA = "Кочкор-Ата"
+T092 = "kochkor-ata-nisar-092d"
+T156 = "kochkor-ata-nisar-156a"
+
+
+def at(web: Path, ref: str) -> Any:
+    """Value at "file.json#key/key/…" under data/web/ (list items by index)."""
+    file, _, path = ref.partition("#")
+    value: Any = json.loads((web / file).read_text())
+    for key in path.split("/") if path else []:
+        value = value[int(key)] if isinstance(value, list) else value[key]
+    return value
+
+
+def val(value: Any, source: str, digits: int | None = None) -> dict[str, Any]:
+    if digits is not None:
+        value = round(value, digits) if digits > 0 else int(round(value))
+    return {"value": value, "digits": digits, "source": source}
+
+
+def ref(web: Path, path: str, digits: int | None = None, scale: float = 1.0) -> dict[str, Any]:
+    note = f" × {scale:g}" if scale != 1.0 else ""
+    return val(at(web, path) * scale, path + note, digits)
+
+
+def _start(name: str) -> dt.datetime:
+    """First UTC timestamp in a granule or scene name (…_20260714T140946…)."""
+    m = re.search(r"_(\d{8}T\d{6})", name)
+    if m is None:
+        raise ValueError(f"no timestamp in {name}")
+    return dt.datetime.strptime(m.group(1), "%Y%m%dT%H%M%S").replace(tzinfo=dt.UTC)
+
+
+def hours_after(web: Path, name: str) -> float:
+    t_event = dt.datetime.fromisoformat(at(web, "event.json#time_utc").replace("Z", "+00:00"))
+    return (_start(name) - t_event).total_seconds() / 3600
+
+
+def first_after(web: Path, site: str) -> str:
+    for acq in at(web, f"sites/{site}.json#acquisitions"):
+        if hours_after(web, acq["granule_id"]) > 0:
+            return acq["granule_id"]
+    raise ValueError(f"{site}: no acquisition after the event")
+
+
+def _sai_a(web: Path) -> dict[str, Any]:
+    def coh(track: str, pair: str) -> dict[str, Any]:
+        return ref(web, f"{SZ}#coherence/{track}/{pair}/{KA}|corridor_A/mean", 2)
+
+    return {
+        "s2_event": ref(web, f"{SZ}#s2/event/{KA}|corridor_A/brightened_pct", 1),
+        "s2_control": ref(web, f"{SZ}#s2/control/{KA}|corridor_A/brightened_pct", 1),
+        "s2_band": ref(web, f"{SZ}#s2/event/{KA}|band_A/brightened_pct", 1),
+        "coh092_before": coh(T092, "2026-06-20_2026-07-02"),
+        "coh092_event": coh(T092, "2026-07-02_2026-07-14"),
+        "coh156_before": coh(T156, "2026-06-25_2026-07-07"),
+        "coh156_event": coh(T156, "2026-07-07_2026-07-19"),
+        "fc092": ref(web, f"{FC}#stacks/{T092}/share_at_least_as_low", 0, scale=100),
+        "fc156": ref(web, f"{FC}#stacks/{T156}/share_at_least_as_low", 0, scale=100),
+    }
+
+
+def _window(web: Path) -> dict[str, Any]:
+    s1 = at(web, "analysis/s1-change.json#scenes/2026-07-18/scenes/0")
+    g092, g156 = first_after(web, T092), first_after(web, T156)
+    timing = "(acquisition time in the granule or scene name) − event.json#time_utc"
+    pair = f"{NZ}#stacks/{T092}/pairs/2026-07-02_2026-07-14/HH/cells"
+    return {
+        "h092": val(hours_after(web, g092), f"sites/{T092}.json#acquisitions {timing}", 0),
+        "d_s1": val(hours_after(web, s1) / 24, f"analysis/s1-change.json#scenes {timing}", 1),
+        "d156": val(hours_after(web, g156) / 24, f"sites/{T156}.json#acquisitions {timing}", 1),
+        "nisar_bright": ref(web, f"{pair}/corridor_A|built_up/brighter_pct", 1),
+        "nisar_bright_band": ref(web, f"{pair}/band_A|built_up/brighter_pct", 1),
+    }
+
+
+def _rain(web: Path) -> dict[str, Any]:
+    half = at(web, f"{RAIN}#half_hourly_mm")
+    day = at(web, "event.json#date")
+    peak = max((t for t in half if t.startswith(day)), key=lambda t: half[t]["A"])
+    start = dt.datetime.fromisoformat(peak.replace("Z", "+00:00"))
+    local = (start + dt.timedelta(hours=LOCAL_OFFSET_H)).strftime("%H:%M")
+    return {
+        "peak_local": val(
+            local,
+            f"{RAIN}#half_hourly_mm (half hour with most rain over A on {day})"
+            f" + {LOCAL_OFFSET_H} h",
+        ),
+        "peak_mm": ref(web, f"{RAIN}#half_hourly_mm/{peak}/A", 1),
+        "peak_cell": ref(web, f"{RAIN}#half_hourly_mm/{peak}/max_cell", 1),
+        "area_a": ref(web, "analysis/terrain.json#sais/A/area_km2", 0),
+        "rain30": ref(web, f"{RAIN}#accumulation_mm/A/30d", 0),
+    }
+
+
+def _kurulush(web: Path) -> dict[str, Any]:
+    base = f"{FP}#kurulush_coherence"
+    return {
+        "k092": ref(web, f"{base}/{T092}/observed", 2, scale=-1),
+        "k156": ref(web, f"{base}/{T156}/observed", 2, scale=-1),
+        "kp092": ref(web, f"{base}/{T092}/share_at_least_as_extreme", 0, scale=100),
+        "kp156": ref(web, f"{base}/{T156}/share_at_least_as_extreme", 0, scale=100),
+    }
+
+
+BUILDERS = {"sai_a": _sai_a, "window": _window, "rain": _rain, "kurulush": _kurulush}
+
+
+def build(web: Path, texts: dict[str, dict[str, str]]) -> dict[str, Any]:
+    findings = []
+    for fid, builder in BUILDERS.items():
+        values = builder(web)
+        for lang in ("ru", "en"):
+            missing = set(re.findall(r"\{(\w+)\}", texts[fid][lang])) - set(values)
+            if missing:
+                raise ValueError(f"{fid}/{lang}: placeholders without a value: {sorted(missing)}")
+        findings.append({"id": fid, **texts[fid], "values": values})
+    return {"generated_from": "data/web/ (pipeline.findings)", "findings": findings}
+
+
+def main() -> None:
+    configure_logging()
+    result = build(WEB_DIR, json.loads(TEXT_FILE.read_text()))
+    out = WEB_DIR / "analysis" / "findings.json"
+    out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+    log.info("Wrote %s", out)
+
+
+if __name__ == "__main__":
+    main()

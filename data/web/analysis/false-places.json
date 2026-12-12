@@ -1,0 +1,64 @@
+{
+  "seed": 20260714,
+  "max_shift_m": 5000.0,
+  "min_share": 0.5,
+  "area": "the change bbox only (~12 x 12 km), not the whole district",
+  "kurulush_coherence": {
+    "kochkor-ata-nisar-092d": {
+      "pair_before": [
+        "2026-06-20",
+        "2026-07-02"
+      ],
+      "pair_event": [
+        "2026-07-02",
+        "2026-07-14"
+      ],
+      "observed": -0.103,
+      "real_pixels": 1849,
+      "placements": 100,
+      "tries": 1969,
+      "share_at_least_as_extreme": 0.0,
+      "placement_median": -0.024,
+      "placement_p5_p95": [
+        -0.044,
+        0.021
+      ]
+    },
+    "kochkor-ata-nisar-156a": {
+      "pair_before": [
+        "2026-06-25",
+        "2026-07-07"
+      ],
+      "pair_event": [
+        "2026-07-07",
+        "2026-07-19"
+      ],
+      "observed": -0.106,
+      "real_pixels": 1834,
+      "placements": 100,
+      "tries": 2342,
+      "share_at_least_as_extreme": 0.0,
+      "placement_median": -0.018,
+      "placement_p5_p95": [
+        -0.032,
+        0.015
+      ]
+    }
+  },
+  "main_road_s2": {
+    "observed": -38.326,
+    "real_pixels": 227,
+    "placements": 100,
+    "tries": 123,
+    "share_at_least_as_extreme": 0.0,
+    "placement_median": 0.0,
+    "placement_p5_p95": [
+      -4.998,
+      15.883
+    ],
+    "road": "OSM trunk ЭМ-04, ±20 m, inside Kochkor-Ata, outside sai corridors",
+    "event_brightened_pct": 39.65,
+    "control_brightened_pct": 1.32,
+    "note": "statistic = -(event % - control %); lower = stronger brightening across the event"
+  }
+}
