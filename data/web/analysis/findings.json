@@ -6,21 +6,6 @@
       "ru": "Путь селя через центр Кочкор-Аты по саю A видят два независимых метода. Sentinel-2: в застройке вдоль сая посветлело {s2_event} % пикселей против {s2_control} % в паре без события и {s2_band} % в соседних полосах. NISAR: когерентность в той же застройке упала с {coh092_before} до {coh092_event} (трек 092D) и с {coh156_before} до {coh156_event} (трек 156A). Такое падение по всей застройке коридора A среди 100 случайных положений коридора встретилось в {fc092} случаях из 100 на 092D и в {fc156} на 156A.",
       "en": "Two independent methods see the flow's path along sai A through central Kochkor-Ata. Sentinel-2: {s2_event}% of built-up pixels along the sai brightened, against {s2_control}% in a pair without the event and {s2_band}% in the bands beside it. NISAR: coherence on the same built-up land fell from {coh092_before} to {coh092_event} (track 092D) and from {coh156_before} to {coh156_event} (track 156A). Out of 100 random placements of corridor A, a drop this large over its built-up land occurred in {fc092} of 100 on 092D and {fc156} of 100 on 156A.",
       "values": {
-        "s2_event": {
-          "value": 13.8,
-          "digits": 1,
-          "source": "analysis/settlement-zones.json#s2/event/Кочкор-Ата|corridor_A/brightened_pct"
-        },
-        "s2_control": {
-          "value": 1.1,
-          "digits": 1,
-          "source": "analysis/settlement-zones.json#s2/control/Кочкор-Ата|corridor_A/brightened_pct"
-        },
-        "s2_band": {
-          "value": 1.4,
-          "digits": 1,
-          "source": "analysis/settlement-zones.json#s2/event/Кочкор-Ата|band_A/brightened_pct"
-        },
         "coh092_before": {
           "value": 0.79,
           "digits": 2,
@@ -50,6 +35,21 @@
           "value": 0,
           "digits": 0,
           "source": "analysis/false-corridors.json#stacks/kochkor-ata-nisar-156a/share_at_least_as_low × 100"
+        },
+        "s2_band": {
+          "value": 1.4,
+          "digits": 1,
+          "source": "analysis/settlement-zones.json#s2/event/Кочкор-Ата|band_A/brightened_pct"
+        },
+        "s2_control": {
+          "value": 1.1,
+          "digits": 1,
+          "source": "analysis/settlement-zones.json#s2/control/Кочкор-Ата|corridor_A/brightened_pct"
+        },
+        "s2_event": {
+          "value": 13.8,
+          "digits": 1,
+          "source": "analysis/settlement-zones.json#s2/event/Кочкор-Ата|corridor_A/brightened_pct"
         }
       }
     },
@@ -58,16 +58,6 @@
       "ru": "Не увидели: Бостон и восточный сай. В застройке Бостона вдоль сая C посветлело {b_s2_event} % пикселей — против {b_s2_control} % в паре без события; когерентность там не упала ({b_coh_before} → {b_coh_event}, трек 092D). У восточного сая D в застройке — {d_s2_event} % против {d_s2_control} % без события. По данным МЧС, в Бостоне дворы затоплены: спутники этого не показали.",
       "en": "Not seen: Boston and the eastern sai. On built-up land in Boston along sai C, {b_s2_event}% of pixels brightened — against {b_s2_control}% in the pair without the event; coherence did not drop there ({b_coh_before} → {b_coh_event}, track 092D). Along the eastern sai D, built-up land shows {d_s2_event}% against {d_s2_control}% without the event. According to the MChS, yards in Boston were flooded: the satellites did not show it.",
       "values": {
-        "b_s2_event": {
-          "value": 0.4,
-          "digits": 1,
-          "source": "analysis/settlement-zones.json#s2/event/Бостон|corridor_C/brightened_pct"
-        },
-        "b_s2_control": {
-          "value": 0.8,
-          "digits": 1,
-          "source": "analysis/settlement-zones.json#s2/control/Бостон|corridor_C/brightened_pct"
-        },
         "b_coh_before": {
           "value": 0.69,
           "digits": 2,
@@ -78,15 +68,25 @@
           "digits": 2,
           "source": "analysis/settlement-zones.json#coherence/kochkor-ata-nisar-092d/2026-07-02_2026-07-14/Бостон|corridor_C/mean"
         },
-        "d_s2_event": {
-          "value": 1.2,
+        "b_s2_control": {
+          "value": 0.8,
           "digits": 1,
-          "source": "analysis/s2-change.json#pairs/event/cells/corridor_D|built_up/brightened_pct"
+          "source": "analysis/settlement-zones.json#s2/control/Бостон|corridor_C/brightened_pct"
+        },
+        "b_s2_event": {
+          "value": 0.4,
+          "digits": 1,
+          "source": "analysis/settlement-zones.json#s2/event/Бостон|corridor_C/brightened_pct"
         },
         "d_s2_control": {
           "value": 1.6,
           "digits": 1,
           "source": "analysis/s2-change.json#pairs/control/cells/corridor_D|built_up/brightened_pct"
+        },
+        "d_s2_event": {
+          "value": 1.2,
+          "digits": 1,
+          "source": "analysis/s2-change.json#pairs/event/cells/corridor_D|built_up/brightened_pct"
         }
       }
     },
@@ -122,20 +122,20 @@
       "ru": "Окно наблюдения. Яркость радара (обратное рассеяние) показала изменение в застройке коридора A только в снимке через {h092} ч после схода ({nisar_bright} % пикселей посветлело против {nisar_bright_band} % в соседних полосах); в снимках через {d_s1} сут (Sentinel-1) и {d156} сут (NISAR 156A) — нет. Изменение поверхности по когерентности видно и в паре со снимком через {d156} сут. Вывод: следы воды и влаги радар ловит в первые сутки; съёмку стоит заказывать в первые 1–2 суток, а пару «до/после» для когерентности — иметь заранее.",
       "en": "Observation window. Radar brightness (backscatter) showed a change on built-up land in corridor A only in the image taken {h092} h after the flow ({nisar_bright}% of pixels brightened against {nisar_bright_band}% in the bands beside it); not in the images {d_s1} days (Sentinel-1) and {d156} days (NISAR 156A) after. Surface change in coherence still shows in the pair whose second image is {d156} days after. Conclusion: radar catches water and moisture in the first day; task acquisitions within 1–2 days and keep a before/after pair for coherence.",
       "values": {
-        "h092": {
-          "value": 25,
-          "digits": 0,
-          "source": "sites/kochkor-ata-nisar-092d.json#acquisitions (acquisition time in the granule or scene name) − event.json#time_utc"
+        "d156": {
+          "value": 5.4,
+          "digits": 1,
+          "source": "sites/kochkor-ata-nisar-156a.json#acquisitions (acquisition time in the granule or scene name) − event.json#time_utc"
         },
         "d_s1": {
           "value": 4.5,
           "digits": 1,
           "source": "analysis/s1-change.json#scenes (acquisition time in the granule or scene name) − event.json#time_utc"
         },
-        "d156": {
-          "value": 5.4,
-          "digits": 1,
-          "source": "sites/kochkor-ata-nisar-156a.json#acquisitions (acquisition time in the granule or scene name) − event.json#time_utc"
+        "h092": {
+          "value": 25,
+          "digits": 0,
+          "source": "sites/kochkor-ata-nisar-092d.json#acquisitions (acquisition time in the granule or scene name) − event.json#time_utc"
         },
         "nisar_bright": {
           "value": 4.2,
@@ -151,9 +151,29 @@
     },
     {
       "id": "rain",
-      "ru": "Осадки. IMERG показал самый сильный дождь дня ровно во время схода — в получасе с {peak_local} местного времени, но всего {peak_mm} мм в среднем по водосбору сая A (в самой мокрой ячейке {peak_cell} мм). Для грозы, давшей сель, это явно мало: ячейка IMERG ~8×11 км, водосбор сая — {area_a} км². Для прогноза по малым саям нужны местные дождемеры. За 30 дней до схода над водосбором A выпало {rain30} мм.",
-      "en": "Rain. IMERG put the day's strongest rain exactly at the time of the flow — the half hour from {peak_local} local time — but only {peak_mm} mm on average over sai A's catchment ({peak_cell} mm in the wettest cell). That is clearly too little for a storm that set off a mudflow: an IMERG cell is ~8×11 km, the sai's catchment {area_a} km². Forecasting for small sais needs local rain gauges. In the 30 days before, {rain30} mm fell over catchment A.",
+      "ru": "Осадки. IMERG показал самый сильный дождь дня ровно во время схода — в получасе с {peak_local} местного времени, но всего {peak_mm} мм в среднем по водосбору сая A (в самой мокрой ячейке {peak_cell} мм). Для грозы, давшей сель, это явно мало: ячейка IMERG {cell_w}×{cell_h} км, водосбор сая — {area_a} км². Для прогноза по малым саям нужны местные дождемеры. За 30 дней до схода над водосбором A выпало {rain30} мм.",
+      "en": "Rain. IMERG put the day's strongest rain exactly at the time of the flow — the half hour from {peak_local} local time — but only {peak_mm} mm on average over sai A's catchment ({peak_cell} mm in the wettest cell). That is clearly too little for a storm that set off a mudflow: an IMERG cell is {cell_w}×{cell_h} km, the sai's catchment {area_a} km². Forecasting for small sais needs local rain gauges. In the 30 days before, {rain30} mm fell over catchment A.",
       "values": {
+        "area_a": {
+          "value": 80,
+          "digits": 0,
+          "source": "analysis/terrain.json#sais/A/area_km2"
+        },
+        "cell_h": {
+          "value": 11,
+          "digits": 0,
+          "source": "analysis/rain.json#cell_km/north_south"
+        },
+        "cell_w": {
+          "value": 8.4,
+          "digits": 1,
+          "source": "analysis/rain.json#cell_km/east_west"
+        },
+        "peak_cell": {
+          "value": 0.9,
+          "digits": 1,
+          "source": "analysis/rain.json#half_hourly_mm/2026-07-13T13:00:00Z/max_cell"
+        },
         "peak_local": {
           "value": "19:00",
           "digits": null,
@@ -164,20 +184,161 @@
           "digits": 1,
           "source": "analysis/rain.json#half_hourly_mm/2026-07-13T13:00:00Z/A"
         },
-        "peak_cell": {
-          "value": 0.9,
-          "digits": 1,
-          "source": "analysis/rain.json#half_hourly_mm/2026-07-13T13:00:00Z/max_cell"
-        },
-        "area_a": {
-          "value": 80,
-          "digits": 0,
-          "source": "analysis/terrain.json#sais/A/area_km2"
-        },
         "rain30": {
           "value": 74,
           "digits": 0,
           "source": "analysis/rain.json#accumulation_mm/A/30d"
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_road",
+      "ru": "Главная улица (трасса ЭМ-04) в Кочкор-Ате, вне русел саёв: после 13.07 посветлело {road_event} % пикселей полосы ±20 м против {road_control} % в паре без события; среди 100 таких же полос в других местах — {road_p} раз. Шёл ли поток по улице — или это грязь, вывезенная на дорогу при расчистке?",
+      "en": "The main road (ЭМ-04) in Kochkor-Ata, outside the sai channels: after 13 July {road_event}% of pixels in a ±20 m band brightened, against {road_control}% in a pair without the event; {road_p} of 100 equal bands elsewhere did so. Did the flow run along the street — or is this mud carried onto the road during clean-up?",
+      "values": {
+        "road_control": {
+          "value": 1.3,
+          "digits": 1,
+          "source": "analysis/false-places.json#main_road_s2/control_brightened_pct"
+        },
+        "road_event": {
+          "value": 39.6,
+          "digits": 1,
+          "source": "analysis/false-places.json#main_road_s2/event_brightened_pct"
+        },
+        "road_p": {
+          "value": 0,
+          "digits": 0,
+          "source": "analysis/false-places.json#main_road_s2/share_at_least_as_extreme × 100"
+        }
+      }
+    },
+    {
+      "id": "q_kurulush",
+      "ru": "Курулуш: когерентность радара упала по всей застройке села на {k092} и {k156} (два трека); среди 100 участков той же формы в других местах — {kp092} и {kp156} раз. Оптика изменений не показала. Что изменилось по всему селу после 13.07?",
+      "en": "Kurulush: radar coherence fell over all the village's built-up land by {k092} and {k156} (two tracks); {kp092} and {kp156} of 100 equal patches elsewhere did so. Optical imagery shows no change. What changed across the whole village after 13 July?",
+      "values": {
+        "k092": {
+          "value": 0.1,
+          "digits": 2,
+          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-092d/observed × -1"
+        },
+        "k156": {
+          "value": 0.11,
+          "digits": 2,
+          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-156a/observed × -1"
+        },
+        "kp092": {
+          "value": 0,
+          "digits": 0,
+          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-092d/share_at_least_as_extreme × 100"
+        },
+        "kp156": {
+          "value": 0,
+          "digits": 0,
+          "source": "analysis/false-places.json#kurulush_coherence/kochkor-ata-nisar-156a/share_at_least_as_extreme × 100"
+        }
+      }
+    },
+    {
+      "id": "q_boston",
+      "ru": "Бостон: по данным МЧС, дворы затоплены, но в застройке у сая C посветлело {b_s2_event} % пикселей против {b_s2_control} % без события, а когерентность не упала ({b_coh_before} → {b_coh_event}). Где именно стояла вода и сколько времени? Были ли наносы?",
+      "en": "Boston: according to the MChS, yards were flooded, but built-up land along sai C brightened by {b_s2_event}% against {b_s2_control}% without the event, and coherence did not drop ({b_coh_before} → {b_coh_event}). Where exactly did the water stand, and for how long? Was there sediment?",
+      "values": {
+        "b_coh_before": {
+          "value": 0.69,
+          "digits": 2,
+          "source": "analysis/settlement-zones.json#coherence/kochkor-ata-nisar-092d/2026-06-20_2026-07-02/Бостон|corridor_C/mean"
+        },
+        "b_coh_event": {
+          "value": 0.71,
+          "digits": 2,
+          "source": "analysis/settlement-zones.json#coherence/kochkor-ata-nisar-092d/2026-07-02_2026-07-14/Бостон|corridor_C/mean"
+        },
+        "b_s2_control": {
+          "value": 0.8,
+          "digits": 1,
+          "source": "analysis/settlement-zones.json#s2/control/Бостон|corridor_C/brightened_pct"
+        },
+        "b_s2_event": {
+          "value": 0.4,
+          "digits": 1,
+          "source": "analysis/settlement-zones.json#s2/event/Бостон|corridor_C/brightened_pct"
+        }
+      }
+    }
+  ],
+  "limits": [
+    {
+      "id": "l_thresholds",
+      "ru": "Пороги заданы заранее и одни для всех мест: посветление Sentinel-2 — больше +{thr_bright} отражения; изменение радара — ±{thr_db} дБ после снятия общего сдвига сцены; низкая когерентность — ниже {coh_low}. Коридор сая — ±{buf} м от русла по рельефу, соседние полосы — {band_near}–{band_far} м.",
+      "en": "Thresholds are fixed in advance and the same everywhere: Sentinel-2 brightening above +{thr_bright} reflectance; radar change ±{thr_db} dB after removing the scene-wide shift; low coherence below {coh_low}. A sai corridor is ±{buf} m from the channel by terrain, the bands beside it {band_near}–{band_far} m.",
+      "values": {
+        "band_far": {
+          "value": 600,
+          "digits": 0,
+          "source": "analysis/config.json#terrain/band_far_m"
+        },
+        "band_near": {
+          "value": 300,
+          "digits": 0,
+          "source": "analysis/config.json#terrain/band_near_m"
+        },
+        "buf": {
+          "value": 150,
+          "digits": 0,
+          "source": "analysis/config.json#terrain/corridor_buffer_m"
+        },
+        "coh_low": {
+          "value": 0.3,
+          "digits": 1,
+          "source": "analysis/config.json#radar/coherence_low"
+        },
+        "thr_bright": {
+          "value": 0.03,
+          "digits": 2,
+          "source": "analysis/config.json#optical/brightening_threshold"
+        },
+        "thr_db": {
+          "value": 3,
+          "digits": 0,
+          "source": "analysis/config.json#radar/change_threshold_db"
+        }
+      }
+    },
+    {
+      "id": "l_nisar",
+      "ru": "NISAR — предварительная калибровка (CRID {crid}). Снимок 14.07 обработан с прогнозными орбитой и наведением (код точности F); он совпадает по сетке с соседними датами, а общий сдвиг сцены {shift} дБ на паре через событие снят перед порогом.",
+      "en": "NISAR products are provisional (CRID {crid}). The 14 July image was processed with forecast orbit and pointing (accuracy code F); it matches the grid of the other dates, and the scene-wide shift of {shift} dB on the pair across the event is removed before the threshold.",
+      "values": {
+        "crid": {
+          "value": "P05023",
+          "digits": null,
+          "source": "sites/kochkor-ata-nisar-092d.json#acquisitions (granule name)"
+        },
+        "shift": {
+          "value": 0.4,
+          "digits": 1,
+          "source": "analysis/nisar-zones.json#stacks/kochkor-ata-nisar-092d/pairs/2026-07-02_2026-07-14/HH/scene_shift_db"
+        }
+      }
+    },
+    {
+      "id": "l_ground",
+      "ru": "Ничего из этого не проверено на месте. Числа МЧС — не наши измерения. Здания OpenStreetMap — не дворы: в коридоре сая A их {bld_a}, это порядок величины рядом с {yards} дворами по данным МЧС, а не число пострадавших домов. Дождь IMERG — средний по ячейке IMERG, а не над конкретным селом.",
+      "en": "None of this is checked on the ground. MChS numbers are not our measurements. OpenStreetMap buildings are not yards: {bld_a} lie in sai A's corridor, an order of magnitude next to the MChS's {yards} yards, not a count of damaged houses. IMERG rain is a mean over an IMERG cell, not rain over a given village.",
+      "values": {
+        "bld_a": {
+          "value": 606,
+          "digits": 0,
+          "source": "analysis/exposure-zones.json#zones/corridor_A/buildings"
+        },
+        "yards": {
+          "value": 417,
+          "digits": 0,
+          "source": "event.json#reports/0/figures/0/value"
         }
       }
     }

@@ -25,7 +25,8 @@ def test_published_numbers_match_their_sources() -> None:
 
     # the committed file is exactly what the current data/web/ gives
     assert rebuilt == published
-    for finding in published["findings"]:
+    items = [i for group in ("findings", "questions", "limits") for i in published[group]]
+    for finding in items:
         for name, item in finding["values"].items():
             # a bare "file#key" source is a direct read; others describe a derivation, which
             # the rebuild comparison above already covers

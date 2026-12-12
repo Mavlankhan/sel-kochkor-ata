@@ -153,6 +153,18 @@ def slope_deg(dem: Grid2D, transform: tuple[float, ...], lat: float) -> Grid2D:
     return np.degrees(np.arctan(np.hypot(gx, gy)))
 
 
+def hillshade(dem: Grid2D, transform: tuple[float, ...], lat: float) -> NDArray[np.uint8]:
+    """Grey relief shading, light from the north-west (azimuth 315°, altitude 45°)."""
+    dx = abs(transform[0]) * 111_320 * np.cos(np.radians(lat))
+    dy = abs(transform[4]) * 111_320
+    gy, gx = np.gradient(dem, dy, dx)
+    slope = np.pi / 2 - np.arctan(np.hypot(gx, gy))
+    aspect = np.arctan2(-gx, gy)
+    az, alt = np.radians(315.0), np.radians(45.0)
+    shade = np.sin(alt) * np.sin(slope) + np.cos(alt) * np.cos(slope) * np.cos(az - aspect)
+    return (np.clip(shade, 0, 1) * 185 + 60).astype(np.uint8)
+
+
 def read_dem(bbox: tuple[float, float, float, float], cache: Path) -> tuple[Grid2D, Any]:
     """Copernicus GLO-30 heights over bbox (west, south, east, north); cached GeoTIFF."""
     import rasterio
@@ -257,7 +269,22 @@ def build(
     ):
         with rasterio.open(out_dir / f"{name}.tif", "w", dtype=dtype, **profile) as dst:
             dst.write(array.astype(dtype), 1)
-    summary = {"config": cfg, "bbox_relief": event["bbox_relief"], "sais": sais}
+    from PIL import Image
+
+    Image.fromarray(hillshade(dem, t6, lat_mid)).save(out_dir / "hillshade.png", optimize=True)
+    west_r, north_r = transform.c, transform.f
+    east_r = west_r + transform.a * dem.shape[1]
+    south_r = north_r + transform.e * dem.shape[0]
+    corners = [[west_r, north_r], [east_r, north_r], [east_r, south_r], [west_r, south_r]]
+    summary = {
+        "config": cfg,
+        "bbox_relief": event["bbox_relief"],
+        "hillshade": {
+            "file": "layers/terrain/hillshade.png",
+            "corners": [[round(x, 6), round(y, 6)] for x, y in corners],
+        },
+        "sais": sais,
+    }
     (out_dir / "terrain.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
     return summary
 

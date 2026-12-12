@@ -74,7 +74,7 @@ export interface FindingValue {
 }
 
 export interface Finding {
-  id: 'sai_a' | 'unseen' | 'kurulush' | 'window' | 'rain'
+  id: string
   ru: string
   en: string
   values: Record<string, FindingValue>
@@ -82,6 +82,8 @@ export interface Finding {
 
 export interface Findings {
   findings: Finding[]
+  questions: Finding[]
+  limits: Finding[]
 }
 
 /** pipeline.s2_layers → layers/s2/index.json */

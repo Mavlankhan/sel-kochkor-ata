@@ -1,7 +1,11 @@
 {
   "product": "GPM IMERG Late Run V07 (GPM_3IMERGDL daily, GPM_3IMERGHHL half-hourly), 0.1\u00b0",
   "event_time_utc": "2026-07-13T13:30:00Z",
-  "cell_km": "about 8.4 x 11 km at 41\u00b0 N",
+  "cell_km": {
+    "east_west": 8.4,
+    "north_south": 11.1,
+    "latitude": 41.16
+  },
   "accumulation_mm": {
     "A": {
       "1d": 5.2,

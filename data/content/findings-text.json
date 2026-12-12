@@ -8,8 +8,8 @@
     "en": "Observation window. Radar brightness (backscatter) showed a change on built-up land in corridor A only in the image taken {h092} h after the flow ({nisar_bright}% of pixels brightened against {nisar_bright_band}% in the bands beside it); not in the images {d_s1} days (Sentinel-1) and {d156} days (NISAR 156A) after. Surface change in coherence still shows in the pair whose second image is {d156} days after. Conclusion: radar catches water and moisture in the first day; task acquisitions within 1–2 days and keep a before/after pair for coherence."
   },
   "rain": {
-    "ru": "Осадки. IMERG показал самый сильный дождь дня ровно во время схода — в получасе с {peak_local} местного времени, но всего {peak_mm} мм в среднем по водосбору сая A (в самой мокрой ячейке {peak_cell} мм). Для грозы, давшей сель, это явно мало: ячейка IMERG ~8×11 км, водосбор сая — {area_a} км². Для прогноза по малым саям нужны местные дождемеры. За 30 дней до схода над водосбором A выпало {rain30} мм.",
-    "en": "Rain. IMERG put the day's strongest rain exactly at the time of the flow — the half hour from {peak_local} local time — but only {peak_mm} mm on average over sai A's catchment ({peak_cell} mm in the wettest cell). That is clearly too little for a storm that set off a mudflow: an IMERG cell is ~8×11 km, the sai's catchment {area_a} km². Forecasting for small sais needs local rain gauges. In the 30 days before, {rain30} mm fell over catchment A."
+    "ru": "Осадки. IMERG показал самый сильный дождь дня ровно во время схода — в получасе с {peak_local} местного времени, но всего {peak_mm} мм в среднем по водосбору сая A (в самой мокрой ячейке {peak_cell} мм). Для грозы, давшей сель, это явно мало: ячейка IMERG {cell_w}×{cell_h} км, водосбор сая — {area_a} км². Для прогноза по малым саям нужны местные дождемеры. За 30 дней до схода над водосбором A выпало {rain30} мм.",
+    "en": "Rain. IMERG put the day's strongest rain exactly at the time of the flow — the half hour from {peak_local} local time — but only {peak_mm} mm on average over sai A's catchment ({peak_cell} mm in the wettest cell). That is clearly too little for a storm that set off a mudflow: an IMERG cell is {cell_w}×{cell_h} km, the sai's catchment {area_a} km². Forecasting for small sais needs local rain gauges. In the 30 days before, {rain30} mm fell over catchment A."
   },
   "kurulush": {
     "ru": "Курулуш: радар видит изменение по всему селу, оптика — нет, причина не установлена. Когерентность застройки села упала на {k092} (092D) и на {k156} (156A); среди 100 участков застройки той же формы в других местах снимка такого падения не было ни разу ({kp092} и {kp156} из 100). Sentinel-2 в Курулуше изменений, отличных от пары без события, не показал.",
@@ -18,5 +18,29 @@
   "unseen": {
     "ru": "Не увидели: Бостон и восточный сай. В застройке Бостона вдоль сая C посветлело {b_s2_event} % пикселей — против {b_s2_control} % в паре без события; когерентность там не упала ({b_coh_before} → {b_coh_event}, трек 092D). У восточного сая D в застройке — {d_s2_event} % против {d_s2_control} % без события. По данным МЧС, в Бостоне дворы затоплены: спутники этого не показали.",
     "en": "Not seen: Boston and the eastern sai. On built-up land in Boston along sai C, {b_s2_event}% of pixels brightened — against {b_s2_control}% in the pair without the event; coherence did not drop there ({b_coh_before} → {b_coh_event}, track 092D). Along the eastern sai D, built-up land shows {d_s2_event}% against {d_s2_control}% without the event. According to the MChS, yards in Boston were flooded: the satellites did not show it."
+  },
+  "q_road": {
+    "ru": "Главная улица (трасса ЭМ-04) в Кочкор-Ате, вне русел саёв: после 13.07 посветлело {road_event} % пикселей полосы ±20 м против {road_control} % в паре без события; среди 100 таких же полос в других местах — {road_p} раз. Шёл ли поток по улице — или это грязь, вывезенная на дорогу при расчистке?",
+    "en": "The main road (ЭМ-04) in Kochkor-Ata, outside the sai channels: after 13 July {road_event}% of pixels in a ±20 m band brightened, against {road_control}% in a pair without the event; {road_p} of 100 equal bands elsewhere did so. Did the flow run along the street — or is this mud carried onto the road during clean-up?"
+  },
+  "q_kurulush": {
+    "ru": "Курулуш: когерентность радара упала по всей застройке села на {k092} и {k156} (два трека); среди 100 участков той же формы в других местах — {kp092} и {kp156} раз. Оптика изменений не показала. Что изменилось по всему селу после 13.07?",
+    "en": "Kurulush: radar coherence fell over all the village's built-up land by {k092} and {k156} (two tracks); {kp092} and {kp156} of 100 equal patches elsewhere did so. Optical imagery shows no change. What changed across the whole village after 13 July?"
+  },
+  "q_boston": {
+    "ru": "Бостон: по данным МЧС, дворы затоплены, но в застройке у сая C посветлело {b_s2_event} % пикселей против {b_s2_control} % без события, а когерентность не упала ({b_coh_before} → {b_coh_event}). Где именно стояла вода и сколько времени? Были ли наносы?",
+    "en": "Boston: according to the MChS, yards were flooded, but built-up land along sai C brightened by {b_s2_event}% against {b_s2_control}% without the event, and coherence did not drop ({b_coh_before} → {b_coh_event}). Where exactly did the water stand, and for how long? Was there sediment?"
+  },
+  "l_thresholds": {
+    "ru": "Пороги заданы заранее и одни для всех мест: посветление Sentinel-2 — больше +{thr_bright} отражения; изменение радара — ±{thr_db} дБ после снятия общего сдвига сцены; низкая когерентность — ниже {coh_low}. Коридор сая — ±{buf} м от русла по рельефу, соседние полосы — {band_near}–{band_far} м.",
+    "en": "Thresholds are fixed in advance and the same everywhere: Sentinel-2 brightening above +{thr_bright} reflectance; radar change ±{thr_db} dB after removing the scene-wide shift; low coherence below {coh_low}. A sai corridor is ±{buf} m from the channel by terrain, the bands beside it {band_near}–{band_far} m."
+  },
+  "l_nisar": {
+    "ru": "NISAR — предварительная калибровка (CRID {crid}). Снимок 14.07 обработан с прогнозными орбитой и наведением (код точности F); он совпадает по сетке с соседними датами, а общий сдвиг сцены {shift} дБ на паре через событие снят перед порогом.",
+    "en": "NISAR products are provisional (CRID {crid}). The 14 July image was processed with forecast orbit and pointing (accuracy code F); it matches the grid of the other dates, and the scene-wide shift of {shift} dB on the pair across the event is removed before the threshold."
+  },
+  "l_ground": {
+    "ru": "Ничего из этого не проверено на месте. Числа МЧС — не наши измерения. Здания OpenStreetMap — не дворы: в коридоре сая A их {bld_a}, это порядок величины рядом с {yards} дворами по данным МЧС, а не число пострадавших домов. Дождь IMERG — средний по ячейке IMERG, а не над конкретным селом.",
+    "en": "None of this is checked on the ground. MChS numbers are not our measurements. OpenStreetMap buildings are not yards: {bld_a} lie in sai A's corridor, an order of magnitude next to the MChS's {yards} yards, not a count of damaged houses. IMERG rain is a mean over an IMERG cell, not rain over a given village."
   }
 }

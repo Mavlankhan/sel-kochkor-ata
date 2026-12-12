@@ -119,6 +119,8 @@ def _rain(web: Path) -> dict[str, Any]:
         "peak_mm": ref(web, f"{RAIN}#half_hourly_mm/{peak}/A", 1),
         "peak_cell": ref(web, f"{RAIN}#half_hourly_mm/{peak}/max_cell", 1),
         "area_a": ref(web, "analysis/terrain.json#sais/A/area_km2", 0),
+        "cell_w": ref(web, f"{RAIN}#cell_km/east_west", 1),
+        "cell_h": ref(web, f"{RAIN}#cell_km/north_south", 0),
         "rain30": ref(web, f"{RAIN}#accumulation_mm/A/30d", 0),
     }
 
@@ -146,25 +148,80 @@ def _unseen(web: Path) -> dict[str, Any]:
     }
 
 
-BUILDERS = {
-    "sai_a": _sai_a,
-    "unseen": _unseen,
-    "kurulush": _kurulush,
-    "window": _window,
-    "rain": _rain,
+def _road(web: Path) -> dict[str, Any]:
+    base = f"{FP}#main_road_s2"
+    return {
+        "road_event": ref(web, f"{base}/event_brightened_pct", 1),
+        "road_control": ref(web, f"{base}/control_brightened_pct", 1),
+        "road_p": ref(web, f"{base}/share_at_least_as_extreme", 0, scale=100),
+    }
+
+
+def _thresholds(web: Path) -> dict[str, Any]:
+    cfg = "analysis/config.json"
+    return {
+        "thr_bright": ref(web, f"{cfg}#optical/brightening_threshold", 2),
+        "thr_db": ref(web, f"{cfg}#radar/change_threshold_db", 0),
+        "coh_low": ref(web, f"{cfg}#radar/coherence_low", 1),
+        "buf": ref(web, f"{cfg}#terrain/corridor_buffer_m", 0),
+        "band_near": ref(web, f"{cfg}#terrain/band_near_m", 0),
+        "band_far": ref(web, f"{cfg}#terrain/band_far_m", 0),
+    }
+
+
+def _nisar(web: Path) -> dict[str, Any]:
+    granule = first_after(web, T092)
+    crid = re.search(r"_(P\d{5})_", granule)
+    if crid is None:
+        raise ValueError(f"no CRID in {granule}")
+    return {
+        "crid": val(crid.group(1), f"sites/{T092}.json#acquisitions (granule name)"),
+        "shift": ref(web, f"{NZ}#stacks/{T092}/pairs/2026-07-02_2026-07-14/HH/scene_shift_db", 1),
+    }
+
+
+def _ground(web: Path) -> dict[str, Any]:
+    reports = at(web, "event.json#reports")
+    i = next(n for n, r in enumerate(reports) if r["public"] and r["figures"])
+    j = next(n for n, f in enumerate(reports[i]["figures"]) if f["key"] == "yards_flooded")
+    return {
+        "bld_a": ref(web, "analysis/exposure-zones.json#zones/corridor_A/buildings", 0),
+        "yards": ref(web, f"event.json#reports/{i}/figures/{j}/value", 0),
+    }
+
+
+# group → finding id → builder of its values (texts: data/content/findings-text.json)
+GROUPS = {
+    "findings": {
+        "sai_a": _sai_a,
+        "unseen": _unseen,
+        "kurulush": _kurulush,
+        "window": _window,
+        "rain": _rain,
+    },
+    "questions": {"q_road": _road, "q_kurulush": _kurulush, "q_boston": _unseen},
+    "limits": {"l_thresholds": _thresholds, "l_nisar": _nisar, "l_ground": _ground},
 }
 
 
 def build(web: Path, texts: dict[str, dict[str, str]]) -> dict[str, Any]:
-    findings = []
-    for fid, builder in BUILDERS.items():
-        values = builder(web)
-        for lang in ("ru", "en"):
-            missing = set(re.findall(r"\{(\w+)\}", texts[fid][lang])) - set(values)
-            if missing:
-                raise ValueError(f"{fid}/{lang}: placeholders without a value: {sorted(missing)}")
-        findings.append({"id": fid, **texts[fid], "values": values})
-    return {"generated_from": "data/web/ (pipeline.findings)", "findings": findings}
+    out: dict[str, Any] = {"generated_from": "data/web/ (pipeline.findings)"}
+    for group, builders in GROUPS.items():
+        items = []
+        for fid, builder in builders.items():
+            values = builder(web)
+            used: set[str] = set()
+            for lang in ("ru", "en"):
+                names = set(re.findall(r"\{(\w+)\}", texts[fid][lang]))
+                if missing := names - set(values):
+                    raise ValueError(
+                        f"{fid}/{lang}: placeholders without a value: {sorted(missing)}"
+                    )
+                used |= names
+            # keep only the values the texts show, so every published number is on the page
+            items.append({"id": fid, **texts[fid], "values": {k: values[k] for k in sorted(used)}})
+        out[group] = items
+    return out
 
 
 def main() -> None:

@@ -4,9 +4,10 @@ before the event and half-hourly rain through the event window.
     uv run --group pipeline python -m pipeline.rain_event
 
 Subsets come from NASA's cloud OPeNDAP (needs the Earthdata token and the GES DISC app
-approved). IMERG cells are 0.1° (~8.4 x 11 km here): a catchment value is the area-weighted
-mean of the cells it overlaps (weights from pipeline.terrain's basins raster). This is rain
-over a 10 km cell, not rain over a street; convective storms can be missed entirely.
+approved). IMERG cells are 0.1° (size in km written to rain.json): a catchment value is
+the area-weighted mean of the cells it overlaps (weights from pipeline.terrain's basins
+raster). This is rain over a cell of several kilometres, not rain over a street; convective
+storms can be missed entirely.
 
 Accumulations are counted back from the event time (13.07 13:30 UTC = 19:30 local):
 "before 7 days" = the 7 daily totals ending the day before the event plus the half-hours of the
@@ -121,6 +122,7 @@ def fetch_subset(
 def run(event: dict[str, Any], terrain_dir: Path, raw_dir: Path, out_dir: Path) -> dict[str, Any]:
     t_event = dt.datetime.fromisoformat(event["time_utc"].replace("Z", "+00:00"))
     lon_s, lat_s = cell_window(tuple(event["bbox_relief"]))
+    lat_mid = (event["bbox_relief"][1] + event["bbox_relief"][3]) / 2
     weights = basin_weights(terrain_dir, lon_s, lat_s)
 
     day0 = dt.datetime.combine(t_event.date(), dt.time(), tzinfo=dt.UTC)
@@ -160,7 +162,11 @@ def run(event: dict[str, Any], terrain_dir: Path, raw_dir: Path, out_dir: Path) 
     result = {
         "product": "GPM IMERG Late Run V07 (GPM_3IMERGDL daily, GPM_3IMERGHHL half-hourly), 0.1°",
         "event_time_utc": event["time_utc"],
-        "cell_km": "about 8.4 x 11 km at 41° N",
+        "cell_km": {
+            "east_west": round(GRID_STEP * 111.32 * float(np.cos(np.radians(lat_mid))), 1),
+            "north_south": round(GRID_STEP * 111.32, 1),
+            "latitude": round(lat_mid, 2),
+        },
         "accumulation_mm": {
             name: {f"{n}d": total(n, name) for n in (1, 3, 7, 30)} for name in names
         },

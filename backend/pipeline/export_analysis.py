@@ -97,6 +97,11 @@ def export_analysis(derived_dir: Path, out_dir: Path, config_file: Path) -> dict
         for raster, name in OUTLINES.items():
             (target / name).write_text(json.dumps(outlines(terrain / f"{raster}.tif", names)))
             written.append(name)
+    shade = derived_dir / "terrain" / "hillshade.png"
+    if shade.is_file():
+        (out_dir / "layers" / "terrain").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(shade, out_dir / "layers" / "terrain" / "hillshade.png")
+        written.append("layers/terrain/hillshade.png")
     for source in missing:
         log.warning("not exported (not computed yet): %s", source)
     return {

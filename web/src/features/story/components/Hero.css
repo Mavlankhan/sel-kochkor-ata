@@ -15,7 +15,7 @@
 .found .unclear { border-color: var(--rain); }
 .found .unseen { border-image: repeating-linear-gradient(-45deg, var(--unseen) 0 3px, #fff 3px 6px) 8; }
 .hero-map { margin: 0; position: sticky; top: 64px; align-self: start; height: calc(100vh - 64px); min-height: 520px; display: flex; flex-direction: column; }
-.hero-map .s2map { flex: 1; }
+.hero-map .layermap { flex: 1; min-height: 0; }
 .legend { position: absolute; left: var(--s3); bottom: var(--s4); background: rgba(255, 255, 255, 0.95); border: 1px solid var(--rule);
   border-radius: var(--radius); padding: var(--s2) var(--s3); font-size: var(--fs-small); display: grid; gap: 6px; max-width: 560px; z-index: 2; }
 .legend i { display: inline-block; width: 16px; height: 16px; margin-right: 10px; vertical-align: -3px; }
@@ -25,7 +25,7 @@
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; }
   .hero-map { order: -1; min-height: 0; position: relative; top: 0; height: auto; }
-  .hero-map .s2map { height: 62vh; flex: none; }
+  .hero-map .layermap { height: 62vh; flex: none; }
   .legend { position: static; max-width: none; border-width: 0 0 1px; border-radius: 0; }
   .hero-text { padding: var(--s4) var(--gutter); }
 }

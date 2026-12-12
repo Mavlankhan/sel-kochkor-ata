@@ -3,7 +3,8 @@ import { formatDate, formatNumber } from '../../../core/i18n/format'
 import { useLang } from '../../../core/i18n/lang'
 import { COPY } from '../copy'
 import { valuesOf } from '../findings'
-import { S2Map } from './S2Map'
+import { LayerMap } from '../../../core/map/LayerMap'
+import { dataUrl } from '../../../core/data/useJson'
 import { Template } from './Template'
 import './Hero.css'
 
@@ -83,7 +84,20 @@ export function Hero({ event, findings, layers, bufferM }: Props) {
         </ul>
       </div>
       <figure className="hero-map">
-        <S2Map layers={layers} event={event} date={after} showBrightened label={COPY.mapLabel[lang]} />
+        <LayerMap
+          bounds={[72.452, 41.018, 72.515, 41.078]}
+          images={[
+            { id: 'scene', url: dataUrl(layers.layers[after]?.file ?? ''), corners: layers.corners, saturation: -0.45 },
+            { id: 'mask', url: dataUrl(mask.file), corners: layers.corners, nearest: true },
+          ]}
+          vectors={[
+            { id: 'towns', url: dataUrl('analysis/settlements.geojson'), kind: 'line', color: '#ffffff', width: 1.5, dash: [2, 2] },
+            { id: 'corridors', url: dataUrl('analysis/corridors.geojson'), kind: 'line', color: '#111418', width: 3, filter: ['==', ['get', 'sai'], 'A'] },
+          ]}
+          markers={event.settlements.filter((s) => s.lon != null && s.lat != null).map((s) => ({ lon: s.lon as number, lat: s.lat as number, label: s.names[0] ?? '' }))}
+          attribution="Sentinel-2 L2A © ESA Copernicus · OSM"
+          label={COPY.mapLabel[lang]}
+        />
         <figcaption className="legend">
           <span>
             <i className="sw-signal" />
