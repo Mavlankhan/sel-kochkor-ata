@@ -59,10 +59,16 @@ def load_pair(stack: str, ref: str, sec: str) -> tuple[NDArray[np.floating], dic
 
 
 def shifted(mask: NDArray[np.bool_], dr: int, dc: int) -> NDArray[np.bool_]:
+    """mask moved by (dr, dc) cells; what leaves the grid is dropped."""
     out = np.zeros_like(mask)
     h, w = mask.shape
-    src = mask[max(-dr, 0) : h - max(dr, 0), max(-dc, 0) : w - max(dc, 0)]
-    out[max(dr, 0) : max(dr, 0) + src.shape[0], max(dc, 0) : max(dc, 0) + src.shape[1]] = src
+    if abs(dr) >= h or abs(dc) >= w:
+        return out
+    rows_src = slice(max(-dr, 0), h - max(dr, 0))
+    cols_src = slice(max(-dc, 0), w - max(dc, 0))
+    rows_dst = slice(max(dr, 0), h - max(-dr, 0))
+    cols_dst = slice(max(dc, 0), w - max(-dc, 0))
+    out[rows_dst, cols_dst] = mask[rows_src, cols_src]
     return out
 
 

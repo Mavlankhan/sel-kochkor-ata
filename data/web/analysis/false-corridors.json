@@ -1,5 +1,5 @@
 {
-  "method": "How unusual is the coherence drop on built-up land in sai corridor A? The corridor's exact\nshape is moved to random positions (translations) over the change area; for each position the\nsame statistic is computed on built-up pixels it covers outside every real corridor. The share\nof placements whose drop is at least the observed one is reported (a permutation-style check\nthat keeps the shape, width and spatial correlation of the real corridor, unlike a pixel\nbootstrap).",
+  "method": "corridor A shape moved to random translations; mean coherence change (event pair minus pair before) on built-up pixels outside real corridors, compared with the real corridor",
   "seed": 20260713,
   "max_shift_m": 4000.0,
   "min_share": 0.5,

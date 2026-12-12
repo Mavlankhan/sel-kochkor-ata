@@ -22,3 +22,12 @@ def test_drop_is_event_minus_before_over_the_mask() -> None:
     mask[0] = True
 
     assert abs(drop(before, during, mask) + 0.3) < 1e-9
+
+
+def test_shifted_handles_negative_and_off_grid_shifts() -> None:
+    m = np.zeros((4, 4), bool)
+    m[2, 3] = True
+
+    assert shifted(m, -2, -3)[0, 0]
+    assert not shifted(m, 10, 0).any()
+    assert not shifted(m, 0, -9).any()
