@@ -43,6 +43,7 @@ export interface S1Json {
 }
 
 export interface S2ChangeJson {
+  scenes?: Record<string, { datetime: string; area_cloud_pct?: number | null }>
   pairs: Record<string, { from: string; to: string; cells: Record<string, { pixels: number; brightened_pct: number | null }> }>
 }
 

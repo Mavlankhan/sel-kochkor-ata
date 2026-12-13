@@ -32,9 +32,9 @@
 .a4-dsp .p2 img { height: 96mm; }
 .a4-dsp .p2-text { font-size: 8.6pt; }
 .a4 figcaption { font-size: 7.6pt; color: var(--ink-2); margin-top: 1mm; }
-.p2 { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4mm; align-items: start; }
+.p2 { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 4mm; align-items: start; }
 .p2 img { width: 100%; height: 108mm; object-fit: cover; display: block; }
-.p2-text { display: grid; gap: 2mm; font-size: 9pt; }
+.p2-text { display: grid; gap: 1.8mm; font-size: 8.7pt; }
 .plist { margin: 0; padding-left: 5mm; display: grid; gap: 1.4mm; }
 .ptable { border-collapse: collapse; width: 100%; font-size: 8.2pt; }
 .ptable caption { text-align: left; font-weight: 700; color: #9a3412; padding-bottom: 1mm; }

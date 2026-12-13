@@ -1,5 +1,6 @@
 """GPM IMERG Late (V07) rain over the catchments of the three sais: daily totals for the 30 days
-before the event and half-hourly rain through the event window.
+before the event and half-hourly rain from the event day to
+DAYS_AFTER days after it.
 
     uv run --group pipeline python -m pipeline.rain_event
 
@@ -36,6 +37,10 @@ CMR = "https://cmr.earthdata.nasa.gov/search/granules.json"
 DAILY = "GPM_3IMERGDL"  # daily, mm (accumulated over the UTC day)
 HALF_HOURLY = "GPM_3IMERGHHL"  # half-hourly, mm/hr
 GRID_STEP = 0.1
+# daily and half-hourly rain are kept through the end of this many days after the event day:
+# the timeline shows the week up to the last image pass (19.07); accumulations still count
+# back from the event time only
+DAYS_AFTER = 6
 log = get_logger("rain")
 
 
@@ -128,7 +133,7 @@ def run(event: dict[str, Any], terrain_dir: Path, raw_dir: Path, out_dir: Path) 
     day0 = dt.datetime.combine(t_event.date(), dt.time(), tzinfo=dt.UTC)
     daily = {}
     for title, url in granules(
-        DAILY, day0 - dt.timedelta(days=30), day0 + dt.timedelta(days=1, hours=23)
+        DAILY, day0 - dt.timedelta(days=30), day0 + dt.timedelta(days=DAYS_AFTER, hours=23)
     ):
         day = title.split("3IMERG.")[1][:8]
         grid = fetch_subset(url, "/precipitation", lon_s, lat_s, raw_dir / "daily" / f"{day}.npy")
@@ -136,7 +141,9 @@ def run(event: dict[str, Any], terrain_dir: Path, raw_dir: Path, out_dir: Path) 
             k: float(np.nansum(w * grid)) for k, w in weights.items()
         } | {"max_cell": float(np.nanmax(grid))}
     half = {}
-    for title, url in granules(HALF_HOURLY, day0, day0 + dt.timedelta(hours=30)):
+    for title, url in granules(
+        HALF_HOURLY, day0, day0 + dt.timedelta(days=DAYS_AFTER, hours=23, minutes=59)
+    ):
         stamp = title.split("3IMERG.")[1][:16]  # 20260713-S133000
         grid = fetch_subset(
             url, "/Grid/precipitation", lon_s, lat_s, raw_dir / "half" / f"{stamp}.npy"

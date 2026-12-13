@@ -7,6 +7,7 @@ import { LangContext, langFromUrl, type Lang } from '../core/i18n/lang'
 import { Cards } from '../features/story/components/Cards'
 import { Hero3D } from '../features/hero3d/Hero3D'
 import type { FalseCorridors, Terrain3d } from '../features/hero3d/types'
+import { Timeline } from '../features/timeline/Timeline'
 import { PrintApp } from '../features/print/PrintApp'
 import { COPY } from '../features/story/copy'
 import type {
@@ -28,7 +29,7 @@ import { TerrainScreen } from '../features/story/screens/TerrainScreen'
 import { UnseenScreen } from '../features/story/screens/UnseenScreen'
 import '../features/story/screens/screens.css'
 
-const NAV = ['terrain', 'rain', 'seen', 'unseen', 'exposure', 'sources', 'field', 'limits'] as const
+const NAV = ['timeline', 'terrain', 'rain', 'seen', 'unseen', 'exposure', 'sources', 'field', 'limits'] as const
 
 const PRINT_VIEWS = ['report', 'notes', 'slide']
 
@@ -96,6 +97,9 @@ function Site({ lang }: { lang: Lang }) {
             </ErrorBoundary>
             <ErrorBoundary label="Cards">
               <Cards event={data.event} findings={data.findings} />
+            </ErrorBoundary>
+            <ErrorBoundary label="Timeline">
+              <Timeline event={data.event} rain={data.rain} findings={data.findings} zones={data.zones} nisar={data.nisar} s1={data.s1} s2={data.s2} />
             </ErrorBoundary>
             <ErrorBoundary label="TerrainScreen">
               <TerrainScreen terrain={data.terrain} />

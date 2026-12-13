@@ -3,6 +3,7 @@ import type { LocalText } from '../../core/data/types'
 // Section copy for screens 2-8. No numbers here: numbers come from data/web/ only.
 export const SC = {
   nav: {
+    timeline: { ru: 'Неделя', en: 'The week' },
     terrain: { ru: 'Три сая', en: 'Three sais' },
     rain: { ru: 'Дождь', en: 'Rain' },
     seen: { ru: 'Сай A', en: 'Sai A' },

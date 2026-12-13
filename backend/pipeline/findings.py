@@ -101,7 +101,7 @@ def _window(web: Path) -> dict[str, Any]:
         "d156": val(hours_after(web, g156) / 24, f"sites/{T156}.json#acquisitions {timing}", 1),
         "nisar_bright": ref(web, f"{pair}/corridor_A|built_up/brighter_pct", 1),
         "nisar_bright_band": ref(web, f"{pair}/band_A|built_up/brighter_pct", 1),
-    }
+    } | _rain2(web)
 
 
 def _rain(web: Path) -> dict[str, Any]:
@@ -122,7 +122,83 @@ def _rain(web: Path) -> dict[str, Any]:
         "cell_w": ref(web, f"{RAIN}#cell_km/east_west", 1),
         "cell_h": ref(web, f"{RAIN}#cell_km/north_south", 0),
         "rain30": ref(web, f"{RAIN}#accumulation_mm/A/30d", 0),
+    } | _rain2(web)
+
+
+RAIN2_MIN_MM = 0.1  # half-hours of the second rain: at least this much over catchment A
+
+
+def _rain2(web: Path) -> dict[str, Any]:
+    """The second rain, on the local day after the event: its hours (half-hours with at least
+    RAIN2_MIN_MM over A), total, peak, how long before the NISAR 092D image it ended, and the
+    rain from its end to the Sentinel-2 image of 16.07."""
+    half = at(web, f"{RAIN}#half_hourly_mm")
+    local = dt.timedelta(hours=LOCAL_OFFSET_H)
+    day = dt.date.fromisoformat(at(web, "event.json#date")) + dt.timedelta(days=1)
+
+    def t(k: str) -> dt.datetime:
+        return dt.datetime.fromisoformat(k.replace("Z", "+00:00"))
+
+    keys = sorted(k for k in half if (t(k) + local).date() == day)
+    wet = [k for k in keys if half[k]["A"] >= RAIN2_MIN_MM]
+    if not wet:
+        raise ValueError(f"no rain over A on {day} (local)")
+    first, last = wet[0], wet[-1]
+    burst = [k for k in keys if first <= k <= last]
+    peak = max(burst, key=lambda k: half[k]["A"])
+    end = t(last) + dt.timedelta(minutes=30)
+    nisar = _start(first_after(web, T092))
+    s2 = dt.datetime.fromisoformat(
+        at(web, "analysis/s2-change.json#pairs/event/to") + "T00:00:00+00:00"
+    )
+    s2_time = dt.datetime.fromisoformat(
+        at(web, f"analysis/s2-change.json#scenes/{s2.date().isoformat()}/datetime").replace(
+            "Z", "+00:00"
+        )
+    )
+    src = f"{RAIN}#half_hourly_mm/*/A, half-hours of {day} (local) with ≥ {RAIN2_MIN_MM} mm"
+    return {
+        "rain2_from": val(
+            (t(first) + local).strftime("%H:%M"), f"{src}: start of the first + {LOCAL_OFFSET_H} h"
+        ),
+        "rain2_to": val(
+            (end + local).strftime("%H:%M"), f"{src}: end of the last + {LOCAL_OFFSET_H} h"
+        ),
+        "rain2_mm": val(
+            sum(half[k]["A"] for k in burst), f"{src}: sum from the first to the last", 1
+        ),
+        "rain2_peak_local": val(
+            (t(peak) + local).strftime("%H:%M"), f"{src}: the wettest + {LOCAL_OFFSET_H} h"
+        ),
+        "rain2_gap": val(
+            (nisar - end).total_seconds() / 3600,
+            f"sites/{T092}.json#acquisitions (first after the event) − end of the second rain",
+            0,
+        ),
+        "dry_mm": val(
+            sum(v["A"] for k, v in half.items() if end <= t(k) < s2_time),
+            f"{RAIN}#half_hourly_mm/*/A from the end of the second rain to "
+            "analysis/s2-change.json#scenes (16.07) datetime",
+            1,
+        ),
     }
+
+
+def _rain14(web: Path) -> dict[str, Any]:
+    """Could the second rain have made the signal? Values for the answer in the notes."""
+
+    def coh(pair: str, cell: str) -> dict[str, Any]:
+        return ref(web, f"{SZ}#coherence/{T156}/{pair}/{KA}|{cell}/mean", 2)
+
+    return (
+        _sai_a(web)
+        | _rain2(web)
+        | _kurulush(web)
+        | {
+            "band156_before": coh("2026-06-25_2026-07-07", "band_A"),
+            "band156_event": coh("2026-07-07_2026-07-19", "band_A"),
+        }
+    )
 
 
 def _kurulush(web: Path) -> dict[str, Any]:
@@ -217,6 +293,7 @@ GROUPS = {
         "a_consistency": _sai_a,
         "a_imerg": _rain,
         "a_window": _window,
+        "a_rain14": _rain14,
         "a_numbers": _numbers,
     },
 }

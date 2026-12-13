@@ -10,6 +10,7 @@ import { HC } from './heroCopy'
 import type { Phase } from './camera'
 import { TerrainFlight } from './TerrainFlight'
 import type { FalseCorridors, Terrain3d } from './types'
+import '../../core/theme/dark.css'
 import './hero3d.css'
 
 
