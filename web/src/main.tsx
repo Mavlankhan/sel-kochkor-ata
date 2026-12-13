@@ -15,6 +15,9 @@ import './core/theme/tokens.css'
 import './core/theme/base.css'
 import { App } from './app/App'
 
+// the site (not the print views) is dark from the first paint: no white flash while loading
+if (!new URLSearchParams(window.location.search).get('view')) document.documentElement.classList.add('site')
+
 const root = document.getElementById('root')
 if (!root) throw new Error('#root missing in index.html')
 createRoot(root).render(

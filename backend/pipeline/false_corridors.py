@@ -96,6 +96,9 @@ def test_stack(
     max_px = int(MAX_SHIFT_M / cell)
     corridor_a = corridors == 1
     drops: list[float] = []
+    # where each counted placement went (the shift of corridor A on the ground, in the grid's
+    # CRS), so the map can draw the same 100 copies
+    shifts: list[dict[str, float]] = []
     tries = 0
     while len(drops) < PLACEMENTS and tries < 50 * PLACEMENTS:
         tries += 1
@@ -106,6 +109,13 @@ def test_stack(
         if m.sum() < MIN_SHARE * real.sum():
             continue
         drops.append(drop(before, during, m))
+        shifts.append(
+            {
+                "east_m": round(dc * meta["transform"][0], 1),
+                "north_m": round(dr * meta["transform"][4], 1),
+                "drop": round(drops[-1], 3),
+            }
+        )
     arr = np.array(drops)
     return {
         "pair_before": list(pair_before),
@@ -119,6 +129,8 @@ def test_stack(
         "placement_drop_p5_p95": [round(float(np.percentile(arr, q)), 3) for q in (5, 95)]
         if drops
         else None,
+        "crs": meta["crs"],
+        "positions": shifts,
     }
 
 

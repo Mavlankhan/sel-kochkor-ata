@@ -1,35 +1,18 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import type { EventDetail, Findings, S2Layers } from '../core/data/types'
 import { all } from '../core/data/all'
 import { ErrorBoundary } from '../core/ui/ErrorBoundary'
 import { useJson } from '../core/data/useJson'
-import { LangContext, langFromUrl, type Lang } from '../core/i18n/lang'
-import { Cards } from '../features/story/components/Cards'
-import { Hero3D } from '../features/hero3d/Hero3D'
+import { LangContext, langFromUrl, useLang, type Lang } from '../core/i18n/lang'
 import type { FalseCorridors, Terrain3d } from '../features/hero3d/types'
-import { Timeline } from '../features/timeline/Timeline'
 import { PrintApp } from '../features/print/PrintApp'
-import { COPY } from '../features/story/copy'
-import type {
-  ExposureJson,
-  NisarZonesJson,
-  RainJson,
-  S1Json,
-  S2ChangeJson,
-  SettlementZonesJson,
-  TerrainJson,
-} from '../features/story/screens/analysisTypes'
-import { ExposureScreen } from '../features/story/screens/ExposureScreen'
-import { LimitsScreen } from '../features/story/screens/LimitsScreen'
-import { RainScreen } from '../features/story/screens/RainScreen'
-import { SC } from '../features/story/screensCopy'
-import { SeenScreen } from '../features/story/screens/SeenScreen'
-import { SourcesScreen } from '../features/story/screens/SourcesScreen'
-import { TerrainScreen } from '../features/story/screens/TerrainScreen'
-import { UnseenScreen } from '../features/story/screens/UnseenScreen'
-import '../features/story/screens/screens.css'
+import { Stage } from '../features/stage/Stage'
 
-const NAV = ['timeline', 'terrain', 'rain', 'seen', 'unseen', 'exposure', 'sources', 'field', 'limits'] as const
+// the analysis screen (MapLibre, tables) is its own chunk
+const AnalysisPage = lazy(() => import('../features/analysis/AnalysisPage').then((m) => ({ default: m.AnalysisPage })))
+import { STC } from '../features/stage/stageCopy'
+import { COPY } from '../features/story/copy'
+import type { TerrainJson } from '../features/story/screens/analysisTypes'
 
 const PRINT_VIEWS = ['report', 'notes', 'slide']
 
@@ -46,85 +29,103 @@ export function App() {
   return <Site lang={lang} />
 }
 
+type Route = '' | 'analysis' | 'how'
+const readRoute = (): Route => {
+  const r = window.location.hash.replace(/^#\/?/, '')
+  return r === 'analysis' || r === 'how' ? r : ''
+}
+
 function Site({ lang }: { lang: Lang }) {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
+  const [route, setRoute] = useState<Route>(readRoute)
+  useEffect(() => {
+    const on = () => setRoute(readRoute())
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
+  const go = (r: Route) => {
+    window.location.hash = `#/${r}`
+    window.scrollTo(0, 0)
+  }
+  return (
+    <LangContext.Provider value={lang}>
+      {route === 'analysis' ? (
+        <ErrorBoundary label="Analysis">
+          <Suspense fallback={<p className="status site-main">{COPY.loading[lang]}</p>}>
+            <AnalysisPage onMenu={() => go('')} />
+          </Suspense>
+        </ErrorBoundary>
+      ) : route === 'how' ? (
+        <>
+          <TopBar lang={lang} />
+          <main className="site-main how-stub">
+            <h1>{STC.how[lang]}</h1>
+            <p>{STC.howStub[lang]}</p>
+            <button type="button" className="nav-btn" onClick={() => go('')}>← {STC.back[lang]}</button>
+          </main>
+        </>
+      ) : (
+        <>
+          <TopBar lang={lang} />
+          <main className="site-main">
+            <ErrorBoundary label="Landing">
+              <LandingData go={go} />
+            </ErrorBoundary>
+          </main>
+        </>
+      )}
+    </LangContext.Provider>
+  )
+}
+
+function TopBar({ lang }: { lang: Lang }) {
+  return (
+    <header className="topbar">
+      <a className="brand" href={lang === 'en' ? '?lang=en' : '?'}>
+        {COPY.brand[lang]}
+      </a>
+      <LangLink lang={lang} />
+    </header>
+  )
+}
+
+function LandingData({ go }: { go: (r: Route) => void }) {
+  const lang = useLang()
   const data = all({
     event: useJson<EventDetail>('event.json'),
     findings: useJson<Findings>('analysis/findings.json'),
     layers: useJson<S2Layers>('layers/s2/index.json'),
     terrain: useJson<TerrainJson>('analysis/terrain.json'),
-    rain: useJson<RainJson>('analysis/rain.json'),
-    zones: useJson<SettlementZonesJson>('analysis/settlement-zones.json'),
-    nisar: useJson<NisarZonesJson>('analysis/nisar-zones.json'),
-    s1: useJson<S1Json>('analysis/s1-change.json'),
-    s2: useJson<S2ChangeJson>('analysis/s2-change.json'),
-    exposure: useJson<ExposureJson>('analysis/exposure-zones.json'),
     terrain3d: useJson<Terrain3d>('layers/terrain3d/index.json'),
     falseCorridors: useJson<FalseCorridors>('analysis/false-corridors.json'),
   })
-  const other = lang === 'ru' ? '?lang=en' : '?'
-  const suffix = lang === 'en' ? '?lang=en' : ''
+  if (typeof data === 'string')
+    return (
+      <p className="status" role="alert">
+        {COPY.loadError[lang]}: {data}
+      </p>
+    )
+  if (data === null) return <p className="status">{COPY.loading[lang]}</p>
+  return <Stage data={{ event: data.event, findings: data.findings, layers: data.layers, terrain3d: data.terrain3d, shade: data.terrain.hillshade, falseCorridors: data.falseCorridors }} go={go} />
+}
+
+/** The other language, keeping the section (#/…) and the camera choice (?cam=). */
+function LangLink({ lang }: { lang: Lang }) {
+  const [hash, setHash] = useState(window.location.hash)
+  useEffect(() => {
+    const on = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
+  const q = new URLSearchParams(window.location.search)
+  if (lang === 'ru') q.set('lang', 'en')
+  else q.delete('lang')
+  const search = q.toString()
   return (
-    <LangContext.Provider value={lang}>
-      <header className="topbar">
-        <a className="brand" href={lang === 'en' ? '?lang=en' : '?'}>
-          {COPY.brand[lang]}
-        </a>
-        <a className="lang" href={other} hrefLang={lang === 'ru' ? 'en' : 'ru'}>
-          {COPY.langSwitch[lang]}
-        </a>
-      </header>
-      <nav className="secnav" aria-label={lang === 'ru' ? 'Разделы' : 'Sections'}>
-        {NAV.map((id) => (
-          <a key={id} href={`${suffix}#${id}`}>
-            {SC.nav[id][lang]}
-          </a>
-        ))}
-      </nav>
-      <main>
-        {typeof data === 'string' ? (
-          <p className="status" role="alert">
-            {COPY.loadError[lang]}: {data}
-          </p>
-        ) : data === null ? (
-          <p className="status">{COPY.loading[lang]}</p>
-        ) : (
-          <>
-            <ErrorBoundary label="Hero3D">
-              <Hero3D event={data.event} findings={data.findings} layers={data.layers} terrain={data.terrain3d} shade={data.terrain.hillshade} falseCorridors={data.falseCorridors} />
-            </ErrorBoundary>
-            <ErrorBoundary label="Cards">
-              <Cards event={data.event} findings={data.findings} />
-            </ErrorBoundary>
-            <ErrorBoundary label="Timeline">
-              <Timeline event={data.event} rain={data.rain} findings={data.findings} zones={data.zones} nisar={data.nisar} s1={data.s1} s2={data.s2} />
-            </ErrorBoundary>
-            <ErrorBoundary label="TerrainScreen">
-              <TerrainScreen terrain={data.terrain} />
-            </ErrorBoundary>
-            <ErrorBoundary label="RainScreen">
-              <RainScreen rain={data.rain} findings={data.findings} />
-            </ErrorBoundary>
-            <ErrorBoundary label="SeenScreen">
-              <SeenScreen event={data.event} findings={data.findings} layers={data.layers} zones={data.zones} />
-            </ErrorBoundary>
-            <ErrorBoundary label="UnseenScreen">
-              <UnseenScreen findings={data.findings} />
-            </ErrorBoundary>
-            <ErrorBoundary label="ExposureScreen">
-              <ExposureScreen exposure={data.exposure} event={data.event} />
-            </ErrorBoundary>
-            <ErrorBoundary label="SourcesScreen">
-              <SourcesScreen zones={data.zones} nisar={data.nisar} s1={data.s1} s2={data.s2} findings={data.findings} />
-            </ErrorBoundary>
-            <ErrorBoundary label="LimitsScreen">
-              <LimitsScreen findings={data.findings} />
-            </ErrorBoundary>
-          </>
-        )}
-      </main>
-    </LangContext.Provider>
+    <a className="lang" href={`?${search}${hash}`} hrefLang={lang === 'ru' ? 'en' : 'ru'}>
+      {COPY.langSwitch[lang]}
+    </a>
   )
 }

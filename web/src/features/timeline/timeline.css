@@ -63,3 +63,15 @@
   .tl-lead { font-size: 18px; }
   .tl-value { font-size: 24px; }
 }
+
+/* compact: inside the analysis side panel */
+.tl-panel { background: transparent; }
+.tl-panel .tl-figure { padding: 12px; }
+.tl-panel .tl-chart { min-width: 0; }
+.tl-panel .tl-axis { font-size: 22px; }
+.tl-panel .tl-daylabel { font-size: 22px; }
+.tl-panel .tl-event-label, .tl-panel .tl-pass-label { font-size: 22px; }
+.tl-panel .tl-gap-label { font-size: 22px; }
+.tl-panel .tl-passes { grid-template-columns: 1fr; }
+.tl-panel .tl-value { font-size: 24px; }
+.tl-panel .tl-card-sensor { font-size: 19px; }

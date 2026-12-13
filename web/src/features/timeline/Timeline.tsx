@@ -141,7 +141,7 @@ function passes(p: TimelineProps, lang: Lang, tEvent: number): Pass[] {
   return out.sort((a, b) => a.at - b.at)
 }
 
-export function Timeline(props: TimelineProps) {
+export function Timeline(props: TimelineProps & { compact?: boolean }) {
   const lang = useLang()
   const { event, rain } = props
   const tEvent = ms(rain.event_time_utc)
@@ -152,7 +152,8 @@ export function Timeline(props: TimelineProps) {
   const planned = event.stacks.filter((s) => s.status === 'planned' && s.dates.some((d) => ms(`${d}T12:00:00Z`) >= t0 && ms(`${d}T00:00:00Z`) < t1))
 
   // geometry (viewBox units)
-  const W = 1400
+  const compact = props.compact ?? false
+  const W = compact ? 760 : 1400
   const pad = { l: 56, r: 16 }
   const yTop = 28
   const yAxis = 210
@@ -187,10 +188,7 @@ export function Timeline(props: TimelineProps) {
   const days = Array.from({ length: DAYS }, (_, i) => t0 + i * 24 * HOUR)
   const ticks = [0, max / 2, max]
   return (
-    <section id="timeline" className="screen dark tl-screen" aria-labelledby="timeline-title">
-      <div className="screen-inner">
-        <h2 id="timeline-title" className="screen-title">{TC.title[lang]}</h2>
-        <p className="tl-lead">{TC.lead[lang]}</p>
+    <Wrap compact={compact} lang={lang}>
         <div ref={ref} className={`tl tl-${state}`}>
           <figure className="tl-figure glass">
             <figcaption>{TC.chart[lang]}</figcaption>
@@ -286,6 +284,18 @@ export function Timeline(props: TimelineProps) {
             </p>
           )}
         </div>
+    </Wrap>
+  )
+}
+
+function Wrap({ compact, lang, children }: { compact: boolean; lang: Lang; children: ReactNode }) {
+  if (compact) return <div className="dark tl-panel">{children}</div>
+  return (
+    <section id="timeline" className="screen dark tl-screen" aria-labelledby="timeline-title">
+      <div className="screen-inner">
+        <h2 id="timeline-title" className="screen-title">{TC.title[lang]}</h2>
+        <p className="tl-lead">{TC.lead[lang]}</p>
+        {children}
       </div>
     </section>
   )
