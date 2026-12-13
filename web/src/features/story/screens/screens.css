@@ -95,3 +95,10 @@ table.data.fixed th, table.data.fixed td { overflow-wrap: anywhere; hyphens: aut
   width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); display: grid; place-items: center;
   font: 800 22px/1 var(--font); color: var(--ink); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); cursor: ew-resize; }
 .compare-handle:focus-visible { outline: 4px solid var(--signal); outline-offset: 3px; }
+
+/* MChS numbers box (moved from the old light hero) */
+.mchs { border: 2px solid var(--ink); border-radius: var(--radius); padding: var(--s3); display: grid; gap: var(--s1); }
+.mchs-row { display: grid; grid-template-columns: minmax(3.2ch, auto) 1fr; gap: var(--s3); align-items: baseline; }
+.mchs-n { font-size: clamp(48px, 4.6vw, 88px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.mchs-src { margin: var(--s1) 0 0; font-size: var(--fs-small); color: var(--ink-2); }
+.mchs-src a { color: inherit; }

@@ -39,6 +39,7 @@ export function TerrainScreen({ terrain }: { terrain: TerrainJson }) {
             bounds={terrain.bbox_relief}
             fit="cover"
             maxBounds={terrain.bbox_relief}
+            fallback={{ src: dataUrl('figures/terrain.jpg'), alt: SC.terrainTitle[lang] }}
             images={[{ id: 'shade', url: dataUrl(terrain.hillshade.file), corners: terrain.hillshade.corners }]}
             vectors={[
               { id: 'basins', url: dataUrl('analysis/basins.geojson'), kind: 'fill', color: colorBy as never, opacity: 0.22 },

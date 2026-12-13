@@ -42,6 +42,7 @@ function RadarMap({ stack, layers, after }: { stack: string; layers: S2Layers; a
           { id: 'corridors', url: dataUrl('analysis/corridors.geojson'), kind: 'line', color: '#111418', width: 2, filter: ['==', ['get', 'sai'], 'A'] },
           { id: 'towns', url: dataUrl('analysis/settlements.geojson'), kind: 'line', color: '#111418', width: 1.5, dash: [2, 2] },
         ]}
+        fallback={{ src: dataUrl('figures/coherence.jpg'), alt: SC.radarTitle[lang] }}
         attribution="NISAR (NASA/ISRO, ASF DAAC) · Sentinel-2 © ESA · OSM"
         label={SC.radarTitle[lang]}
       />

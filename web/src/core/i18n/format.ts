@@ -4,10 +4,11 @@ import type { Lang } from './lang'
 /** Number in the reader's convention: "13,8" in Russian, "13.8" in English. */
 export function formatNumber(value: number, digits: number | null, lang: Lang): string {
   const d = digits ?? 0
-  return new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', {
+  const text = new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', {
     minimumFractionDigits: d,
     maximumFractionDigits: d,
   }).format(value)
+  return text.replace(/^-/, '\u2212') // a real minus sign, not a hyphen
 }
 
 export function formatValue(v: FindingValue, lang: Lang): string {

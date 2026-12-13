@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
 import type { EventDetail, Findings, S2Layers } from '../core/data/types'
 import { all } from '../core/data/all'
+import { ErrorBoundary } from '../core/ui/ErrorBoundary'
 import { useJson } from '../core/data/useJson'
 import { LangContext, langFromUrl, type Lang } from '../core/i18n/lang'
 import { Cards } from '../features/story/components/Cards'
-import { Hero } from '../features/story/components/Hero'
+import { Hero3D } from '../features/hero3d/Hero3D'
+import type { FalseCorridors, Terrain3d } from '../features/hero3d/types'
 import { PrintApp } from '../features/print/PrintApp'
 import { COPY } from '../features/story/copy'
 import type {
@@ -25,10 +27,6 @@ import { SourcesScreen } from '../features/story/screens/SourcesScreen'
 import { TerrainScreen } from '../features/story/screens/TerrainScreen'
 import { UnseenScreen } from '../features/story/screens/UnseenScreen'
 import '../features/story/screens/screens.css'
-
-interface Config {
-  terrain: { corridor_buffer_m: number }
-}
 
 const NAV = ['terrain', 'rain', 'seen', 'unseen', 'exposure', 'sources', 'field', 'limits'] as const
 
@@ -55,7 +53,6 @@ function Site({ lang }: { lang: Lang }) {
     event: useJson<EventDetail>('event.json'),
     findings: useJson<Findings>('analysis/findings.json'),
     layers: useJson<S2Layers>('layers/s2/index.json'),
-    config: useJson<Config>('analysis/config.json'),
     terrain: useJson<TerrainJson>('analysis/terrain.json'),
     rain: useJson<RainJson>('analysis/rain.json'),
     zones: useJson<SettlementZonesJson>('analysis/settlement-zones.json'),
@@ -63,6 +60,8 @@ function Site({ lang }: { lang: Lang }) {
     s1: useJson<S1Json>('analysis/s1-change.json'),
     s2: useJson<S2ChangeJson>('analysis/s2-change.json'),
     exposure: useJson<ExposureJson>('analysis/exposure-zones.json'),
+    terrain3d: useJson<Terrain3d>('layers/terrain3d/index.json'),
+    falseCorridors: useJson<FalseCorridors>('analysis/false-corridors.json'),
   })
   const other = lang === 'ru' ? '?lang=en' : '?'
   const suffix = lang === 'en' ? '?lang=en' : ''
@@ -92,15 +91,33 @@ function Site({ lang }: { lang: Lang }) {
           <p className="status">{COPY.loading[lang]}</p>
         ) : (
           <>
-            <Hero event={data.event} findings={data.findings} layers={data.layers} bufferM={data.config.terrain.corridor_buffer_m} />
-            <Cards event={data.event} findings={data.findings} />
-            <TerrainScreen terrain={data.terrain} />
-            <RainScreen rain={data.rain} findings={data.findings} />
-            <SeenScreen event={data.event} findings={data.findings} layers={data.layers} zones={data.zones} />
-            <UnseenScreen findings={data.findings} />
-            <ExposureScreen exposure={data.exposure} event={data.event} />
-            <SourcesScreen zones={data.zones} nisar={data.nisar} s1={data.s1} s2={data.s2} findings={data.findings} />
-            <LimitsScreen findings={data.findings} />
+            <ErrorBoundary label="Hero3D">
+              <Hero3D event={data.event} findings={data.findings} layers={data.layers} terrain={data.terrain3d} shade={data.terrain.hillshade} falseCorridors={data.falseCorridors} />
+            </ErrorBoundary>
+            <ErrorBoundary label="Cards">
+              <Cards event={data.event} findings={data.findings} />
+            </ErrorBoundary>
+            <ErrorBoundary label="TerrainScreen">
+              <TerrainScreen terrain={data.terrain} />
+            </ErrorBoundary>
+            <ErrorBoundary label="RainScreen">
+              <RainScreen rain={data.rain} findings={data.findings} />
+            </ErrorBoundary>
+            <ErrorBoundary label="SeenScreen">
+              <SeenScreen event={data.event} findings={data.findings} layers={data.layers} zones={data.zones} />
+            </ErrorBoundary>
+            <ErrorBoundary label="UnseenScreen">
+              <UnseenScreen findings={data.findings} />
+            </ErrorBoundary>
+            <ErrorBoundary label="ExposureScreen">
+              <ExposureScreen exposure={data.exposure} event={data.event} />
+            </ErrorBoundary>
+            <ErrorBoundary label="SourcesScreen">
+              <SourcesScreen zones={data.zones} nisar={data.nisar} s1={data.s1} s2={data.s2} findings={data.findings} />
+            </ErrorBoundary>
+            <ErrorBoundary label="LimitsScreen">
+              <LimitsScreen findings={data.findings} />
+            </ErrorBoundary>
           </>
         )}
       </main>

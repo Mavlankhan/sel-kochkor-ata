@@ -14,6 +14,7 @@ import {
 import { useEffect, useRef } from 'react'
 import type { Corners } from '../data/types'
 import './LayerMap.css'
+import { webgl2Available } from './webgl'
 
 // Vite moves MapLibre's script without its worker; without this, GeoJSON layers never draw.
 setWorkerUrl(workerUrl)
@@ -58,6 +59,8 @@ interface Props {
   attribution: string
   label: string
   className?: string
+  /** shown instead of the map when the browser has no WebGL2 */
+  fallback?: { src: string; alt: string }
 }
 
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))
@@ -76,7 +79,20 @@ function camera(b: [number, number, number, number], fit: 'contain' | 'cover', w
 }
 
 /** A map of local images and GeoJSON only: no basemap tiles, so it works offline. */
-export function LayerMap({ bounds, fit = 'contain', maxBounds, images = [], vectors = [], markers = [], attribution, label, className }: Props) {
+export function LayerMap(props: Props) {
+  if (!webgl2Available()) return <StaticMap {...props} />
+  return <LiveMap {...props} />
+}
+
+function StaticMap({ fallback, label, className }: Props) {
+  return (
+    <div className={`layermap layermap-static ${className ?? ''}`} role="img" aria-label={label}>
+      {fallback ? <img src={fallback.src} alt={fallback.alt} /> : <p>{label} (WebGL2)</p>}
+    </div>
+  )
+}
+
+function LiveMap({ bounds, fit = 'contain', maxBounds, images = [], vectors = [], markers = [], attribution, label, className }: Props) {
   const box = useRef<HTMLDivElement>(null)
   // layers are rebuilt when their description changes; a stable key avoids needless rebuilds
   const key = JSON.stringify({ bounds, fit, maxBounds, images, vectors, markers })
