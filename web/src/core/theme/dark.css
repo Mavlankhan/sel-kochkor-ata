@@ -16,3 +16,7 @@
   color: var(--d-text);
   background: var(--d-bg);
 }
+
+/* the site (not the print views) is dark from the first paint: no white flash while loading */
+html.site, html.site body { background: #0b1116; }
+.site-main { background: #0b1116; color: #f3f5f4; min-height: calc(100vh - var(--topbar-h)); }

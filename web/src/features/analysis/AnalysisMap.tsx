@@ -47,6 +47,7 @@ interface Props {
   chips: Chips
   track: Track
   falseShown: number // copies drawn so far (they appear one by one)
+  arrive?: boolean // opened from the landing: fly in from high above
 }
 
 const TOWN = { center: [72.473, 41.043] as [number, number], zoom: 13.6, pitch: 58, bearing: 18 }
@@ -75,7 +76,7 @@ function centroid(geom: Geometry): [number, number] {
 
 /** The interactive map: Sentinel-2 before/after as the base, the analysis layers on top, popups
  * with numbers from data/web/. Two synced maps make the before/after divider. */
-export function AnalysisMap({ data, date, chips, track, falseShown }: Props) {
+export function AnalysisMap({ data, date, chips, track, falseShown, arrive }: Props) {
   const lang = useLang()
   const topRef = useRef<HTMLDivElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
@@ -83,6 +84,7 @@ export function AnalysisMap({ data, date, chips, track, falseShown }: Props) {
   const top = useRef<MlMap | null>(null)
   const markers = useRef<maplibregl.Marker[]>([])
   const loaded = useRef<Set<string>>(new Set())
+  const arrived = useRef(false)
   const [ready, setReady] = useState(false)
   const [split, setSplit] = useState(50)
   const [gl] = useState(() => webgl2Available())
@@ -253,12 +255,16 @@ export function AnalysisMap({ data, date, chips, track, falseShown }: Props) {
     const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (chips.terrain) {
       tm.setTerrain({ source: 'dem', exaggeration: EXAGGERATION })
-      tm.easeTo({ ...TOWN, duration: calm ? 0 : 1800 })
+      if (arrive && !arrived.current && !calm) {
+        arrived.current = true
+        tm.jumpTo({ center: TOWN.center, zoom: TOWN.zoom - 1.4, pitch: 20, bearing: TOWN.bearing - 14 })
+        tm.easeTo({ ...TOWN, duration: 2600 })
+      } else tm.easeTo({ ...TOWN, duration: calm ? 0 : 1800 })
     } else {
       tm.setTerrain(null)
       if (tm.getPitch() > 0) tm.easeTo({ pitch: 0, bearing: 0, duration: calm ? 0 : 900 })
     }
-  }, [ready, chips.terrain])
+  }, [ready, chips.terrain, arrive])
 
   const showSwipe = chips.compare && !chips.terrain
   return (

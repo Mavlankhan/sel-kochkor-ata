@@ -1,18 +1,17 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import type { EventDetail, Findings, S2Layers } from '../core/data/types'
+import type { EventDetail, Findings } from '../core/data/types'
 import { all } from '../core/data/all'
 import { ErrorBoundary } from '../core/ui/ErrorBoundary'
 import { useJson } from '../core/data/useJson'
 import { LangContext, langFromUrl, useLang, type Lang } from '../core/i18n/lang'
-import type { FalseCorridors, Terrain3d } from '../features/hero3d/types'
+import type { FalseCorridors } from '../features/hero3d/types'
 import { PrintApp } from '../features/print/PrintApp'
-import { Stage } from '../features/stage/Stage'
+import { LandingIllustration, type LandingIndex } from '../features/landing3d/LandingIllustration'
 
 // the analysis screen (MapLibre, tables) is its own chunk
+const HowPage = lazy(() => import('../features/how/HowPage').then((m) => ({ default: m.HowPage })))
 const AnalysisPage = lazy(() => import('../features/analysis/AnalysisPage').then((m) => ({ default: m.AnalysisPage })))
-import { STC } from '../features/stage/stageCopy'
 import { COPY } from '../features/story/copy'
-import type { TerrainJson } from '../features/story/screens/analysisTypes'
 
 const PRINT_VIEWS = ['report', 'notes', 'slide']
 
@@ -45,7 +44,13 @@ function Site({ lang }: { lang: Lang }) {
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
-  const go = (r: Route) => {
+  const go = (r: Route, dive?: boolean) => {
+    // the analysis opens with the camera flying in when we come from the landing's dive
+    try {
+      if (dive) sessionStorage.setItem('sel-dive', '1')
+    } catch {
+      /* storage may be blocked: the analysis simply opens without the fly-in */
+    }
     window.location.hash = `#/${r}`
     window.scrollTo(0, 0)
   }
@@ -58,14 +63,11 @@ function Site({ lang }: { lang: Lang }) {
           </Suspense>
         </ErrorBoundary>
       ) : route === 'how' ? (
-        <>
-          <TopBar lang={lang} />
-          <main className="site-main how-stub">
-            <h1>{STC.how[lang]}</h1>
-            <p>{STC.howStub[lang]}</p>
-            <button type="button" className="nav-btn" onClick={() => go('')}>← {STC.back[lang]}</button>
-          </main>
-        </>
+        <ErrorBoundary label="How">
+          <Suspense fallback={<p className="status site-main">{COPY.loading[lang]}</p>}>
+            <HowPage onBack={() => go('')} onOpen={() => go('analysis')} />
+          </Suspense>
+        </ErrorBoundary>
       ) : (
         <>
           <TopBar lang={lang} />
@@ -91,15 +93,13 @@ function TopBar({ lang }: { lang: Lang }) {
   )
 }
 
-function LandingData({ go }: { go: (r: Route) => void }) {
+function LandingData({ go }: { go: (r: Route, dive?: boolean) => void }) {
   const lang = useLang()
   const data = all({
     event: useJson<EventDetail>('event.json'),
     findings: useJson<Findings>('analysis/findings.json'),
-    layers: useJson<S2Layers>('layers/s2/index.json'),
-    terrain: useJson<TerrainJson>('analysis/terrain.json'),
-    terrain3d: useJson<Terrain3d>('layers/terrain3d/index.json'),
     falseCorridors: useJson<FalseCorridors>('analysis/false-corridors.json'),
+    landing: useJson<LandingIndex>('layers/landing/index.json'),
   })
   if (typeof data === 'string')
     return (
@@ -108,7 +108,7 @@ function LandingData({ go }: { go: (r: Route) => void }) {
       </p>
     )
   if (data === null) return <p className="status">{COPY.loading[lang]}</p>
-  return <Stage data={{ event: data.event, findings: data.findings, layers: data.layers, terrain3d: data.terrain3d, shade: data.terrain.hillshade, falseCorridors: data.falseCorridors }} go={go} />
+  return <LandingIllustration event={data.event} findings={data.findings} falseCorridors={data.falseCorridors} index={data.landing} go={go} />
 }
 
 /** The other language, keeping the section (#/…) and the camera choice (?cam=). */

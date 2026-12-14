@@ -1,0 +1,46 @@
+/* "How it works": a sticky picture on the left, five steps scrolling on the right. */
+.how { min-height: 100vh; background: var(--d-bg); color: var(--d-text); }
+.how-status { padding: 48px; margin: 0; min-height: 100vh; background: #0b1116; color: #c3ccd1; font-size: 20px; }
+.how .mono { font-family: var(--mono); }
+.how-head { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: #121a20; border-bottom: 1px solid #2c3a43; }
+.how-head h1 { margin: 0; font-size: clamp(20px, 1.8vw, 28px); }
+.how-back { font: 600 16px var(--font); color: var(--d-text); background: transparent; border: 1px solid #2c3a43; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.how-body { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); gap: 32px; padding: 0 32px; }
+.how-fig { position: sticky; top: 76px; height: calc(100vh - 100px); margin: 12px 0; display: grid; grid-template-rows: 1fr auto; gap: 8px; }
+.how-frame { position: relative; overflow: hidden; border-radius: 12px; background: #050713; aspect-ratio: 1.12 / 1; max-height: 100%; justify-self: center; height: 100%; }
+.how-img, .how-svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; transition: opacity 600ms ease; }
+.how-img-after, .how-img-mask { opacity: 0; }
+.how-img-mask { image-rendering: pixelated; }
+.how-after .how-img-after, .how-diff .how-img-after { opacity: 1; }
+.how-diff .how-img-after { mix-blend-mode: difference; }
+.how-mask .how-img-before { filter: brightness(0.6) saturate(0.6); }
+.how-mask .how-img-mask { opacity: 1; }
+.how-check .how-img-before { filter: brightness(0.45) saturate(0.4); }
+.how-svg { opacity: 0; }
+.how-check .how-svg { opacity: 1; }
+.how-copy { fill: none; stroke: #a8b2bc; stroke-width: 1.4; stroke-opacity: 0.55; vector-effect: non-scaling-stroke; }
+.how-copy.low { stroke: var(--d-signal); stroke-width: 2.6; stroke-opacity: 1; }
+.how-real { fill: rgba(243, 245, 244, 0.18); stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.how-counter { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: grid; justify-items: center; padding: 8px 18px; border-radius: 12px; background: rgba(11, 17, 22, 0.9); border: 1px solid #2c3a43; color: var(--d-text-2); font-size: 15px; }
+.how-counter .mono { color: var(--d-signal); font-size: 26px; font-weight: 700; }
+.how-fig figcaption { font: 600 18px var(--font); color: var(--d-text-2); text-align: center; }
+.how-steps { list-style: none; margin: 0; padding: 30vh 0 30vh; display: grid; gap: 40vh; }
+.how-steps li { padding: 22px 24px; border-radius: 14px; background: rgba(18, 27, 34, 0.93); border: 1px solid rgba(243, 245, 244, 0.12); opacity: 0.55; transition: opacity 300ms ease; }
+.how-steps li.on, .how-steps li.how-end { opacity: 1; }
+.how-steps h2 { margin: 4px 0 8px; font-size: 26px; }
+.how-steps p { margin: 0; font-size: 19px; line-height: 1.5; color: var(--d-text-2); }
+.how-steps .num { color: var(--d-text); }
+.how-n { color: var(--d-signal) !important; font-size: 16px !important; font-weight: 700; }
+.how-end { background: transparent !important; border: 0 !important; padding: 0 !important; }
+.how .start { font: 700 20px var(--font); color: var(--d-bg); background: var(--d-signal); border: 0; border-radius: 12px; padding: 14px 28px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .how-img, .how-svg, .how-steps li { transition: none; }
+}
+@media (max-width: 900px) {
+  .how-body { grid-template-columns: 1fr; padding: 0 14px; gap: 0; }
+  .how-fig { top: 64px; height: 46vh; z-index: 2; background: var(--d-bg); margin: 0; padding: 8px 0; }
+  .how-steps { padding: 6vh 0 20vh; gap: 30vh; }
+  .how-steps h2 { font-size: 22px; }
+  .how-steps p { font-size: 17px; }
+}
+.how-diff .how-frame { filter: brightness(2.6) contrast(1.15); }

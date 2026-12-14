@@ -223,9 +223,87 @@ def run(config: dict[str, Any], event: dict[str, Any], out: Path) -> dict[str, A
     return index
 
 
+LANDING_OUT = WEB / "layers" / "landing"
+LANDING_CELL = 3  # DEM cells (≈ 30 m) per landing grid cell: ≈ 90 m, light enough for a toy scene
+LANDING_LIGHTS = 900  # building centroids drawn as village lights
+
+
+def landing(event: dict[str, Any], out: Path, osm_file: Path) -> dict[str, Any]:
+    """Data for the landing illustration (three.js): a coarse height grid of the three
+    catchments (uint16 metres, row 0 = north) and village lights at OSM building centroids."""
+    import rasterio
+    from rasterio.windows import from_bounds
+
+    bbox = tuple(event["bbox_relief"])
+    with rasterio.open(LOCAL_DEM) as src:
+        win = from_bounds(*bbox, transform=src.transform).round_offsets().round_lengths()
+        dem = src.read(1, window=win).astype("f8")
+        t = src.window_transform(win)
+    dem = fill_nearest(np.where(dem <= 0, np.nan, dem))
+    k = LANDING_CELL
+    h, w = (dem.shape[0] // k) * k, (dem.shape[1] // k) * k
+    grid = dem[:h, :w].reshape(h // k, k, w // k, k).mean(axis=(1, 3))
+    out.mkdir(parents=True, exist_ok=True)
+    np.round(grid).astype("<u2").tofile(out / "relief.bin")
+    west, north = t.c, t.f
+    east, south = west + t.a * w, north + t.e * h
+    ways = json.loads(osm_file.read_text())["elements"]
+    centres = [
+        [
+            round(sum(p["lon"] for p in e["geometry"]) / len(e["geometry"]), 5),
+            round(sum(p["lat"] for p in e["geometry"]) / len(e["geometry"]), 5),
+        ]
+        for e in ways
+        if "building" in e.get("tags", {}) and e.get("geometry")
+    ]
+    step = max(1, len(centres) // LANDING_LIGHTS)
+    index = {
+        "relief": {
+            "file": "layers/landing/relief.bin",
+            "dtype": "uint16 little-endian, metres, row 0 = north",
+            "width": int(grid.shape[1]),
+            "height": int(grid.shape[0]),
+            "bounds": [round(west, 6), round(south, 6), round(east, 6), round(north, 6)],
+            "elev_min_m": int(np.floor(grid.min())),
+            "elev_max_m": int(np.ceil(grid.max())),
+            "source": "Copernicus DEM GLO-30 (© DLR/Airbus), averaged",
+        },
+        "lights": "layers/landing/lights.geojson",
+        "channels": "analysis/channels.geojson",
+        "what": "illustration only: terrain and channels from the DEM; the flow drawn along sai "
+        "A is where the terrain sends water, not an observation",
+    }
+    lights = {
+        "type": "FeatureCollection",
+        "source": "OpenStreetMap building centroids (ODbL), every few buildings",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {},
+                "geometry": {"type": "MultiPoint", "coordinates": centres[::step]},
+            }
+        ],
+    }
+    (out / "lights.geojson").write_text(json.dumps(lights, separators=(",", ":")) + "\n")
+    (out / "index.json").write_text(json.dumps(index) + "\n")
+    return index | {"n_lights": len(centres[::step])}
+
+
 def main() -> None:
     configure_logging()
-    index = run(json.loads(CONFIG_FILE.read_text()), json.loads(EVENT_FILE.read_text()), OUT)
+    event = json.loads(EVENT_FILE.read_text())
+    index = run(json.loads(CONFIG_FILE.read_text()), event, OUT)
+    lan = landing(
+        event,
+        LANDING_OUT,
+        REPO_ROOT / "data" / "cache" / "osm" / "buildings-roads-change-bbox.json",
+    )
+    log.info(
+        "landing: %dx%d grid, %d lights",
+        lan["relief"]["width"],
+        lan["relief"]["height"],
+        lan["n_lights"],
+    )
     log.info(
         "terrain3d: %d tiles, path of %d points", index["tile_count"], len(index["path"]["lonlat"])
     )

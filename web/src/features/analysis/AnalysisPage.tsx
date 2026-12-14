@@ -81,7 +81,17 @@ function coherenceOf(site: Site, track: Track) {
 function Analysis({ data, onMenu }: { data: Data; onMenu: () => void }) {
   const lang = useLang()
   const [date, setDate] = useState<'before' | 'after'>('after')
-  const [chips, setChips] = useState<Chips>({ mask: true, coherence: false, channels: true, corridors: false, buildings: false, terrain: false, compare: false, falses: false })
+  // coming from the landing's dive: start in 3D, the camera flies in to Kochkor-Ata
+  const [arrive] = useState(() => {
+    try {
+      const v = sessionStorage.getItem('sel-dive') === '1'
+      sessionStorage.removeItem('sel-dive')
+      return v
+    } catch {
+      return false
+    }
+  })
+  const [chips, setChips] = useState<Chips>({ mask: true, coherence: false, channels: true, corridors: false, buildings: false, terrain: arrive, compare: false, falses: false })
   const [track, setTrack] = useState<Track>(T092)
   const [tab, setTab] = useState<Tab>('summary')
   const [falseShown, setFalseShown] = useState(0)
@@ -178,7 +188,7 @@ function Analysis({ data, onMenu }: { data: Data; onMenu: () => void }) {
             </div>
           </div>
           <div className="an-mapbox">
-            <AnalysisMap data={mapData} date={date} chips={chips} track={track} falseShown={nShown} />
+            <AnalysisMap data={mapData} date={date} chips={chips} track={track} falseShown={nShown} arrive={arrive} />
             {chips.falses && (
               <div className="an-counter" aria-live="polite">
                 <span className="an-counter-n mono">
